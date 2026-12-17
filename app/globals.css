@@ -128,7 +128,7 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px
 .dkc-status-ok { color: var(--dkc-green); font-weight: 700; margin: 8px 0 0; }
 
 /* Below the tool */
-.dkc-body { box-sizing: border-box; width: 100%; max-width: 1272px; margin-inline: auto; grid-column: 1 / -1; max-width: 1272px; margin-inline: auto; box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.dkc-body { box-sizing: border-box; width: 100%; max-width: 1272px; margin-inline: auto; grid-column: 1 / -1; max-width: 1272px; margin-inline: auto; box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: 0; }
 .dkc-body section { margin-top: 56px; }
 .dkc-lede { font-size: 19px; max-width: 62ch; margin: 0 0 18px; }
 .dkc-points { display: grid; gap: 14px; margin: 18px 0 0; padding: 0; list-style: none; }
@@ -153,7 +153,7 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px
 .dkc-faq p { margin: 0 0 16px; }
 
 /* Inner pages */
-.dkc-read { max-width: 1100px; margin: 0 auto; padding: 36px var(--ss-gutter, 14px) 0; box-sizing: border-box; }
+.dkc-read { max-width: 1100px; margin: 0 auto; padding: 36px 14px 0; box-sizing: border-box; }
 .dkc-pagehead h1 { font-size: clamp(32px, 4.5vw, 52px); margin: 0 0 14px; }
 .dkc-pagehead p { font-size: 19px; max-width: 62ch; margin: 0; }
 .dkc-legal-grid { display: grid; grid-template-columns: minmax(0, 62ch) 260px; gap: 32px 48px; align-items: start; margin-bottom: 24px; }
@@ -244,7 +244,7 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px
 @media (max-width: 520px) { .dkc-brand { font-size: 17px; gap: 8px; } .dkc-header-in { gap: 10px; padding: 8px 14px; } }
 
 /* One content edge for header, hero, body and footer: the kit's container width and gutter. */
-.dkc-header-in, .dkc-footer-in, .dkc-hero, .dkc-body, .dkc-footer-small { box-sizing: content-box; max-width: 1200px; margin-inline: auto; padding-inline: var(--ss-gutter, 14px); }
+.dkc-header-in, .dkc-footer-in, .dkc-hero, .dkc-body, .dkc-footer-small { box-sizing: content-box; max-width: 1200px; margin-inline: auto; padding-inline: 14px; }
 .dkc-hero { padding-top: 20px; }
 .dkc-footer-small { padding-block: 18px 24px; }
 .dkc-stage-bar { display: block; flex: 1 1 auto; height: 10px; border-radius: 5px; background: rgba(23,21,15,.14); overflow: hidden; }
@@ -264,7 +264,10 @@ main > section.ss-section .ss-container { padding-inline: 0; }
 
 /* One edge: the wrapper adds none; hero, body, kit sections and footer take the kit's container width with one gutter. */
 .dkc-home { padding: 0; max-width: none; }
-.dkc-header-in, .dkc-footer-in, .dkc-hero, .dkc-body, .dkc-footer-small, main > .ss-section { box-sizing: border-box; width: 100%; max-width: calc(1200px + 2 * var(--ss-gutter, 14px)); margin-inline: auto; padding-inline: var(--ss-gutter, 14px); }
+.dkc-header-in, .dkc-footer-in, .dkc-hero, .dkc-body, .dkc-footer-small, main > .ss-section { box-sizing: border-box; width: 100%; max-width: calc(1200px + 2 * 14px); margin-inline: auto; padding-inline: 14px; }
 main > .ss-section, .dkc-hero { grid-column: 1 / -1; }
 main > .ss-section .ss-container, main > .ss-section .ss-lines, .dkc-body > * { padding-inline: 0; }
-@media (max-width: 720px) { main > .ss-section { padding-inline: var(--ss-gutter, 14px); } }
+@media (max-width: 720px) { main > .ss-section { padding-inline: 14px; } }
+
+/* Inner pages: the kit's feature column sits centred 36px inside the section; the home sets its body on the section's left edge, so kit sections join it. */
+main > .ss-section > .ss-container, main > .ss-section > .ss-feature, .dkc-body > section > .ss-container, .dkc-body > section > .ss-feature { grid-column: 1 / -1; }

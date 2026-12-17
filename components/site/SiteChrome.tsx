@@ -46,7 +46,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
       </div>
       <div id="dkc-menu" className="dkc-menu" data-open={open ? "" : undefined} hidden={!open}>
         <nav aria-label="Phone">
-          {nav.map((n) => (
+          {nav.filter((n, i) => nav.findIndex((m) => m.href === n.href) === i).map((n) => (
             <a key={n.href} href={n.href} aria-current={here === n.href ? "page" : undefined} onClick={() => setOpen(false)}>{n.label}</a>
           ))}
         </nav>
