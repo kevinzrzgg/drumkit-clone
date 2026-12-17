@@ -267,7 +267,7 @@ main > section.ss-section.ss-band .ss-container { padding-inline: 0; }
 .dkc-header-in, .dkc-footer-in, .dkc-hero, .dkc-body, .dkc-footer-small, main > .ss-section { box-sizing: border-box; width: 100%; max-width: calc(1200px + 2 * 14px); margin-inline: auto; padding-inline: 14px; }
 main > .ss-section, .dkc-hero { grid-column: 1 / -1; }
 main > .ss-section .ss-container, main > .ss-section .ss-lines { padding-inline: 0; }
-.ss-section.ss-lines > .ss-container { width: 100%; max-width: 1228px; padding-inline: 14px; }
+.ss-section.ss-lines > .ss-container { width: 100%; max-width: 1228px; padding-inline: 0; }
 .ss-section.ss-lines .ss-head, .ss-section.ss-lines .ss-body { padding-inline: 0; max-width: none; }
 @media (max-width: 720px) { main > .ss-section { padding-inline: 14px; } }
 
