@@ -17,16 +17,16 @@ export function ContactForm() {
     try {
       const res = await fetch("/api/_site/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.fromEntries(data)) });
       const body = await res.json().catch(() => ({})) as { ok?: boolean; error?: string };
-      if (res.ok && body.ok) { setStatus(ui.contactSent); form.reset(); }
-      else setStatus(body.error === "invalid" ? ui.contactInvalid : ui.contactFailed);
+      if (res.ok && body.ok) { setStatus(ui.contactSent); form.reset(); setBusy(false); }
+      else { setStatus(body.error === "invalid" ? ui.contactInvalid : ui.contactFailed); setBusy(false); }
     } catch {
-      setStatus(ui.contactFailed);
+      setStatus(ui.contactFailed); setBusy(false);
     } finally {
       setBusy(false);
     }
   };
   return (
-    <form className="dkc-form" data-shipsite-contact onSubmit={submit} noValidate={false}>
+    <form className="dkc-form" data-shipsite-contact data-tool="contact-message" data-capability="contact-message" data-operation="send" data-state={busy ? "working" : status === ui.contactSent ? "success" : status ? "error" : "idle"} onSubmit={submit} noValidate={false}>
       <div className="dkc-field">
         <label htmlFor="cf-name">{ui.contactName}</label>
         <input id="cf-name" name="name" type="text" autoComplete="name" maxLength={120} />
@@ -40,7 +40,7 @@ export function ContactForm() {
         <textarea id="cf-message" name="message" rows={7} required minLength={10} maxLength={5000} />
       </div>
       <button className="dkc-send" type="submit" aria-busy={busy}>{busy ? ui.contactSending : ui.contactSend}</button>
-      <p className="dkc-form-status" data-shipsite-status role="status" aria-live="polite">{status}</p>
+      <p className="dkc-form-status" data-shipsite-status data-tool-output="" role="status" aria-live="polite">{status}</p>
     </form>
   );
 }

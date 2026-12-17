@@ -244,7 +244,8 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px
 @media (max-width: 520px) { .dkc-brand { font-size: 17px; gap: 8px; } .dkc-header-in { gap: 10px; padding: 8px 14px; } }
 
 /* One content edge for header, hero, body and footer: the kit's container width and gutter. */
-.dkc-header-in, .dkc-footer-in, .dkc-hero, .dkc-body, .dkc-footer-small { box-sizing: content-box; max-width: 1200px; margin-inline: auto; padding-inline: 14px; }
+.dkc-header-in, .dkc-footer-in, .dkc-footer-small { box-sizing: content-box; max-width: 1200px; margin-inline: auto; padding-inline: 14px; }
+.dkc-hero, .dkc-body { box-sizing: border-box; width: 100%; max-width: 1228px; margin-inline: auto; padding-inline: 14px; }
 .dkc-hero { padding-top: 20px; }
 .dkc-footer-small { padding-block: 18px 24px; }
 .dkc-stage-bar { display: block; flex: 1 1 auto; height: 10px; border-radius: 5px; background: rgba(23,21,15,.14); overflow: hidden; }
@@ -254,24 +255,18 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px
   .dkc-table.ss-scroll { padding: 12px; }
 }
 
-/* one content edge, inner pages: kit sections and their closing share the home's edge */
-main > .ss-section { grid-column: 1 / -1; max-width: 1272px; margin-inline: auto; box-sizing: border-box; padding-inline: 36px; }
-.ss-scroll.dkc-table { background: transparent; box-sizing: border-box; margin-inline: auto; }
-@media (max-width: 720px) { main > .ss-section { padding-inline: 16px; } }
-main > .dkc-hero, main > .dkc-body { box-sizing: border-box; }
+/* One content edge for every page: kit sections (inner pages) take the home's container width and gutter. */
+main > .ss-section { grid-column: 1 / -1; box-sizing: border-box; width: 100%; max-width: calc(1200px + 2 * 14px); margin-inline: auto; padding-inline: 14px; }
+main > .ss-section > .ss-container { box-sizing: border-box; width: 100%; max-width: none; margin-inline: 0; padding-inline: 0; }
+main > .ss-section *, .dkc-body * { box-sizing: border-box; }
+main > .ss-section .ss-head, main > .ss-section .ss-body { padding-inline: 0; max-width: none; }
+main > .ss-section > .ss-feature, .dkc-body > section > .ss-container, .dkc-body > section > .ss-feature { grid-column: 1 / -1; }
 main > section.ss-section.ss-band .ss-container { padding-inline: 0; }
-
-
-/* One edge: the wrapper adds none; hero, body, kit sections and footer take the kit's container width with one gutter. */
-.dkc-home { padding: 0; max-width: none; }
-.dkc-header-in, .dkc-footer-in, .dkc-hero, .dkc-body, .dkc-footer-small, main > .ss-section { box-sizing: border-box; width: 100%; max-width: calc(1200px + 2 * 14px); margin-inline: auto; padding-inline: 14px; }
-main > .ss-section, .dkc-hero { grid-column: 1 / -1; }
-main > .ss-section .ss-container, main > .ss-section .ss-lines { padding-inline: 0; }
-.ss-section.ss-lines > .ss-container { width: 100%; max-width: 1228px; padding-inline: 0; }
-.ss-section.ss-lines .ss-head, .ss-section.ss-lines .ss-body { padding-inline: 0; max-width: none; }
-@media (max-width: 720px) { main > .ss-section { padding-inline: 14px; } }
-
-/* Inner pages: the kit's feature column sits centred 36px inside the section; the home sets its body on the section's left edge, so kit sections join it. */
+.ss-scroll.dkc-table { background: transparent; box-sizing: border-box; margin-inline: auto; }
+@media (max-width: 760px) { .dkc-table.ss-scroll { padding: 12px; } }
+/* A closing band is drawn full-bleed behind the section, so its box sits on the same content edge as every other block. */
+main > .ss-section.ss-closing { position: relative; isolation: isolate; background: transparent; }
+main > .ss-section.ss-closing::before { content: ""; position: absolute; z-index: -1; inset-block: 0; inset-inline: calc(50% - 50vw); background: var(--surface-alt, var(--surface, transparent)); }
 main > .ss-section > .ss-container, main > .ss-section > .ss-feature, .dkc-body > section > .ss-container, .dkc-body > section > .ss-feature { grid-column: 1 / -1; }
 .dkc-form select { appearance: none; -webkit-appearance: none; padding-right: 40px; background-image: linear-gradient(45deg, transparent 50%, var(--dkc-ink) 50%), linear-gradient(135deg, var(--dkc-ink) 50%, transparent 50%); background-position: calc(100% - 20px) 55%, calc(100% - 14px) 55%; background-size: 6px 6px; background-repeat: no-repeat; }
 .dkc-form select:hover { background-image: linear-gradient(45deg, transparent 50%, var(--dkc-ink) 50%), linear-gradient(135deg, var(--dkc-ink) 50%, transparent 50%); }

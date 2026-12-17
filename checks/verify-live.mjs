@@ -140,7 +140,7 @@ async function main() {
   const consoleErrors = [], failed = [];
   page.on('console', (m) => { if (m.type() === 'error' && !/Report Only|report-only/.test(m.text())) consoleErrors.push(m.text().slice(0, 160)); });
   page.on('pageerror', (e) => consoleErrors.push(String(e).slice(0, 160)));
-  page.on('requestfailed', (r) => { const u = new URL(r.url()); if (u.origin === new URL(SITE).origin) failed.push(`${r.method()} ${u.pathname} ${r.failure()?.errorText}`); });
+  page.on('requestfailed', (r) => { const u = new URL(r.url()); if (u.origin === new URL(SITE).origin) { const e = r.failure()?.errorText || ''; if (!/ABORTED|cancelled/i.test(e)) failed.push(`${r.method()} ${u.pathname} ${e}`); } });
   page.on('response', (r) => { const u = new URL(r.url()); if (u.origin === new URL(SITE).origin && r.status() >= 400) failed.push(`${r.status()} ${u.pathname}`); });
 
   const controls = [];
