@@ -1,0 +1,60 @@
+{
+  "title": "Contact Drumkit Clone",
+  "description": "Write to Drumkit Clone about a result that looks wrong, a missing feature, a plan or billing question, or a privacy request. Say what to include.",
+  "h1": "Contact Drumkit Clone",
+  "heroText": "Use the message form on this page to reach Drumkit Clone, an independent site run by its owner. Pick the kind of message below and include what it lists, so it can be acted on.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to include",
+      "body": "One message, one subject. These are the kinds that get a useful answer.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Attach or describe the loop, the pad the hit landed on and where you expected it. Say what device and browser you used."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Say what you wanted to do next with the kit, such as export or retuning, and what you do now instead."
+        },
+        {
+          "title": "A plan or billing question",
+          "body": "Give the plan name, the date of the payment and the address you signed in with. Prices and allowances are on the [pricing page](/pricing/); refunds follow the [refund policy](/refund/)."
+        },
+        {
+          "title": "A privacy request",
+          "body": "For a copy or deletion of your account data, write from the address you signed in with. Your rights are in the [privacy policy](/privacy/)."
+        }
+      ]
+    },
+    {
+      "id": "not-here",
+      "title": "What cannot be helped",
+      "body": "Some requests belong elsewhere.",
+      "items": [
+        {
+          "title": "Rights to a sampled recording",
+          "body": "The site cannot clear or license the music you load. That is between you and the rights holder."
+        },
+        {
+          "title": "Hardware and software support",
+          "body": "Questions about a sampler, DAW or plugin belong with its maker."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact Drumkit Clone",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Drumkit Clone"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "Drumkit Clone"
+    }
+  }
+}

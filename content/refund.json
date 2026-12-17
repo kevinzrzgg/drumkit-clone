@@ -1,0 +1,92 @@
+{
+  "title": "Drumkit Clone Refunds and Cancellation",
+  "description": "How to cancel a Drumkit Clone plan, what happens to your cloud songs after cancelling, and how to ask for a refund for a cloud song that was not delivered.",
+  "h1": "Drumkit Clone refunds and cancellation",
+  "heroText": "Cancelling a Drumkit Clone plan stops the next charge and keeps the cloud songs you already paid for until the end of the period you paid for.",
+  "ctas": [
+    {
+      "label": "Cancel or ask for a refund",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "See plans and prices",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "cancel",
+      "title": "Cancelling a plan",
+      "body": "There is no notice period: cancel at any point and nothing is charged after that. Write through the message form on the [contact page](/contact/) and say which plan to cancel.",
+      "items": [
+        {
+          "title": "Pro, monthly",
+          "body": "Pro costs $8 a month. Cancel before the next renewal and the cloud songs left in the month you already paid for stay yours until that month ends."
+        },
+        {
+          "title": "Pro, yearly",
+          "body": "The yearly plan is $80 a year. After cancelling, its cloud songs keep coming each month until the year you paid for runs out."
+        },
+        {
+          "title": "Credit pack",
+          "body": "The credit pack is $3.99 once and is not a subscription, so there is nothing to cancel. Its 5 cloud songs never expire."
+        },
+        {
+          "title": "What to send",
+          "body": "Give the address you paid with, the plan name and the date of the charge, so the request can be matched to the right account."
+        }
+      ]
+    },
+    {
+      "id": "refunds",
+      "title": "Asking for a refund",
+      "body": "A cloud song that ran and finished its stem separation, returning the drum stem from your song, has been used. One that failed, returned nothing or never started is delivered again or refunded.",
+      "items": [
+        {
+          "title": "What to include",
+          "body": "Send the date you bought the plan or pack, how many cloud songs were used, and what happened on the screen when the song failed."
+        },
+        {
+          "title": "How requests are handled",
+          "body": "Drumkit Clone is an independent site run by its owner, and your request is read and answered by that person."
+        },
+        {
+          "title": "Your legal rights",
+          "body": "Nothing here limits the rights the consumer law of your country gives you, including any right to withdraw from a purchase."
+        }
+      ]
+    },
+    {
+      "id": "free-tool",
+      "title": "What is not affected",
+      "body": "Cancelling changes nothing in the free tool, which needs no plan and no sign-in. Its onset detection still finds every hit in your loop on your own device and sorts the drum samples into kick, snare and hi-hat drum pads you can play.",
+      "items": [
+        {
+          "title": "Not happy with a free result",
+          "body": "A free kit costs nothing, so there is nothing to refund. If the kick, snare or hi-hat pads come out wrong, tell us which loop and what you expected instead."
+        },
+        {
+          "title": "Feature requests",
+          "body": "Wishes such as a ZIP download of the sliced samples or keeping a loop's original sample rate are welcome through the same form, though nothing here promises them yet."
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "title": "Start",
+      "body": "The free tool is still one loop away: [make a drum kit from any loop](/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Drumkit Clone refunds and cancellation",
+    "url": "https://site.example/refund/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Drumkit Clone"
+    }
+  }
+}

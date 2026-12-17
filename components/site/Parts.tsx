@@ -1,0 +1,96 @@
+import type { ReactNode } from "react";
+import Link from "next/link";
+import { Faq, Section } from "@/components/Layout";
+import { uiStringsFor, type FaqItem } from "@/lib/ui-strings";
+
+export type ContentSection = {
+  id: string; title: string; body?: string;
+  items?: { title: string; body: string }[];
+  steps?: { title: string; body: string }[];
+  table?: { caption?: string; columns: string[]; rows: { cells: string[] }[] };
+};
+
+const ui = uiStringsFor("en");
+
+/** Body text with its [links](href) made real. */
+export function md(text: string | undefined): ReactNode[] {
+  return (text || "").split(/(\[[^\]]+\]\([^)]+\))/g).filter(Boolean).map((part, i) => {
+    const m = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
+    if (!m) return part;
+    const external = /^https?:/.test(m[2]);
+    return external
+      ? <a key={i} href={m[2]} target="_blank" rel="noopener noreferrer">{m[1]}</a>
+      : <Link key={i} href={m[2]}>{m[1]}</Link>;
+  });
+}
+
+export function Paragraphs({ body }: { body?: string }) {
+  return <>{(body || "").split(/\n{2,}/).filter(Boolean).map((p, i) => <p key={i}>{md(p)}</p>)}</>;
+}
+
+/** The page's sections, in the order the content lists them. */
+export function Sections({ sections, lead, extra }: { sections: ContentSection[]; lead?: ReactNode; extra?: (id: string) => ReactNode }) {
+  return (
+    <>
+      {sections.map((s, i) => (
+        <Section key={s.id || i} id={s.id} title={s.title} lead={i === 0 ? lead : undefined}>
+          {s.body ? <Paragraphs body={s.body} /> : null}
+          {s.items?.length ? (
+            <dl className="dkc-defs">
+              {s.items.map((it) => <div key={it.title}><dt>{it.title}</dt><dd>{md(it.body)}</dd></div>)}
+            </dl>
+          ) : null}
+          {s.steps?.length ? (
+            <ol className="dkc-steps">
+              {s.steps.map((st) => <li key={st.title}><h3>{st.title}</h3><p>{md(st.body)}</p></li>)}
+            </ol>
+          ) : null}
+          {s.table ? (
+            <div className="ss-scroll">
+              <table>
+                {s.table.caption ? <caption>{s.table.caption}</caption> : null}
+                <thead><tr>{s.table.columns.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
+                <tbody>{s.table.rows.map((r, n) => <tr key={n}>{r.cells.map((c, j) => j === 0 ? <th key={j} scope="row">{c}</th> : <td key={j}>{c}</td>)}</tr>)}</tbody>
+              </table>
+            </div>
+          ) : null}
+          {extra?.(s.id)}
+        </Section>
+      ))}
+    </>
+  );
+}
+
+export function PageHead({ title, text, aside }: { title: string; text?: string; aside?: ReactNode }) {
+  return (
+    <div className="dkc-pagehead">
+      <h1>{title}</h1>
+      {text ? <p className="dkc-lede">{md(text)}</p> : null}
+      {aside}
+    </div>
+  );
+}
+
+/** Links to each section: a long page's index. */
+export function onPage(sections: ContentSection[]) {
+  return (
+    <nav className="dkc-onpage" aria-label={ui.onPage}>
+      <p>{ui.onPage}</p>
+      <ol>{sections.map((s) => <li key={s.id}><a href={`#${s.id}`}>{s.title}</a></li>)}</ol>
+    </nav>
+  );
+}
+
+export function FaqBlock({ items }: { items: FaqItem[] | undefined }) {
+  return items?.length ? <Faq items={items} /> : null;
+}
+
+/** A reading page's way back to the tool, by its own verb. */
+export function BackToTool({ title, line }: { title: string; line: string }) {
+  return (
+    <Section id="back-to-the-tool" title={title} band>
+      <p>{md(line)}</p>
+      <p><Link className="dkc-backtool" href="/#loop-to-kit">{ui.sliceALoop}</Link></p>
+    </Section>
+  );
+}

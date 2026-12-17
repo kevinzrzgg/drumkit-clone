@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-17T17:12:46.649Z",
+  "assets": {
+    "/images/pads-in-hand.png": {
+      "path": "/images/pads-in-hand.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#140d0a",
+        "#1b120e",
+        "#0c0a08",
+        "#4a371c",
+        "#372919"
+      ],
+      "contentDescription": "Overhead close-up of a person's hands in red sleeves playing an electronic drum pad kit with wooden drumsticks; pads have yellow, blue, and green rims against a dark background.",
+      "subjectTags": [
+        "hands",
+        "drumsticks",
+        "electronic-drum-pads",
+        "percussion",
+        "music",
+        "dark-background"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-17T17:12:46.649Z",
+      "sourceEtag": "a0ba13eb804dc2da69754c8afc80d380"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-17T17:12:46.649Z"
+  }
+}

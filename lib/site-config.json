@@ -1,0 +1,1081 @@
+{
+  "title": "Drumkit Clone – Make a Drum Kit From Any Loop",
+  "description": "Turn a drum loop into a playable kit in your browser. Automatic chopping, kick/snare/hi-hat sorting, pad preview and WAV export. Free, no sign-up.",
+  "brandName": "Drumkit Clone",
+  "domain": "drumkit-clone.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Drumkit Clone – Make a Drum Kit From Any Loop, Free",
+      "description": "Drumkit Clone slices an uploaded drum loop into one-shot kick, snare and hi-hat samples you can play as pads. Free, runs in your browser, no sign-in.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Drumkit Clone",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "a6e6bca3571d6ada372d02ef0a500861f906f158ea60ee60a29b4f55aac92f6a",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:549f1c050b94a73de7a42e0f12880389a3341aca9aac5451fd5ce6bc3fab1c4b",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-17"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Drumkit Clone",
+      "description": "Write to Drumkit Clone about a result that looks wrong, a missing feature, a plan or billing question, or a privacy request. Say what to include.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "0da7b8c468c3d217f871e4a92c53aa6aaf847605be5feb765ff1332081612289",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:2bcaae749363da3a04d14c7995b6f75247399284cfa002801e38113c18b3d80c",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-17"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy | Drumkit Clone",
+      "description": "What Drumkit Clone keeps: the audio you load, your account email and hosted checkout records. What is not kept, and how to ask for a copy or deletion.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "6b59fa3688f67e0621572742fd3dc29f512574917bedb23a635099ded88f27c8",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:70450cee16e9f08f65cba0b70188d973573e1d55fa9decbecae8a12c51c56977",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-17"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Drumkit Clone Pricing: Free Tool, Pro and Credit Pack",
+      "description": "Drumkit Clone is free on your own device. Pro adds 20 cloud songs a month for $8, or $80 a year. A credit pack gives 5 cloud songs once.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Drumkit Clone Pricing: Free Tool, Pro and Credit Pack",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "5bb5d2bbb1df0005b1f188fc21fb02911eb68bf1e426463df9ba1d66654174cc",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:22f19250d741caac614b4be47df0b3f79740a660dc3d06931eb4551fc84cd3f8",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-17"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy | Drumkit Clone",
+      "description": "Drumkit Clone uses only the cookies that sign-in and checkout need. No advertising or tracking cookies, so no consent banner. How to remove them.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie Policy | Drumkit Clone",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "7c30d1eb808b2cd5d34d4b043970932c3a55e688078448a1941967b6f6a56d86",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:d495545c1ec0d5527fb7f4d599b17fdda8dc7adc1c94a77d94b7eaa034c89806",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-17"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service | Drumkit Clone",
+      "description": "The terms for using Drumkit Clone: acceptable use, what is and is not promised, liability, ending your account and paid plans, and that the site is independent.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms of Service | Drumkit Clone",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "057a6925e62e82dddf0b69444a44873bf647d596b7bdeac28b5ad43daad7f247",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:91812ab460257240d7df46f0fbf4daddbce1d2f182fe5a90f474beaf6fca60c4",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-17"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Drumkit Clone Refunds and Cancellation",
+      "description": "How to cancel a Drumkit Clone plan, what happens to your cloud songs after cancelling, and how to ask for a refund for a cloud song that was not delivered.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Drumkit Clone Refunds and Cancellation",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "66587656529418f9ec8244b1330fc907a0d4725758744a50e1a3669ccecc78ea",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:e649fa50b5573ac2079db1395763a3c07a29b5af38d3d62fae1a7f97a787da79",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-17"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Drumkit Clone",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#f3cd2e",
+    "surface": "#fbf5e0",
+    "text": "#17150f",
+    "accent": "#17150f",
+    "font": "Figtree, system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "a yellow field with one large paper workbench at the top of",
+    "navigationModel": "header: mark and name left, Pricing and Contact grouped besi",
+    "heroComposition": "one compact Syne line naming the tool, nothing else above th",
+    "radiusFamily": "16px on the workbench, photographs and cards; 10px on button",
+    "buttonGeometry": "48px tall, flat fill, 10px corners; primary is ink with yell",
+    "surfaceTreatment": "a paper-white workbench and cards sit flat on the yellow fie",
+    "backgroundTexture": "none: a flat highlighter-yellow field; the only drawn marks",
+    "dataDisplay": "hit counts as one line in tabular figures; pads grouped unde",
+    "iconLanguage": "single-weight 2px ink line only for the upload arrow and the",
+    "sectionSequence": [
+      "tool",
+      "how-it-works-with-limits-beside-it",
+      "questions",
+      "back-to-the-tool"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "hit marks drop onto the waveform",
+      "pads light in one after another",
+      "the progress bar is a line of marks filling left to right"
+    ],
+    "typeScale": 1.35,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 78,
+    "maxWidth": 1280,
+    "colors": {
+      "background": "#f3cd2e",
+      "surface": "#fbf5e0",
+      "text": "#17150f",
+      "accent": "#17150f",
+      "secondary": "#17100f",
+      "gradient": {
+        "angle": 195,
+        "from": "#d9b72a",
+        "to": "#b19625"
+      },
+      "font": "Figtree, system-ui, sans-serif",
+      "headingFont": "Syne, Figtree, sans-serif"
+    },
+    "variantDefaults": {
+      "hero": "one compact line that names the page's thing; nothing else a",
+      "cards": "titled paragraphs on the paper surface, no icons, no borders",
+      "faq": "question in body-bold, answer in reading text, no boxes",
+      "steps": "plain numbers at text size, one sentence each",
+      "actions": "one filled ink button using the tool's own verb, anchored to"
+    },
+    "aestheticDirection": "highlighter-on-the-break",
+    "customDialect": {
+      "space": {
+        "related": 1.1,
+        "group": 1.2,
+        "section": 1.3
+      },
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1.1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.8,
+        "distance": 1,
+        "ease": "cubic-bezier(0.2,0.7,0.2,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Every hit in the break, cut and sorted.",
+      "lede": "Drop in a drum loop and get every hit cut out and sorted onto kick, snare and hi-hat pads you can tap."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one compact Syne line naming the tool, nothing else",
+          "emphasis": "lead"
+        },
+        {
+          "type": "tool",
+          "variant": "paper-white workbench card on the yellow field: full-width d",
+          "capability": "loop-to-kit"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "steps",
+                  "variant": "plain numbers at text size, one sentence each, no icons",
+                  "source": "how-it-works"
+                }
+              ]
+            },
+            {
+              "type": "aside",
+              "span": 4,
+              "sticky": true,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "column-width photograph with one caption line, fallback abst"
+                },
+                {
+                  "type": "cards",
+                  "variant": "titled paragraphs on the paper surface, no icons, no borders",
+                  "source": "limits"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "variant": "question in body-bold, answer in reading text, no boxes",
+          "source": "faq"
+        },
+        {
+          "type": "actions",
+          "variant": "one filled ink button saying Slice a loop now, anchored to t",
+          "source": "start"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "variant": "plan cards side by side on the paper surface with a monthly/",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "variant": "comparison table, tabular figures, recommended column tinted",
+            "source": "compare"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "prose",
+            "source": "assurance",
+            "emphasis": "quiet"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "cards",
+                    "source": "what-to-write"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "source": "not-here",
+                    "emphasis": "quiet"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "source": "data"
+          },
+          {
+            "type": "prose",
+            "source": "rights"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "source": "categories"
+          },
+          {
+            "type": "prose",
+            "source": "consent"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "cards",
+                "source": "use"
+              },
+              {
+                "type": "prose",
+                "source": "warranty"
+              },
+              {
+                "type": "prose",
+                "source": "liability"
+              },
+              {
+                "type": "prose",
+                "source": "independence"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "cards",
+                "source": "cancel"
+              },
+              {
+                "type": "cards",
+                "source": "refunds"
+              },
+              {
+                "type": "cards",
+                "source": "free-tool"
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "source": "start"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact Syne line naming the tool, nothing else",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "paper-white workbench card on the yellow field: full-width d",
+            "capability": "loop-to-kit"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "plain numbers at text size, one sentence each, no icons",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 4,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "column-width photograph with one caption line, fallback abst"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "titled paragraphs on the paper surface, no icons, no borders",
+                    "source": "limits"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "variant": "question in body-bold, answer in reading text, no boxes",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "one filled ink button saying Slice a loop now, anchored to t",
+            "source": "start"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "loop-to-kit",
+      "title": "Drumkit Clone",
+      "jtbd": "From an uploaded drum loop, detect every hit, slice it into one-shot samples and sort them into kick, snare and hi-hat pads the visitor can play.",
+      "inputs": [
+        {
+          "id": "dkcfile",
+          "kind": "file",
+          "label": "Drop a drum loop",
+          "required": true,
+          "typical": {
+            "kind": "instrumental",
+            "profile": "a 2-10 s 44.1 kHz drum break or loop as WAV, MP3 or OGG, under 20 MB",
+            "content": "drum loop"
+          }
+        },
+        {
+          "id": "dkcsens",
+          "kind": "number",
+          "label": "Sensitivity",
+          "placeholder": "5"
+        }
+      ],
+      "output": {
+        "label": "Playable kit",
+        "description": "The tool root is [data-tool] with data-state idle, loading, error or success. The drawn waveform gets a yellow mark [data-hit] on every detected hit; the line [data-tool-output] reads the hit count pe"
+      },
+      "acceptance": [
+        {
+          "id": "demo-loop",
+          "given": {
+            "dkcsens": "5"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "16 hits"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "Try a demo loop"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-tool]",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "16 hits"
+            },
+            {
+              "do": "click",
+              "target": "[data-pad]",
+              "nth": 0
+            },
+            {
+              "do": "expect-audio"
+            }
+          ]
+        },
+        {
+          "id": "upload-test-music",
+          "given": {
+            "dkcsens": "5"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "hits"
+            }
+          ],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "dkcFile",
+              "fixture": "music-wav"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-tool]",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-count",
+              "target": "[data-pad]",
+              "min": 1
+            }
+          ]
+        },
+        {
+          "id": "re-slice-higher-sensitivity",
+          "given": {
+            "dkcsens": "10"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "hi-hat"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "Try a demo loop"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-tool]",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "hi-hat"
+            }
+          ]
+        },
+        {
+          "id": "idle-no-loop",
+          "given": {
+            "dkcsens": "5"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Add a drum loop"
+            }
+          ],
+          "actions": [
+            {
+              "do": "assert-text",
+              "target": "@primary",
+              "contains": "Add a drum loop"
+            }
+          ]
+        },
+        {
+          "id": "unreadable-file",
+          "given": {
+            "dkcsens": "5"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "couldn't read"
+            }
+          ],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "dkcFile",
+              "fixture": "text-csv"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool]",
+              "contains": "couldn't read"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The loop is decoded and sliced in the visitor's browser with the Web Audio API; no audio is uploaded. The demo loop is synthesized on the page. No export, retuning or plugin in this version."
+    },
+    {
+      "id": "contact-message",
+      "title": "Contact form",
+      "jtbd": "Send the visitor's message, kind, name and email through the site's contact form and show whether it was sent.",
+      "inputs": [
+        {
+          "id": "kind",
+          "kind": "select",
+          "label": "What is this about?",
+          "required": true,
+          "options": [
+            {
+              "value": "result",
+              "label": "A result that looks wrong"
+            },
+            {
+              "value": "feature",
+              "label": "A missing feature"
+            },
+            {
+              "value": "billing",
+              "label": "A plan or billing question"
+            },
+            {
+              "value": "privacy",
+              "label": "A privacy request"
+            }
+          ]
+        },
+        {
+          "id": "name",
+          "kind": "text",
+          "label": "Name",
+          "placeholder": "Your name",
+          "required": true
+        },
+        {
+          "id": "email",
+          "kind": "text",
+          "label": "Email",
+          "placeholder": "you@example.com",
+          "required": true
+        },
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "Message",
+          "placeholder": "What happened and what you expected",
+          "required": true,
+          "multiline": true
+        }
+      ],
+      "output": {
+        "label": "Status line",
+        "description": "A status line under the form (form data-shipsite-contact) reading 'Your message was sent.' or the reason it was not, beside the field that failed."
+      },
+      "acceptance": [
+        {
+          "id": "sent",
+          "given": {
+            "email": "ada@example.com",
+            "kind": "result",
+            "message": "Snare landed on the kick pad.",
+            "name": "Ada"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Your message was sent"
+            }
+          ]
+        },
+        {
+          "id": "bad-email",
+          "given": {
+            "email": "nope",
+            "kind": "feature",
+            "message": "Export please.",
+            "name": "Ada"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "email"
+            }
+          ]
+        }
+      ],
+      "execution": "server",
+      "privacy": "upload-ephemeral",
+      "privacyNote": "The message is sent to the site owner and kept to answer it, as the privacy page says."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "From an uploaded drum loop, detect every hit, slice it into one-shot samples and sort them into kick, snare and hi-hat pads the visitor can play."
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  },
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "80cd57578fdf3c887dac60d1c2f9c981424a93a5ab31e7020368120015a38e3a",
+  "assetPlan": [
+    {
+      "path": "/images/pads-in-hand.png",
+      "subject": "hands tapping pads on a pad controller",
+      "purpose": "",
+      "alt": "Two hands pressing lit pads on a compact pad controller",
+      "source": "https://images.pexels.com/photos/7887182/pexels-photo-7887182.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/person-playing-drums-7887182/",
+      "license": "pexels-license",
+      "attribution": "Mikhail Nilov via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-it-works",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "column-width in the aside, 16px radius, paper surface behind it, one caption line in ink; no frame or border",
+      "caption": "A kit you can tap is the whole point: each sliced hit lands on a pad like these."
+    },
+    {
+      "path": "/images/entities/sign-in.svg",
+      "subject": "Sign-in",
+      "purpose": "",
+      "alt": "Sign-in",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Sign-in",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/renews.svg",
+      "subject": "Renews",
+      "purpose": "",
+      "alt": "Renews",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Renews",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/unused-cloud-songs.svg",
+      "subject": "Unused cloud songs",
+      "purpose": "",
+      "alt": "Unused cloud songs",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Unused cloud songs",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#f3cd2e;--surface:#fbf5e0;--surface-alt:#f6ecc4;--text:#17150f;--accent:#17150f;--on-accent:#f3cd2e;--line:#17150f;--danger:#8a1f14;--radius:16px;--radius-sm:10px} html{background:var(--background)} body{font-family:'Figtree',system-ui,sans-serif;color:var(--text);line-height:1.6} h1,h2,h3{font-family:'Syne','Figtree',sans-serif;font-weight:700;text-wrap:balance} p{text-wrap:pretty} .ss-primary{background:var(--accent);color:var(--on-accent);border-radius:var(--radius-sm);border:0} .ss-primary:hover{background:#2a261c;box-shadow:0 0 0 2px var(--background),0 0 0 4px var(--accent)} .ss-primary:active{background:#0d0c08} .ss-primary[aria-disabled=true]{opacity:.55} .ss-secondary{background:transparent;color:var(--text);border:2px solid var(--text);border-radius:var(--radius-sm)} .ss-secondary:hover{background:var(--text);color:var(--background)} .ss-secondary:active{background:#2a261c} button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--text);outline-offset:2px} .ss-drop{border:2px dashed var(--text);border-radius:var(--radius);background:var(--surface)} .ss-drop:hover{background:var(--surface-alt)} .ss-drop.is-over{border-style:solid;background:#fbe98a} .ss-drop.is-error{border-color:var(--danger)} input[type=text],input[type=email],select,textarea{border:1px solid var(--text);background:var(--surface);border-radius:var(--radius-sm)} input:focus-visible,select:focus-visible,textarea:focus-visible{border-width:2px} select{appearance:none} input[type=range]{appearance:none;height:6px;background:var(--text);border-radius:3px} input[type=range]::-webkit-slider-thumb{appearance:none;width:24px;height:24px;border-radius:50%;background:var(--background);border:2px solid var(--text)} input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--background);border:2px solid var(--text)} [data-pad]{background:var(--accent);color:var(--on-accent);border-radius:var(--radius-sm)} [data-pad]:hover,[data-pad]:active,[data-pad][aria-pressed=true]{background:var(--background);color:var(--accent)} @keyframes hit-mark{from{transform:translateY(-12px);opacity:0}to{transform:none;opacity:1}} [data-hit]{animation:hit-mark .12s ease-out both} @keyframes pad-in{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}} [data-pad]{animation:pad-in .18s ease-out both} @media (prefers-reduced-motion:reduce){[data-hit],[data-pad]{animation:none}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "loop-to-kit",
+      "contact-message"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Syne:wght@400;700&display=swap"
+  ],
+  "ogImage": "/images/pads-in-hand.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Drumkit Clone",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Support",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Refunds and cancellation",
+          "href": "/refund/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Cookie Policy",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "/terms/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Drumkit Clone is an independent site run by its owner and is not affiliated with any sampler, software or sample brand. The free tool runs on your own device and your audio is never uploaded."
+}

@@ -1,0 +1,55 @@
+{
+  "title": "Privacy Policy | Drumkit Clone",
+  "description": "What Drumkit Clone keeps: the audio you load, your account email and hosted checkout records. What is not kept, and how to ask for a copy or deletion.",
+  "h1": "Privacy Policy",
+  "heroText": "Drumkit Clone, an independent site run by its owner, keeps very little. This page lists what is kept, who processes it, for how long, and how to ask for a copy or deletion.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "data",
+      "title": "What is kept",
+      "body": "Three kinds of data, each for one job.",
+      "items": [
+        {
+          "title": "Audio you load",
+          "body": "Free use is processed in your own browser and never uploaded. A paid cloud song sends the audio to the site's server and its processing provider. It is kept only for that request."
+        },
+        {
+          "title": "Account email",
+          "body": "Used for sign-in, purchases and their receipts. Kept while the account is open, then deleted on request."
+        },
+        {
+          "title": "Checkout records",
+          "body": "Held by the hosted payment provider, never by this site. Card details are not seen here."
+        },
+        {
+          "title": "Contact messages",
+          "body": "What you send through the [contact form](/contact/) is kept for the owner to answer."
+        }
+      ]
+    },
+    {
+      "id": "rights",
+      "title": "Your rights and cookies",
+      "body": "You may ask for a copy or deletion of your account data through the [contact page](/contact/). The only cookies used are the ones sign-in and checkout need, as the [cookie policy](/cookies/) explains."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Drumkit Clone"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "Drumkit Clone"
+    }
+  }
+}
