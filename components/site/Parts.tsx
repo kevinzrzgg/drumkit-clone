@@ -88,7 +88,7 @@ export function FaqBlock({ items }: { items: FaqItem[] | undefined }) {
 /** A reading page's way back to the tool, by its own verb. */
 export function BackToTool({ title, line }: { title: string; line: string }) {
   return (
-    <Section id="back-to-the-tool" title={title} band>
+    <Section id="back-to-the-tool" title={title} band className="ss-closing">
       <p>{md(line)}</p>
       <p><Link className="dkc-backtool" href="/#loop-to-kit">{ui.sliceALoop}</Link></p>
     </Section>

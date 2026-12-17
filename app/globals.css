@@ -299,3 +299,9 @@ main > .ss-section > .ss-container, main > .ss-section > .ss-feature, .dkc-body 
 .dkc-defs dt:first-child { margin-top: 0; }
 .dkc-defs dd { margin: 4px 0 0; }
 .dkc-legal > .ss-section { padding-block: 32px; }
+
+/* The reading column's FAQ: its questions sit on the section's content edge, not one item-padding in. */
+main > .ss-section[data-reading] > .ss-container { padding-inline: 0; }
+main .ss-faq { border-inline-start: 0; padding-inline-start: 0; margin-inline-start: 0; }
+/* An FAQ placed straight in main (the pricing page) takes the sections' content edge. */
+main > .ss-faq { grid-column: 1 / -1; box-sizing: border-box; width: 100%; max-width: calc(1200px + 2 * 14px); margin: 0 auto; padding-inline: 14px; }

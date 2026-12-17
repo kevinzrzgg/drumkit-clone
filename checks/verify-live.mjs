@@ -138,7 +138,9 @@ async function main() {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true });
   const page = await ctx.newPage();
   const consoleErrors = [], failed = [];
-  page.on('console', (m) => { if (m.type() === 'error' && !/Report Only|report-only/.test(m.text())) consoleErrors.push(m.text().slice(0, 160)); });
+  // WebKit logs a cancelled same-origin RSC prefetch (navigation away) as "access control checks": a cancel, not a failure.
+  const notice = /Report Only|report-only|access control checks/;
+  page.on('console', (m) => { if (m.type() === 'error' && !notice.test(m.text())) consoleErrors.push(m.text().slice(0, 160)); });
   page.on('pageerror', (e) => consoleErrors.push(String(e).slice(0, 160)));
   page.on('requestfailed', (r) => { const u = new URL(r.url()); if (u.origin === new URL(SITE).origin) { const e = r.failure()?.errorText || ''; if (!/ABORTED|cancelled/i.test(e)) failed.push(`${r.method()} ${u.pathname} ${e}`); } });
   page.on('response', (r) => { const u = new URL(r.url()); if (u.origin === new URL(SITE).origin && r.status() >= 400) failed.push(`${r.status()} ${u.pathname}`); });
@@ -155,7 +157,7 @@ async function main() {
   const pctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2, acceptDownloads: true });
   await pctx.addInitScript(() => { delete Navigator.prototype.gpu; });
   const phone = await pctx.newPage();
-  phone.on('console', (m) => { if (m.type() === 'error' && !/Report Only|report-only/.test(m.text())) consoleErrors.push('phone: ' + m.text().slice(0, 160)); });
+  phone.on('console', (m) => { if (m.type() === 'error' && !notice.test(m.text())) consoleErrors.push('phone: ' + m.text().slice(0, 160)); });
   phone.on('pageerror', (e) => consoleErrors.push('phone: ' + String(e).slice(0, 160)));
   phone.on('response', (r) => { const u = new URL(r.url()); if (u.origin === new URL(SITE).origin && r.status() >= 400) failed.push(`${r.status()} ${u.pathname}`); });
   await phone.goto(`${SITE}/`, { waitUntil: 'load' });
