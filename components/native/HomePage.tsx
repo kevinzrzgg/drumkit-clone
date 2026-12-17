@@ -1,7 +1,6 @@
 import home from "@/content/home.json";
 import config from "@/lib/site-config.json";
 import { site } from "@/components/site/site";
-import { ContactForm } from "@/components/site/ContactForm";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { LoopToKit } from "@/components/native/LoopToKit";
 import { Sections, FaqBlock, type ContentSection } from "@/components/site/Parts";
@@ -30,12 +29,6 @@ export default function HomePage() {
             ) : null}
           />
         </div>
-        <section className="dkc-body dkc-contact" id="contact" aria-labelledby="dkc-contact-title">
-          <h2 id="dkc-contact-title">{ui.contactHeading}</h2>
-          <p>{ui.contactLine}</p>
-          <ContactForm />
-          <p><a className="dkc-backtool" href="#loop-to-kit">{ui.sliceALoop}</a></p>
-        </section>
       </main>
       <SiteFooter config={site} />
     </>
