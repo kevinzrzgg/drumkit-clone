@@ -1,38 +1,25 @@
 {
-  "title": "Cookie Policy | Drumkit Clone",
-  "description": "Drumkit Clone uses only the cookies that sign-in and checkout need. No advertising or tracking cookies, so no consent banner. How to remove them.",
+  "title": "Cookie Policy — Drumkit Clone",
+  "description": "Cookie Policy for Drumkit Clone: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Policy",
-  "heroText": "Drumkit Clone uses no advertising or tracking cookies. The only ones set are the ones sign-in and checkout need, so there is no consent banner.",
+  "heroText": "This page states the cookie policy for Drumkit Clone. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "categories",
-      "title": "Cookie categories",
-      "body": "One category only.",
-      "items": [
-        {
-          "title": "Sign-in and checkout",
-          "body": "These keep you logged in and hold your checkout session. They are set when you sign in or pay, never before."
-        }
-      ]
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "consent",
-      "title": "Consent and withdrawal",
-      "body": "Because only necessary cookies are used, none is switched on by consent. To remove them, clear this site's cookies in your browser. What the site otherwise keeps is in the [privacy policy](/privacy/)."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Cookie Policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Drumkit Clone"
-    },
-    "author": {
-      "@type": "Organization",
-      "name": "Drumkit Clone"
-    }
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-17"
   }
 }

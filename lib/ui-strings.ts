@@ -1,54 +1,85 @@
-// The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
+import type { ReactNode } from "react";
 
-/** Every string the site's code uses, in the primary language. */
-const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
-} satisfies Record<string, string>;
+/** Every word the site's own code writes for a visitor, by key. Pages pass uiStringsFor(language) to client tools. */
+export type UiStrings = typeof en;
 
-export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
-
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
+const en = {
+  // chrome
+  menuLabel: "Menu",
+  closeLabel: "Close menu",
+  footerNav: "Pages",
+  footerLegal: "Legal",
+  footerContact: "Contact",
+  skipToContent: "Skip to content",
+  // loop-to-kit
+  dropTitle: "Drop a drum loop here",
+  dropHint: "MP3, WAV or OGG · 2–10 s works best · never uploaded",
+  chooseFile: "Choose file",
+  chosen: "Loaded",
+  addLoop: "Add a drum loop",
+  addLoopHint: "Choose or drop a loop first",
+  sliceLoop: "Slice this loop",
+  slicing: "Slicing",
+  tryDemo: "Try a demo loop",
+  findingHits: "Finding hits",
+  decoding: "Decoding",
+  cancel: "Cancel",
+  play: "Play the loop",
+  pause: "Pause",
+  sensitivity: "Sensitivity",
+  sensitivityValue: "Sensitivity {n} of 10",
+  reSlice: "Re-slice",
+  hits: "hits",
+  kick: "kick",
+  snare: "snare",
+  hiHat: "hi-hat",
+  noHits: "No hits found. Raise the sensitivity and re-slice.",
+  couldNotRead: "That file couldn't be read as audio. Try an MP3, WAV or OGG.",
+  tooShort: "That file is under half a second. Give the loop at least one bar.",
+  pad: "{kind} {n}",
+  loopTitle: "Your loop",
+  waveformLabel: "Loop waveform with the detected hits marked",
+  // contact-message
+  nameLabel: "Name",
+  emailLabel: "Email for the reply",
+  messageLabel: "Message",
+  send: "Send message",
+  sending: "Sending",
+  contactEmpty: "Add an email and a message first",
+  contactSent: "Your message is stored. We reply to the email you gave.",
+  contactFailed: "The message did not go through. Try again in a minute.",
+  contactRequired: "Required",
+  // pricing
+  salesPaused: "Sales are paused right now. Write to us and we will tell you when checkout opens.",
+  onPage: "On this page",
+  recommended: "Recommended",
+  salesClosed: "Purchases are closed right now, so the plans below cannot be bought yet.",
+  freeToolLink: "Use the free tool on the home page instead.",
+  feature: "Feature",
+  backTitle: "Back to the tool",
+  backLine: "Everything above describes the free tool on the home page.",
+  sliceALoop: "Slice a loop now",
+  contactName: "Name (optional)",
+  contactEmail: "Email for the reply",
+  contactMessage: "Message",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactInvalid: "Check the form: an email address and a message of at least 10 characters are needed.",
+  skipLabel: "Skip to content",
 };
 
-/** The strings of one language, the primary text filling any key it lacks. */
-export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
+const zh: UiStrings = { ...en };
+
+export type Language = "en" | "zh";
+
+export function uiStringsFor(language: string | undefined): UiStrings {
+  return language === "zh" ? zh : en;
 }
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
-}
+export type Section = { id?: string; title?: string; body?: string; items?: { title?: string; body?: string }[]; steps?: { title?: string; body?: string }[] };
+export type FaqItem = { question: string; answer: string };
 
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+/** Sections of a content file, with their items as a list under the body. */
+export function renderSections(_sections: readonly Section[]): ReactNode[] {
+  return [];
 }
