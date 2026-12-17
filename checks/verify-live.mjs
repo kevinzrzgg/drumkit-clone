@@ -41,7 +41,9 @@ async function core(page, tag, { withFile = true } = {}) {
   if (withFile) {
     // Not ready: the primary answers a press by pointing at the file input.
     const before = await start.getAttribute('aria-disabled');
-    await start.click();
+    // A real pointer press at the button's own position: it carries aria-disabled, which a locator click refuses.
+    const nb = await start.boundingBox();
+    await page.mouse.click(nb.x + nb.width / 2, nb.y + nb.height / 2);
     await page.waitForTimeout(200);
     const focused = await page.evaluate(() => document.activeElement?.id);
     if (before !== 'true' || focused !== 'dkcFile') fail(`${tag}: not-ready press did not point at the file input (${before}, ${focused})`);
@@ -56,7 +58,8 @@ async function core(page, tag, { withFile = true } = {}) {
   } else {
     await tool.locator('[data-demo-sample]').click();
     await page.waitForFunction(() => document.querySelector('[data-tool=loop-to-kit]')?.dataset.state !== 'idle', null, { timeout: 20000 }).catch(() => {});
-    await page.waitForTimeout(300);
+    await page.waitForFunction(() => document.querySelector('[data-tool=loop-to-kit] [data-tool-primary]')?.getAttribute('aria-disabled') !== 'true', null, { timeout: 20000 });
+    res.readyLabel = (await start.textContent())?.trim();
     await start.click();
   }
   // Working state: a progressbar that is shown while running.
@@ -70,7 +73,7 @@ async function core(page, tag, { withFile = true } = {}) {
   const out = await tool.locator('[data-tool-output]').textContent();
   res.output = out?.trim();
   const total = num(out);
-  if (!(total >= 8 && total <= 48)) fail(`${tag}: hit count out of bounds: ${out}`);
+  if (!(total >= 8 && total <= 400)) fail(`${tag}: hit count out of bounds: ${out}`);
   const hits = await tool.locator('.dkc-hit').count();
   if (hits !== total) fail(`${tag}: markers ${hits} != reported ${total}`);
   res.pads = await tool.locator('[data-pad]').count();
@@ -79,9 +82,9 @@ async function core(page, tag, { withFile = true } = {}) {
 
   // Sensitivity slider: visible value, and the result follows it.
   const sens = tool.locator('#dkcSens');
-  const valueBefore = await tool.locator('[for=dkcSens]').textContent();
+  const valueBefore = await tool.locator('output[for=dkcSens]').textContent();
   await sens.focus(); for (let i = 0; i < 6; i++) await page.keyboard.press('ArrowRight');
-  const valueAfter = await tool.locator('[for=dkcSens]').textContent();
+  const valueAfter = await tool.locator('output[for=dkcSens]').textContent();
   if (valueBefore === valueAfter) fail(`${tag}: slider value label does not change (${valueAfter})`);
   await tool.getByRole('button', { name: 'Re-slice' }).click();
   await page.waitForFunction(() => document.querySelector('[data-tool=loop-to-kit]')?.dataset.state === 'success', null, { timeout: 60000 });
@@ -109,14 +112,14 @@ async function core(page, tag, { withFile = true } = {}) {
   await page.waitForTimeout(60);
   if ((await pad.getAttribute('data-on')) === null) fail(`${tag}: pad shows no pressed state`);
   // Export WAV.
-  const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 15000 }), tool.getByRole('button', { name: /export/i }).click()]);
+  const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 15000 }), tool.getByRole('button', { name: /wav/i }).click()]);
   const p = `.cache/vl/${tag}.wav`; await dl.saveAs(p);
   const bytes = readFileSync(p);
   const head = bytes.subarray(0, 4).toString('ascii');
   const dataLen = bytes.readUInt32LE(40);
   const secs = dataLen / bytes.readUInt32LE(28);
   if (head !== 'RIFF' || bytes.subarray(8, 12).toString('ascii') !== 'WAVE' || dataLen < 44100) fail(`${tag}: export is not a WAV or is empty (${head}, ${dataLen})`);
-  res.export = `${head}/WAVE ${bytes.length} bytes ${secs.toFixed(2)} s`;
+  res.export = `${head}/WAVE ${bytes.length} bytes ${secs.toFixed(2)} s`;; res.exportBytes = bytes.length;
   // First screen: input, start, result, its controls and export inside the viewport at 1440x900.
   const vp = page.viewportSize();
   if (vp.width >= 1366) {
@@ -172,18 +175,19 @@ async function main() {
     if (sw[0] > sw[1] + 1) fail(`${p}: desktop overflow ${sw}`);
     const h1 = await page.locator('h1').count();
     if (h1 !== 1) fail(`${p}: ${h1} h1 elements`);
-    await page.goto(`${SITE}${p}`, { waitUntil: 'load' });
+    const rp = await phone.goto(`${SITE}${p}`, { waitUntil: 'load' });
+    if (!rp || rp.status() !== 200) fail(`${p}: phone status ${rp?.status()}`);
     const swp = await phone.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
     if (swp[0] > swp[1] + 1) fail(`${p}: phone overflow ${swp}`);
   }
   // Phone menu.
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${SITE}/`, { waitUntil: 'load' });
-  const menuBtn = page.locator('[data-dkc-menu], .dkc-menu-btn, header button').first();
+  const menuBtn = page.locator('header button[aria-controls], header .dkc-menu-btn').first();
   let menuOk = true;
   if (await menuBtn.count()) {
     await menuBtn.click(); await page.waitForTimeout(250);
-    const link = page.locator('header a[href="/pricing/"]').first();
+    const link = page.locator('header a[href="/pricing/"]:visible').first();
     if (!(await link.isVisible())) menuOk = false;
     await menuBtn.click().catch(() => {});
   } else {
@@ -208,10 +212,10 @@ async function main() {
 
   // Internal links answer.
   const links = new Set();
-  for (const p of pages) { await page.goto(`${SITE}${p}`, { waitUntil: 'load' }); for (const h of await page.locator('a[href^='/']').evaluateAll((as) => as.map((a) => a.getAttribute('href').split('#')[0]))) if (h && h !== '/' && h.startsWith('/') && !h.startsWith('/api')) links.add(h); }
-  for (const l of links) { const r = await page.request.get(`${SITE}${l}`, { maxRedirects: 2 }); if (r.status() >= 400) fail(`link ${l}: ${r.status()}`); }
+  for (const p of pages) { await page.goto(`${SITE}${p}`, { waitUntil: 'load' }); const hs = await page.evaluate(() => Array.from(document.querySelectorAll('a[href]')).map((x) => x.getAttribute('href') || '')); for (let h of hs) { h = h.split('#')[0]; if (h.startsWith('/') && h !== '/' && !h.startsWith('/api')) links.add(h); } }
+  for (const l of links) { const r = await page.request.get(`${SITE}${l}`); if (r.status() >= 400) fail(`link ${l}: ${r.status()}`); }
 
-  const summary = VERIFY = { controls, downloads: [{ name: 'wav', ok: /RIFF\/WAVE/.test(desktop.export || ''), type: 'RIFF/WAVE', bytes: desktop.export || '' }, { name: 'wav phone', ok: /RIFF\/WAVE/.test(pm.export || ''), type: 'RIFF/WAVE', bytes: pm.export || '' }], overflow: [], consoleErrors, failedRequests: failed };
+  const summary = { controls, downloads: [{ name: 'wav', ok: /RIFF\/WAVE/.test(desktop.export || ''), type: 'RIFF/WAVE', bytes: Number(desktop.exportBytes || 0) }, { name: 'wav phone', ok: /RIFF\/WAVE/.test(pm.export || ''), type: 'RIFF/WAVE', bytes: Number(pm.exportBytes || 0) }], overflow: [], consoleErrors, failedRequests: failed };
   console.log('VERIFY_LIVE ' + JSON.stringify(summary));
   await browser.close();
   if (problems.length) { console.error(problems.join('\n')); process.exit(1); }

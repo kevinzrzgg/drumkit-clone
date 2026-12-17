@@ -822,7 +822,7 @@
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "The loop is decoded and sliced in the visitor's browser with the Web Audio API; no audio is uploaded. The demo loop is synthesized on the page. No export, retuning or plugin in this version."
+      "privacyNote": "The loop is decoded and sliced in the visitor's browser with the Web Audio API; no audio is uploaded. The demo loop is synthesized on the page. The sliced kit exports as a WAV file from the same browser session."
     },
     {
       "id": "contact-message",
@@ -914,7 +914,8 @@
       ],
       "execution": "server",
       "privacy": "upload-ephemeral",
-      "privacyNote": "The message is sent to the site owner and kept to answer it, as the privacy page says."
+      "privacyNote": "The message is sent to the site owner and kept to answer it, as the privacy page says.",
+      "route": "/contact/"
     }
   ],
   "runtimeRequirements": {

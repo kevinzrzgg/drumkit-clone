@@ -19,6 +19,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [vars]
+SHIPSITE_PROJECT_ID = "prj_4c55d4dd-782"
 NEXT_PUBLIC_SITE_URL = "https://prj-4c55d4dd-782-drumkit-clone.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 
@@ -44,6 +45,7 @@ database_name = "shipsite-drumkit-clone-preview"
 database_id = "f0c2acab-bbf5-41c4-9326-909ae21c9cb3"
 
 [env.preview.vars]
+SHIPSITE_PROJECT_ID = "prj_4c55d4dd-782"
 NEXT_PUBLIC_SITE_URL = "https://prj-4c55d4dd-782-drumkit-clone.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
@@ -69,5 +71,6 @@ database_name = "shipsite-drumkit-clone-production"
 database_id = "8dd238b8-9a76-4fe3-9acb-96962a31f8db"
 
 [env.production.vars]
+SHIPSITE_PROJECT_ID = "prj_4c55d4dd-782"
 NEXT_PUBLIC_SITE_URL = "https://prj-4c55d4dd-782-drumkit-clone.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"

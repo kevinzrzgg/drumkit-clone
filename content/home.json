@@ -19,42 +19,42 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "There is nothing to install and no account to open. Four steps take you from a loop to a kit.",
+      "body": "Nothing to install and no account to open. The whole job runs on your own device, from a loop to pads you can play.",
       "steps": [
         {
           "title": "Add your loop",
-          "body": "Choose an audio file of a drum loop. It is read on your own device and never uploaded, using the [browser's audio tools](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API)."
+          "body": "Drop an MP3, WAV or OGG drum loop on the upload area, or choose a file. A loop of 2 to 10 seconds works best. It is decoded in your browser with the [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) and never uploaded."
         },
         {
           "title": "Detect the hits",
-          "body": "Every hit in the loop is found and marked, even the quiet ones between the loud beats."
+          "body": "Press Slice this loop and the tool scans the waveform for every hit, loud or quiet. A progress bar fills while it works, and you can cancel from the same spot."
         },
         {
-          "title": "Sort onto pads",
-          "body": "Each hit is cut out as a one-shot and placed on the kick, snare or hi-hat pad it sounds like."
+          "title": "Set the sensitivity",
+          "body": "The Sensitivity slider, 1 to 10, decides how quiet a hit must be to count. Turn it up to catch ghost notes and hi-hats, down to keep only the main beats, then press Re-slice."
         },
         {
-          "title": "Play the pads",
-          "body": "Tap the pads to hear your kit, one hit at a time. Playing a sound inside a page relies on the browser's own [audio decoding](https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData), which is why this needs a recent browser such as Chrome or Edge."
+          "title": "Play and download",
+          "body": "The loop's waveform is shown with each hit marked K, S or H. Tap the numbered pads under Kick, Snare and Hi-hat to hear each one-shot, play the loop with the play button, and press Download kit (WAV) to save every one-shot in order as one WAV file at the loop's own sample rate."
         }
       ]
     },
     {
       "id": "limits",
       "title": "What it cannot do yet",
-      "body": "The first version is deliberately small. These are its edges.",
+      "body": "The tool is deliberately small. These are its edges.",
       "items": [
         {
-          "title": "No export yet",
-          "body": "The kit plays on the page. It does not yet save as WAV files or a ZIP for your sampler."
+          "title": "One WAV, no sampler format",
+          "body": "The download is a single WAV file with the one-shots laid back to back. There is no ZIP of separate samples and no SFZ, EXS or Ableton rack export yet."
         },
         {
           "title": "No retuning",
-          "body": "Each one-shot keeps the pitch and length it had in the loop. Pads cannot be tuned or swapped yet."
+          "body": "Each one-shot keeps the pitch and length it had in the loop. Pads cannot be tuned, trimmed or swapped."
         },
         {
           "title": "Not a plugin",
-          "body": "There is no VST and nothing to download. It works only on this page."
+          "body": "There is no VST and nothing to install. It works on this page, in a recent browser such as Chrome, Edge, Firefox or Safari."
         }
       ]
     },
@@ -75,16 +75,20 @@
       "answer": "Sample chopping means cutting a recorded drum break into single hits so you can replay them in a new pattern. Drumkit Clone does the cutting and the sorting for you, where hand-editing would take minutes per loop."
     },
     {
-      "question": "What is a cloud song?",
-      "answer": "On a slow device the free job can take a while. A cloud song sends your audio to the site's server, where a stronger cloud model does the job. Cloud songs are never free: they come with the [paid plans](/pricing/)."
+      "question": "Does my loop get uploaded?",
+      "answer": "No. Slicing runs in your browser on your own device and the audio never leaves it. Only anonymous counts of jobs, with no audio attached, are recorded. The [privacy policy](/privacy/) says exactly what is kept."
     },
     {
       "question": "Is Drumkit Clone a plugin or a download?",
-      "answer": "Neither. It is a web page, so there is no installer and no VST to add to your DAW. The [terms](/terms/) cover what you may do with the kits you make."
+      "answer": "Neither. It is a web page, so there is no installer and no VST to add to your DAW. The only download is the WAV of your kit. The [terms](/terms/) cover what you may do with the kits you make."
     },
     {
       "question": "Why are some hits on the wrong pad?",
-      "answer": "Sorting goes by how each hit sounds, so a snare with heavy reverb can land with the kicks. If a result looks wrong, [tell us](/contact/) which loop you used and what you expected."
+      "answer": "Sorting goes by how each hit sounds, so a snare with heavy reverb can land with the kicks. Lower the sensitivity to keep the clearest hits, or [tell us](/contact/) which loop you used and what you expected."
+    },
+    {
+      "question": "Which loop length works best?",
+      "answer": "2 to 10 seconds, one or two bars of a clean drum break. Anything under half a second is refused. A loop with other instruments mixed in gives one-shots that carry those sounds too."
     }
   ],
   "schema": {
@@ -120,10 +124,10 @@
           },
           {
             "@type": "Question",
-            "name": "What is a cloud song?",
+            "name": "Does my loop get uploaded?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "On a slow device the free job can take a while. A cloud song sends your audio to the site's server, where a stronger cloud model does the job. Cloud songs are never free: they come with the paid plans."
+              "text": "No. Slicing runs in your browser on your own device and the audio never leaves it. Only anonymous counts of jobs, with no audio attached, are recorded. The [privacy policy](/privacy/) says exactly what is kept."
             }
           },
           {
@@ -131,7 +135,7 @@
             "name": "Is Drumkit Clone a plugin or a download?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Neither. It is a web page, so there is no installer and no VST to add to your DAW. The terms cover what you may do with the kits you make."
+              "text": "Neither. It is a web page, so there is no installer and no VST to add to your DAW. The only download is the WAV of your kit. The [terms](/terms/) cover what you may do with the kits you make."
             }
           },
           {
@@ -139,7 +143,15 @@
             "name": "Why are some hits on the wrong pad?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Sorting goes by how each hit sounds, so a snare with heavy reverb can land with the kicks. If a result looks wrong, tell us which loop you used and what you expected."
+              "text": "Sorting goes by how each hit sounds, so a snare with heavy reverb can land with the kicks. Lower the sensitivity to keep the clearest hits, or [tell us](/contact/) which loop you used and what you expected."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which loop length works best?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "2 to 10 seconds, one or two bars of a clean drum break. Anything under half a second is refused. A loop with other instruments mixed in gives one-shots that carry those sounds too."
             }
           }
         ]

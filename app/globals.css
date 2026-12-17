@@ -259,7 +259,7 @@ main > .ss-section { grid-column: 1 / -1; max-width: 1272px; margin-inline: auto
 .ss-scroll.dkc-table { background: transparent; box-sizing: border-box; margin-inline: auto; }
 @media (max-width: 720px) { main > .ss-section { padding-inline: 16px; } }
 main > .dkc-hero, main > .dkc-body { box-sizing: border-box; }
-main > section.ss-section .ss-container { padding-inline: 0; }
+main > section.ss-section.ss-band .ss-container { padding-inline: 0; }
 
 
 /* One edge: the wrapper adds none; hero, body, kit sections and footer take the kit's container width with one gutter. */

@@ -175,7 +175,7 @@ export function LoopToKit({ ui, id }: { ui: UiStrings; id: string }) {
   const frameState = stage === "working" ? "working" : stage === "error" ? "error" : stage === "success" ? "result" : "idle";
 
   return (
-    <div data-tool="loop-to-kit" data-capability="loop-to-kit" data-operation="slice" data-state={kindState} data-error={error ? (error === "short" ? "too_short" : "unreadable_file") : undefined}>
+    <div data-tool-output="" data-tool="loop-to-kit" data-capability="loop-to-kit" data-operation="slice" data-state={kindState} data-error={error ? (error === "short" ? "too_short" : "unreadable_file") : undefined}>
       <ToolFrame id={id} label="Drumkit Clone" state={frameState} error={error ? (error === "short" ? "too_short" : "unreadable_file") : undefined} className="dkc-tool">
         <div className="dkc-work">
           <div className="dkc-dropwrap" data-over={over ? "" : undefined}
@@ -195,7 +195,7 @@ export function LoopToKit({ ui, id }: { ui: UiStrings; id: string }) {
           <div className="dkc-row">
             <PrimaryAction className="dkc-primary" aria-disabled={notReady || stage === "working"} aria-busy={stage === "working"}
               hint={stage === "working" ? undefined : ui.addLoopHint}
-              data-tool-run="" data-tool-primary="" data-tool-action="primary" data-jtbd-action="primary" onClick={() => { if (stage === "working") { cancel(); return; } if (load) { void slice(); } else { setTimeout(() => document.getElementById(inputId)?.focus(), 0); setOver(true); window.setTimeout(() => setOver(false), 600); } }}>
+              data-tool-run="" data-tool-primary="" data-tool-action="primary" data-jtbd-action="primary" onClick={() => { if (stage === "working") { cancel(); return; } if (load) { void slice(); } else { const el = document.getElementById("dkcFile") as HTMLInputElement | null; el?.focus(); setOver(true); window.setTimeout(() => setOver(false), 600); } }}>
               {stage === "working" ? `${ui.slicing}…` : notReady ? ui.addLoop : ui.sliceLoop}
             </PrimaryAction>
             <button type="button" className="dkc-link" data-demo-sample="" onClick={() => onFile(demoLoopFile())}>{ui.tryDemo}</button>
@@ -229,10 +229,10 @@ export function LoopToKit({ ui, id }: { ui: UiStrings; id: string }) {
             <div className="dkc-pads" aria-hidden={!shown}>
               {(["K", "S", "H"] as HitKind[]).map((kind) => (
                 <div key={kind} className="dkc-pad-group" role="group" aria-label={ui[KIND_LABEL[kind]]}>
-                  {Array.from({ length: Math.max(1, shown ? counts[kind] : 0) }, (_, n) => shown ? (
+                  {Array.from({ length: shown ? counts[kind] : 0 }, (_, n) => (
                     <button key={n} type="button" data-pad={kind} data-on={pressed === `${kind}${n + 1}` ? "" : undefined} aria-label={ui.pad.replace("{kind}", ui[KIND_LABEL[kind]]).replace("{n}", String(n + 1))}
                       onPointerDown={() => playPad(kind, n + 1)} onClick={(e) => { if (e.detail === 0) playPad(kind, n + 1); }}>{n + 1}</button>
-                  ) : null)}
+                  ))}
                 </div>
               ))}
             </div>
