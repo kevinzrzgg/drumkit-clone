@@ -34,7 +34,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
       <div className="dkc-header-in">
         <Brand config={config} />
         <nav className="dkc-nav" aria-label="Main">
-          {nav.map((n) => (
+          {nav.filter((n) => n.href !== "/").map((n) => (
             <a key={n.href} href={n.href} aria-current={here === n.href || (n.href !== "/" && here.startsWith(n.href)) ? "page" : undefined}>{n.label}</a>
           ))}
         </nav>
