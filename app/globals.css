@@ -93,7 +93,7 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px
 .dkc-range input[type="range"]::-moz-range-track { height: 8px; border-radius: 4px; background: var(--dkc-ink); }
 .dkc-range input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -10px; border-radius: 50%; background: var(--dkc-yellow); border: 3px solid var(--dkc-ink); box-shadow: 0 0 0 2px var(--dkc-paper); }
 .dkc-range input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--dkc-yellow); border: 3px solid var(--dkc-ink); box-shadow: 0 0 0 2px var(--dkc-paper); }
-.dkc-range input[type="range"]:hover::-webkit-slider-thumb { background: var(--dkc-yellow-deep); transform: scale(1.1); }
+.dkc-range input[type="range"]:hover::-webkit-slider-thumb { background: var(--dkc-yellow-deep); border-color: var(--dkc-ink); }
 .dkc-range output { font-weight: 700; font-variant-numeric: tabular-nums; min-width: 3ch; text-align: right; }
 .dkc-help { color: var(--dkc-ink-soft); font-size: 15px; margin: 0; }
 
@@ -154,14 +154,30 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px
 
 /* Inner pages */
 .dkc-read { max-width: 1100px; margin: 0 auto; padding: 36px 14px 0; box-sizing: border-box; }
+/* Reading pages (contact, legal): the frame centres a run of reading sections; this site sets them on the left content edge. */
+.dkc-read .ss-section > .ss-container, .dkc-read :is(main, div, article) > .ss-section[data-reading] > .ss-container { margin-inline: 0; }
+.dkc-read .ss-section > .ss-container > *, .dkc-read :is(main, div, article) > .ss-section[data-reading] > .ss-container > * { justify-self: start; text-align: left; }
+.dkc-read .ss-body dt { margin-top: 14px; font-weight: 600; }
+.dkc-read .ss-body dt:first-child { margin-top: 0; }
+.dkc-read .ss-body dd { margin: 4px 0 0; }
+.dkc-send { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; margin-top: 16px; border: 0; border-radius: 8px; background: var(--dkc-ink); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.dkc-send:hover { background: var(--dkc-yellow-deep); color: var(--dkc-ink); }
+.dkc-send:active { transform: translateY(1px); }
+.dkc-send:disabled, .dkc-send[aria-busy="true"] { opacity: .6; cursor: wait; }
+.dkc-send:focus-visible { outline: 3px solid var(--dkc-yellow); outline-offset: 2px; }
 .dkc-pagehead h1 { font-size: clamp(32px, 4.5vw, 52px); margin: 0 0 14px; }
 .dkc-pagehead p { font-size: 19px; max-width: 62ch; margin: 0; }
 .dkc-legal-grid { display: grid; grid-template-columns: minmax(0, 62ch) 260px; gap: 32px 48px; align-items: start; margin-bottom: 24px; }
-.dkc-onpage { background: var(--dkc-paper); border-radius: var(--radius); padding: 16px 20px; }
+.dkc-onpage { background: var(--dkc-paper); border-radius: var(--radius); padding: 16px 20px; text-align: left; }
+.dkc-onpage li { text-align: left; }
 .dkc-onpage h2 { font-size: 15px; margin: 0 0 8px; text-transform: none; }
-.dkc-onpage ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.dkc-onpage ol { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 4px; }
 .dkc-onpage a { display: inline-block; padding: 2px 0; }
 .dkc-legal section { margin-top: 40px; }
+.dkc-legal p { max-width: 80ch; }
+.ss-faq, .ss-faq-item { border: 0 !important; }
+.ss-faq { gap: 8px; }
+.ss-faq-item { background: color-mix(in srgb, var(--dkc-ink) 5%, transparent); border-radius: 12px; padding-inline: 18px; margin-bottom: 8px; }
 .dkc-legal-grid + section { margin-top: 40px; }
 .dkc-contact { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px 48px; margin-top: 28px; align-items: start; }
 .dkc-form { background: var(--dkc-paper); border-radius: var(--radius); padding: 24px; display: grid; gap: 16px; }
@@ -183,6 +199,10 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px
 .dkc-back p { margin: 0 0 16px; }
 .dkc-back .dkc-btn { background: var(--dkc-yellow); color: var(--dkc-ink); border-color: var(--dkc-yellow); }
 .dkc-back .dkc-btn:hover { background: var(--dkc-paper); color: var(--dkc-ink); }
+.dkc-backtool { display: inline-block; min-height: 48px; padding: 12px 24px; border-radius: var(--radius); background: var(--dkc-yellow); color: var(--dkc-ink); font-weight: 700; text-decoration: none; border: 2px solid var(--dkc-yellow); transition: background .15s, border-color .15s; }
+.dkc-backtool:hover { background: var(--dkc-yellow-deep); border-color: var(--dkc-yellow-deep); cursor: pointer; }
+.dkc-backtool:active { background: var(--dkc-ink); color: var(--dkc-yellow); border-color: var(--dkc-ink); }
+.dkc-backtool:focus-visible { outline: 3px solid var(--dkc-ink); outline-offset: 2px; }
 
 /* Footer */
 .dkc-footer { margin-top: 72px; background: var(--dkc-ink); color: var(--dkc-yellow); }
@@ -273,3 +293,9 @@ main > .ss-section > .ss-container, main > .ss-section > .ss-feature, .dkc-body 
 .dkc-contact { display: grid; gap: 16px; }
 .dkc-contact form { max-width: 640px; }
 .dkc-contact[data-state="success"] .dkc-form-status { color: var(--dkc-ink); font-weight: 700; }
+
+/* Term rows: title on its line, a breath between pairs; legal sections at one rhythm. */
+.dkc-defs dt { margin-top: 14px; }
+.dkc-defs dt:first-child { margin-top: 0; }
+.dkc-defs dd { margin: 4px 0 0; }
+.dkc-legal > .ss-section { padding-block: 32px; }

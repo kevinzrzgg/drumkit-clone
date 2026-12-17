@@ -18,14 +18,14 @@ export default function ContactPage() {
       <a className="dkc-skip" href="#main">{ui.skipLabel}</a>
       <SiteHeader config={site} />
       <main id="main">
-        <div className="dkc-read">
+        <article className="dkc-read">
           <PageHead title={c.title} text={c.heroText} />
           <div className="dkc-contact">
             <ContactForm />
             <div className="dkc-contact-side">{first.map((s) => <Sections key={s.id} sections={[s]} />)}</div>
           </div>
           <Sections sections={rest} />
-        </div>
+        </article>
       </main>
       <SiteFooter config={site} />
     </>

@@ -68,11 +68,12 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
             <ul>{g.links.map((l) => <li key={l.href}><a href={l.href}>{l.label}</a></li>)}</ul>
           </div>
         ))}
-        <div className="dkc-footer-group dkc-footer-contact">
-          <h2>{ui.footerContact}</h2>
-          {email ? <p><a href={`mailto:${email}`}>{email}</a></p> : null}
-          <a href="/contact/">{ui.footerContact}</a>
-        </div>
+        {email ? (
+          <div className="dkc-footer-group dkc-footer-contact">
+            <h2>{ui.footerContact}</h2>
+            <p><a href={`mailto:${email}`}>{email}</a></p>
+          </div>
+        ) : null}
       </div>
       <div className="dkc-footer-small"><div>
         {note ? <p>{note}</p> : null}

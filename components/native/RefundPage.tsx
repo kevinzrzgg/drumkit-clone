@@ -13,7 +13,7 @@ export default function RefundPage() {
       <a className="dkc-skip" href="#main">{ui.skipLabel}</a>
       <SiteHeader config={site} />
       <main id="main">
-        <div className="dkc-read dkc-legal">
+        <article className="dkc-read dkc-legal">
           <div className="dkc-legal-grid">
             <PageHead title={c.title.replace(/ \| .*| — .*/, "")} text={c.heroText} />
             {onPage(c.sections)}
@@ -21,7 +21,7 @@ export default function RefundPage() {
           <Sections sections={c.sections} />
           <FaqBlock items={c.faq} />
           <BackToTool title={ui.backTitle} line={ui.backLine} />
-        </div>
+        </article>
       </main>
       <SiteFooter config={site} />
     </>
