@@ -2,43 +2,40 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import config from "@/lib/site-config.json";
 import type { SiteConfig } from "@/lib/site-config";
-const site = config as unknown as SiteConfig;
 import { uiStringsFor } from "@/lib/ui-strings";
 
 const ui = uiStringsFor("en");
-const email = site.contactEmail;
 
-function Brand() {
-  const logo = site.brandLogo;
+function Brand({ config }: { config: SiteConfig }) {
+  const logo = config.brandLogo;
   return (
     <a className="dkc-brand" href="/" aria-label="Drumkit Clone home">
-      {logo ? <img src={typeof logo === "string" ? logo : (logo as { src?: string }).src || ""} alt="" width="28" height="28" /> : <span className="dkc-mark" aria-hidden="true" />}
-      <span>Drumkit Clone</span>
+      {logo ? <img className="brand-logo" src={typeof logo === "string" ? logo : (logo as { src?: string }).src || ""} alt="" width="28" height="28" /> : <span className="dkc-mark" aria-hidden="true" />}
+      <span>{config.brandName}</span>
     </a>
   );
 }
 
-// Sign-in is off while the site launches free first; <AccountArea /> returns here when it is turned on.
-export function SiteHeader(_props: { config?: SiteConfig; currentPath?: string } = {}) {
+// Sign-in and checkout are off while the site launches free first; they mount here when turned on.
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   const [open, setOpen] = useState(false);
   const path = usePathname();
-  const here = _props.currentPath ?? path ?? "";
+  const here = currentPath ?? path ?? "";
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
-  const links = site.nav.filter((n) => n.href !== "/");
+  const nav = config.nav || [];
   return (
     <header className="dkc-header">
       <div className="dkc-header-in">
-        <Brand />
+        <Brand config={config} />
         <nav className="dkc-nav" aria-label="Main">
-          {links.map((n) => (
-            <a key={n.href} href={n.href} aria-current={here === n.href ? "page" : undefined}>{n.label}</a>
+          {nav.map((n) => (
+            <a key={n.href} href={n.href} aria-current={here === n.href || (n.href !== "/" && here.startsWith(n.href)) ? "page" : undefined}>{n.label}</a>
           ))}
         </nav>
         <div className="dkc-header-end">
@@ -49,7 +46,7 @@ export function SiteHeader(_props: { config?: SiteConfig; currentPath?: string }
       </div>
       <div id="dkc-menu" className="dkc-menu" data-open={open ? "" : undefined} hidden={!open}>
         <nav aria-label="Phone">
-          {links.map((n) => (
+          {nav.map((n) => (
             <a key={n.href} href={n.href} aria-current={here === n.href ? "page" : undefined} onClick={() => setOpen(false)}>{n.label}</a>
           ))}
         </nav>
@@ -58,9 +55,10 @@ export function SiteHeader(_props: { config?: SiteConfig; currentPath?: string }
   );
 }
 
-export function SiteFooter() {
-  const groups = site.footerGroups || [];
-  const note = site.footerNote;
+export function SiteFooter({ config }: { config: SiteConfig }) {
+  const groups = config.footerGroups || [];
+  const note = config.footerNote;
+  const email = config.contactEmail;
   return (
     <footer className="dkc-footer">
       <div className="dkc-footer-in">

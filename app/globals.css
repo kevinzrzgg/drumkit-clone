@@ -128,7 +128,7 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px
 .dkc-status-ok { color: var(--dkc-green); font-weight: 700; margin: 8px 0 0; }
 
 /* Below the tool */
-.dkc-body { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.dkc-body { box-sizing: border-box; width: 100%; max-width: 1272px; margin-inline: auto; grid-column: 1 / -1; max-width: 1272px; margin-inline: auto; box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 .dkc-body section { margin-top: 56px; }
 .dkc-lede { font-size: 19px; max-width: 62ch; margin: 0 0 18px; }
 .dkc-points { display: grid; gap: 14px; margin: 18px 0 0; padding: 0; list-style: none; }
@@ -215,7 +215,7 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px
 }
 
 /* Tool refinements after the first render */
-.dkc-hero { padding-top: 20px; }
+.dkc-hero { box-sizing: border-box; width: 100%; max-width: 1272px; margin-inline: auto; grid-column: 1 / -1; max-width: 1272px; margin-inline: auto; box-sizing: border-box; padding-top: 20px; }
 .dkc-sens { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; flex: 1 1 260px; }
 .dkc-sens > .ss-field-label, .dkc-sens > .ss-field-value { white-space: nowrap; }
 .dkc-sens > .ss-field-control { flex: 1 1 140px; min-width: 0; }
@@ -253,3 +253,11 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px
 @media (max-width: 760px) {
   .dkc-table.ss-scroll { padding: 12px; }
 }
+
+/* one content edge, inner pages: kit sections and their closing share the home's edge */
+main > .ss-section { grid-column: 1 / -1; max-width: 1272px; margin-inline: auto; box-sizing: border-box; padding-inline: 36px; }
+.ss-scroll.dkc-table { background: transparent; box-sizing: border-box; margin-inline: auto; }
+@media (max-width: 720px) { main > .ss-section { padding-inline: 16px; } }
+main > .dkc-hero, main > .dkc-body { box-sizing: border-box; }
+main > section.ss-section:not([data-reading]) > .ss-container { padding-inline: 0; }
+.ss-section[data-reading] > .ss-container { padding-inline: 0; }

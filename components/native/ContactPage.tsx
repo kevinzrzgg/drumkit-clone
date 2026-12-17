@@ -1,5 +1,6 @@
 import { Section } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { site } from "@/components/site/site";
 import { BackToTool, FaqBlock, onPage, PageHead, Sections, type ContentSection } from "@/components/site/Parts";
 import { ContactForm } from "@/components/site/ContactForm";
 import content from "@/content/contact.json";
@@ -15,7 +16,7 @@ export default function ContactPage() {
   return (
     <>
       <a className="dkc-skip" href="#main">{ui.skipLabel}</a>
-      <SiteHeader />
+      <SiteHeader config={site} />
       <main id="main">
         <div className="dkc-read">
           <PageHead title={c.title} text={c.heroText} />
@@ -26,7 +27,7 @@ export default function ContactPage() {
           <Sections sections={rest} />
         </div>
       </main>
-      <SiteFooter />
+      <SiteFooter config={site} />
     </>
   );
 }

@@ -1,5 +1,6 @@
 import home from "@/content/home.json";
 import config from "@/lib/site-config.json";
+import { site } from "@/components/site/site";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { LoopToKit } from "@/components/native/LoopToKit";
 import { Sections, FaqBlock, type ContentSection } from "@/components/site/Parts";
@@ -13,7 +14,7 @@ export default function HomePage() {
   return (
     <>
       <a className="dkc-skip" href="#main">{ui.skipLabel}</a>
-      <SiteHeader />
+      <SiteHeader config={site} />
       <main id="main">
         <section className="dkc-hero" aria-labelledby="dkc-title">
           <h1 id="dkc-title">{c.h1}</h1>
@@ -29,7 +30,7 @@ export default function HomePage() {
           />
         </div>
       </main>
-      <SiteFooter />
+      <SiteFooter config={site} />
     </>
   );
 }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { site } from "@/components/site/site";
 import { Section } from "@/components/Layout";
 import { Sections } from "@/components/site/Parts";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
@@ -25,7 +26,7 @@ export default function PricingPage() {
   return (
     <>
       <a className="dkc-skip" href="#main">{ui.skipLabel}</a>
-      <SiteHeader />
+      <SiteHeader config={site} />
       <main id="main">
         <PageHead title="Drumkit Clone pricing" text={c.heroText} />
         <Section id="plans" title={plans?.title || "The plans"} aside={t ? undefined : undefined}>
@@ -62,7 +63,7 @@ export default function PricingPage() {
         <FaqBlock items={c.faq} />
         <BackToTool title={ui.backTitle} line={ui.backLine} />
       </main>
-      <SiteFooter />
+      <SiteFooter config={site} />
     </>
   );
 }

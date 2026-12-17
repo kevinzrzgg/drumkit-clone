@@ -1,5 +1,6 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { BackToTool, FaqBlock, onPage, PageHead, Sections, type ContentSection } from "@/components/site/Parts";
+import { site } from "@/components/site/site";
 import { uiStringsFor } from "@/lib/ui-strings";
 import content from "@/content/cookies.json";
 
@@ -10,7 +11,7 @@ export default function CookiesPage() {
   return (
     <>
       <a className="dkc-skip" href="#main">{ui.skipLabel}</a>
-      <SiteHeader />
+      <SiteHeader config={site} />
       <main id="main">
         <div className="dkc-read dkc-legal">
           <div className="dkc-legal-grid">
@@ -22,7 +23,7 @@ export default function CookiesPage() {
           <BackToTool title={ui.backTitle} line={ui.backLine} />
         </div>
       </main>
-      <SiteFooter />
+      <SiteFooter config={site} />
     </>
   );
 }

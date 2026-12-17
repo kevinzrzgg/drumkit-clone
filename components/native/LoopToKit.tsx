@@ -195,7 +195,7 @@ export function LoopToKit({ ui, id }: { ui: UiStrings; id: string }) {
           <div className="dkc-row">
             <PrimaryAction className="dkc-primary" aria-disabled={notReady || stage === "working"} aria-busy={stage === "working"}
               hint={stage === "working" ? undefined : ui.addLoopHint}
-              data-tool-run="" onClick={() => { if (stage === "working") { cancel(); return; } if (load) { void slice(); } else { document.getElementById(inputId)?.focus(); setOver(true); window.setTimeout(() => setOver(false), 600); } }}>
+              data-tool-run="" data-tool-primary="" data-tool-action="primary" data-jtbd-action="primary" onClick={() => { if (stage === "working") { cancel(); return; } if (load) { void slice(); } else { document.getElementById(inputId)?.focus(); setOver(true); window.setTimeout(() => setOver(false), 600); } }}>
               {stage === "working" ? `${ui.slicing}…` : notReady ? ui.addLoop : ui.sliceLoop}
             </PrimaryAction>
             <button type="button" className="dkc-link" data-demo-sample="" onClick={() => onFile(demoLoopFile())}>{ui.tryDemo}</button>
