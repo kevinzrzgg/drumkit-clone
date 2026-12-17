@@ -136,10 +136,10 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px
 .dkc-points h3 { margin: 0 0 6px; font-size: 19px; }
 .dkc-points p { margin: 0; }
 .dkc-steps { counter-reset: dkc; display: grid; gap: 14px; margin: 18px 0 0; padding: 0; list-style: none; }
-.dkc-steps li { counter-increment: dkc; display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; }
-.dkc-steps li::before { content: counter(dkc); width: 44px; height: 44px; border-radius: 50%; background: var(--dkc-ink); color: var(--dkc-yellow); display: grid; place-items: center; font-weight: 700; }
-.dkc-steps h3 { margin: 8px 0 4px; font-size: 18px; }
-.dkc-steps p { margin: 0; }
+.dkc-steps li { counter-increment: dkc; display: grid; grid-template-columns: 44px 1fr; gap: 4px 14px; align-items: start; }
+.dkc-steps li::before { content: counter(dkc); width: 44px; height: 44px; border-radius: 50%; background: var(--dkc-ink); color: var(--dkc-yellow); display: grid; place-items: center; grid-row: 1 / span 2; font-weight: 700; }
+.dkc-steps h3 { margin: 8px 0 0; font-size: 18px; grid-column: 2; }
+.dkc-steps p { margin: 0; grid-column: 2; }
 .dkc-table-wrap { overflow-x: auto; margin-top: 18px; border-radius: var(--radius); }
 .dkc-table { width: 100%; border-collapse: collapse; background: var(--dkc-paper); font-size: 16px; }
 .dkc-table th, .dkc-table td { padding: 12px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--dkc-paper-deep); }
@@ -266,7 +266,9 @@ main > section.ss-section.ss-band .ss-container { padding-inline: 0; }
 .dkc-home { padding: 0; max-width: none; }
 .dkc-header-in, .dkc-footer-in, .dkc-hero, .dkc-body, .dkc-footer-small, main > .ss-section { box-sizing: border-box; width: 100%; max-width: calc(1200px + 2 * 14px); margin-inline: auto; padding-inline: 14px; }
 main > .ss-section, .dkc-hero { grid-column: 1 / -1; }
-main > .ss-section .ss-container, main > .ss-section .ss-lines, .dkc-body > * { padding-inline: 0; }
+main > .ss-section .ss-container, main > .ss-section .ss-lines { padding-inline: 0; }
+.ss-section.ss-lines > .ss-container { width: 100%; max-width: 1228px; padding-inline: 14px; }
+.ss-section.ss-lines .ss-head, .ss-section.ss-lines .ss-body { padding-inline: 0; max-width: none; }
 @media (max-width: 720px) { main > .ss-section { padding-inline: 14px; } }
 
 /* Inner pages: the kit's feature column sits centred 36px inside the section; the home sets its body on the section's left edge, so kit sections join it. */
