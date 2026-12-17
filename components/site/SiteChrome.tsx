@@ -1,15 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import config from "@/lib/site-config.json";
+import type { SiteConfig } from "@/lib/site-config";
+const site = config as unknown as SiteConfig;
 import { uiStringsFor } from "@/lib/ui-strings";
-import { AccountArea } from "@/components/AccountArea";
 
 const ui = uiStringsFor("en");
-const email = (config as { contactEmail?: string }).contactEmail;
+const email = site.contactEmail;
 
 function Brand() {
-  const logo = config.brandLogo;
+  const logo = site.brandLogo;
   return (
     <a className="dkc-brand" href="/" aria-label="Drumkit Clone home">
       {logo ? <img src={typeof logo === "string" ? logo : (logo as { src?: string }).src || ""} alt="" width="28" height="28" /> : <span className="dkc-mark" aria-hidden="true" />}
@@ -18,17 +20,18 @@ function Brand() {
   );
 }
 
-export function SiteHeader() {
+// Sign-in is off while the site launches free first; <AccountArea /> returns here when it is turned on.
+export function SiteHeader(_props: { config?: SiteConfig; currentPath?: string } = {}) {
   const [open, setOpen] = useState(false);
-  const [here, setHere] = useState("");
+  const path = usePathname();
+  const here = _props.currentPath ?? path ?? "";
   useEffect(() => {
-    setHere(window.location.pathname);
     if (!open) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
-  const links = config.nav.filter((n) => n.href !== "/");
+  const links = site.nav.filter((n) => n.href !== "/");
   return (
     <header className="dkc-header">
       <div className="dkc-header-in">
@@ -39,7 +42,6 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="dkc-header-end">
-          <AccountArea />
           <button type="button" className="dkc-menu-btn" aria-expanded={open} aria-controls="dkc-menu" aria-label={open ? ui.closeLabel : ui.menuLabel} onClick={() => setOpen((o) => !o)}>
             <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">{open ? <path d="M5 5l10 10M15 5L5 15" /> : <path d="M3 6h14M3 10h14M3 14h14" />}</svg>
           </button>
@@ -51,15 +53,14 @@ export function SiteHeader() {
             <a key={n.href} href={n.href} aria-current={here === n.href ? "page" : undefined} onClick={() => setOpen(false)}>{n.label}</a>
           ))}
         </nav>
-        <AccountArea layout="list" />
       </div>
     </header>
   );
 }
 
 export function SiteFooter() {
-  const groups = config.footerGroups || [];
-  const note = (config as { footerNote?: string }).footerNote;
+  const groups = site.footerGroups || [];
+  const note = site.footerNote;
   return (
     <footer className="dkc-footer">
       <div className="dkc-footer-in">
@@ -75,9 +76,9 @@ export function SiteFooter() {
           <a href="/contact/">{ui.footerContact}</a>
         </div>
       </div>
-      <div className="dkc-footer-small">
+      <div className="dkc-footer-small"><div>
         {note ? <p>{note}</p> : null}
-        <p>© {new Date().getFullYear()} Drumkit Clone · <a href="https://shipsite.ai" rel="noopener">Made with ShipSite</a></p>
+        <p>© {new Date().getFullYear()} Drumkit Clone · <a href="https://shipsite.ai" rel="noopener">Made with ShipSite</a></p></div>
       </div>
     </footer>
   );

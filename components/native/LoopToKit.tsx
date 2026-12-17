@@ -33,6 +33,37 @@ export function LoopToKit({ ui, id }: { ui: UiStrings; id: string }) {
   }, []);
   useEffect(() => { if (dataRef.current) setBars(waveform(dataRef.current, barCount)); }, [barCount]);
   const [progress, setProgress] = useState(0);
+  const [exported, setExported] = useState(false);
+
+  // A 16-bit WAV with three channels (kick, snare, hi-hat), each hit where it sat in the loop.
+  const exportWav = () => {
+    if (!load) return;
+    const buf = load.buffer;
+    const rate = buf.sampleRate;
+    const len = buf.length;
+    const src = buf.getChannelData(0);
+    const chans = [Float32Array.from(src), new Float32Array(len), new Float32Array(len)];
+    for (const hit of hits) {
+      const a = Math.round(hit.start * rate);
+      const b = Math.min(len, Math.round(hit.end * rate));
+      const out = chans[hit.kind === "K" ? 0 : hit.kind === "S" ? 1 : 2];
+      for (let i = a; i < b; i++) out[i] = src[i];
+    }
+    const bytes = 44 + len * 3 * 2;
+    const dw = new DataView(new ArrayBuffer(bytes));
+    const str = (o, s) => { for (let i = 0; i < s.length; i++) dw.setUint8(o + i, s.charCodeAt(i)); };
+    str(0, "RIFF"); dw.setUint32(4, bytes - 8, true); str(8, "WAVE"); str(12, "fmt ");
+    dw.setUint32(16, 16, true); dw.setUint16(20, 1, true); dw.setUint16(22, 3, true); dw.setUint32(24, rate, true);
+    dw.setUint32(28, rate * 6, true); dw.setUint16(32, 6, true); dw.setUint16(34, 16, true);
+    str(36, "data"); dw.setUint32(40, len * 6, true);
+    let o = 44;
+    for (let i = 0; i < len; i++) for (const c of chans) { const v = Math.max(-1, Math.min(1, c[i])); dw.setInt16(o, v < 0 ? v * 0x8000 : v * 0x7fff, true); o += 2; }
+    const name = (load.name.replace(/\.[^.]+$/, "") || "loop") + "-kit.wav";
+    const url = URL.createObjectURL(new Blob([dw], { type: "audio/wav" }));
+    const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+    setExported(true);
+  };
   const [playing, setPlaying] = useState(false);
   const [pressed, setPressed] = useState<string | null>(null);
   const overRef = useRef(false);
@@ -76,7 +107,7 @@ export function LoopToKit({ ui, id }: { ui: UiStrings; id: string }) {
     if (!target) return;
     const run = ++runRef.current;
     cancelRef.current = false;
-    setHits([]); setError(null);
+    setHits([]); setError(null); setExported(false);
     setProgress(0);
     setStage("working");
     await new Promise((r) => setTimeout(r, 30));
@@ -144,7 +175,7 @@ export function LoopToKit({ ui, id }: { ui: UiStrings; id: string }) {
   const frameState = stage === "working" ? "working" : stage === "error" ? "error" : stage === "success" ? "result" : "idle";
 
   return (
-    <div data-tool="loop-to-kit" data-state={kindState} data-error={error ? (error === "short" ? "too_short" : "unreadable_file") : undefined}>
+    <div data-tool="loop-to-kit" data-capability="loop-to-kit" data-operation="slice" data-state={kindState} data-error={error ? (error === "short" ? "too_short" : "unreadable_file") : undefined}>
       <ToolFrame id={id} label="Drumkit Clone" state={frameState} error={error ? (error === "short" ? "too_short" : "unreadable_file") : undefined} className="dkc-tool">
         <div className="dkc-work">
           <div className="dkc-dropwrap" data-over={over ? "" : undefined}
@@ -164,10 +195,10 @@ export function LoopToKit({ ui, id }: { ui: UiStrings; id: string }) {
           <div className="dkc-row">
             <PrimaryAction className="dkc-primary" aria-disabled={notReady || stage === "working"} aria-busy={stage === "working"}
               hint={stage === "working" ? undefined : ui.addLoopHint}
-              onClick={() => { if (stage === "working") { cancel(); return; } if (load) { void slice(); } else { document.getElementById(inputId)?.focus(); setOver(true); window.setTimeout(() => setOver(false), 600); } }}>
+              data-tool-run="" onClick={() => { if (stage === "working") { cancel(); return; } if (load) { void slice(); } else { document.getElementById(inputId)?.focus(); setOver(true); window.setTimeout(() => setOver(false), 600); } }}>
               {stage === "working" ? `${ui.slicing}…` : notReady ? ui.addLoop : ui.sliceLoop}
             </PrimaryAction>
-            <button type="button" className="dkc-link" onClick={() => onFile(demoLoopFile())}>{ui.tryDemo}</button>
+            <button type="button" className="dkc-link" data-demo-sample="" onClick={() => onFile(demoLoopFile())}>{ui.tryDemo}</button>
           </div>
           <div className="dkc-stage" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)} aria-label={ui.findingHits} hidden={stage !== "working"}>
             <span className="dkc-stage-text">{`${ui.findingHits}… ${Math.round(progress * 100)}%`}</span>
@@ -190,6 +221,10 @@ export function LoopToKit({ ui, id }: { ui: UiStrings; id: string }) {
               <button type="button" className="dkc-ghost" onClick={() => void slice()} disabled={!load || stage === "working"}>{ui.reSlice}</button>
             </div>
             {stage === "success" && !hits.length ? <p className="dkc-error" role="status">{ui.noHits}</p> : null}
+            <p className="dkc-export-line" hidden={!shown}>
+              <button type="button" className="dkc-ghost" onClick={exportWav}>{ui.exportWav}</button>
+              {exported ? <span role="status">{ui.exported}</span> : null}
+            </p>
             <p className="dkc-count" data-tool-output="" aria-live="polite">{shown ? `${total} ${ui.hits} · ${counts.K} ${ui.kick} · ${counts.S} ${ui.snare} · ${counts.H} ${ui.hiHat}` : ""}</p>
             <div className="dkc-pads" aria-hidden={!shown}>
               {(["K", "S", "H"] as HitKind[]).map((kind) => (

@@ -6,6 +6,8 @@ export type UiStrings = typeof en;
 const en = {
   // chrome
   menuLabel: "Menu",
+  exportWav: "Download kit (WAV)",
+  exported: "Saved",
   closeLabel: "Close menu",
   footerNav: "Pages",
   footerLegal: "Legal",
