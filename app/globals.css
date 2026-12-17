@@ -73,7 +73,7 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px
 .dkc-btn-ghost { background: transparent; color: var(--dkc-ink); }
 .dkc-btn-ghost:hover { background: var(--dkc-ink); color: var(--dkc-yellow); }
 .dkc-btn-ghost:active { background: var(--dkc-yellow-deep); color: var(--dkc-ink); }
-.dkc-link { color: var(--dkc-ink); font-weight: 700; text-decoration: underline; }
+.dkc-link { color: var(--dkc-ink); font-weight: 700; text-decoration: underline; cursor: pointer; font-family: inherit; font-size: inherit; background: none; border: 0; padding: 0; }
 
 /* Inputs and upload */
 .dkc-file { display: flex; flex-direction: column; gap: 10px; }
@@ -182,7 +182,7 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px
 .ss-faq { gap: 8px; }
 .ss-faq-item { background: color-mix(in srgb, var(--dkc-ink) 5%, transparent); border-radius: 12px; padding-inline: 18px; margin-bottom: 8px; }
 .dkc-legal-grid + section { margin-top: 40px; }
-.dkc-contact { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px 48px; margin-top: 28px; align-items: start; }
+.dkc-contact { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 28px; align-items: start; }
 .dkc-form { background: var(--dkc-paper); border-radius: var(--radius); padding: 24px; display: grid; gap: 16px; }
 .dkc-form label { display: grid; gap: 6px; font-weight: 700; }
 .dkc-form input, .dkc-form textarea, .dkc-form select { width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 14px; border: 2px solid var(--dkc-ink); border-radius: var(--radius-sm); background: #fff; color: var(--dkc-ink); font: inherit; }
@@ -193,7 +193,7 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px
 .dkc-contact-side { display: grid; gap: 14px; }
 .dkc-contact-side section { margin-top: 0; }
 .dkc-plan-note { background: var(--dkc-paper); border-radius: var(--radius); padding: 14px 20px; margin: 0 0 22px; font-weight: 700; }
-.dkc-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 18px; margin: 24px 0 0; }
+.dkc-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 18px; margin: 24px 0 0; }
 .dkc-plan { background: var(--dkc-paper); border-radius: var(--radius); padding: 22px; display: grid; gap: 8px; align-content: start; }
 .dkc-plan h3 { margin: 0; font-size: 22px; }
 .dkc-plan p { margin: 0; }
@@ -220,7 +220,7 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px
 .dkc-footer-brand { display: flex; gap: 10px; align-items: center; font-weight: 700; font-size: 20px; }
 
 @media (max-width: 860px) {
-  .dkc-grid, .dkc-contact, .dkc-legal-grid { grid-template-columns: minmax(0,1fr); }
+  .dkc-grid, .dkc-legal-grid { grid-template-columns: minmax(0,1fr); }
   .dkc-onpage { order: -1; }
   .dkc-footer-in { grid-template-columns: 1fr 1fr; }
 }

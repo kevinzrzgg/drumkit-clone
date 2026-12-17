@@ -16,11 +16,11 @@ export default function HomePage() {
       <a className="dkc-skip" href="#main">{ui.skipLabel}</a>
       <SiteHeader config={site} />
       <main id="main">
-        <section className="dkc-hero" aria-labelledby="dkc-title">
+        <div className="dkc-hero">
           <h1 id="dkc-title">{c.h1}</h1>
           <LoopToKit ui={ui} id="loop-to-kit" />
           <p className="dkc-lede">{c.heroText || c.lede || hero?.lede}</p>
-        </section>
+        </div>
         <div className="dkc-body">
           <Sections
             sections={c.sections}
