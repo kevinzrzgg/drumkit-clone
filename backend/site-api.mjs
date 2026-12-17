@@ -30,9 +30,16 @@ export async function handleSiteApi(request, env, ctx, pathname) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json(400, { ok: false, error: "email_invalid" });
     if (!env.DB) return json(503, { ok: false, error: "store_unavailable" });
     try {
-      await env.DB.prepare("INSERT INTO contact_messages (email, name, message, page, created_at) VALUES (?, ?, ?, ?, ?)")
-        .bind(email, name, message, String(body?.page ?? "/contact/").slice(0, 200), Date.now())
-        .run();
+      const page = String(body?.page ?? "/contact/").slice(0, 200);
+      const createdAt = Date.now();
+      const id = "msg_" + [...crypto.getRandomValues(new Uint8Array(8))].map((b) => b.toString(16).padStart(2, "0")).join("");
+      const payload = JSON.stringify({ name, email, message });
+      await env.DB.batch([
+        env.DB.prepare("INSERT INTO contact_messages (email, name, message, page, created_at) VALUES (?, ?, ?, ?, ?)")
+          .bind(email, name, message, page, createdAt),
+        env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+          .bind(id, page, payload, createdAt),
+      ]);
     } catch {
       return json(503, { ok: false, error: "store_failed" });
     }

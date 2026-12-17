@@ -145,6 +145,9 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px
 .dkc-table th, .dkc-table td { padding: 12px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--dkc-paper-deep); }
 .dkc-table th { background: var(--dkc-ink); color: var(--dkc-yellow); }
 .dkc-table td:first-child { font-weight: 700; }
+.dkc-table th:first-child, .dkc-table td:first-child { min-width: 9.5rem; }
+.dkc-table th:not(:first-child) { min-width: 7.5rem; }
+.dkc-table th { overflow-wrap: normal; }
 .dkc-faq { max-width: 860px; }
 .dkc-faq details { background: var(--dkc-paper); border-radius: var(--radius); padding: 0 20px; margin-top: 12px; }
 .dkc-faq summary { cursor: pointer; font-weight: 700; padding: 16px 0; min-height: 44px; box-sizing: border-box; }

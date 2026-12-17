@@ -36,7 +36,7 @@
         },
         {
           "title": "Pro, billed yearly",
-          "body": "$6.67 a month, save 17%, billed $80 a year. 20 cloud songs a month."
+          "body": "$6.67 a month, save 17%, billed $80 a year. The same 20 cloud songs as monthly, at the price of 10 months."
         },
         {
           "title": "Credit pack",
@@ -62,6 +62,7 @@
               "Sign-in",
               "Not needed",
               "Comes with buying",
+              "Comes with buying",
               "Comes with buying"
             ]
           },
@@ -70,7 +71,8 @@
               "Renews",
               "Never",
               "Every month",
-              "Every year"
+              "Every year",
+              "Never"
             ]
           },
           {

@@ -928,13 +928,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1078,5 +1071,12 @@
       ]
     }
   ],
-  "footerNote": "Drumkit Clone is an independent site run by its owner and is not affiliated with any sampler, software or sample brand. The free tool runs on your own device and your audio is never uploaded."
+  "footerNote": "Drumkit Clone is an independent site run by its owner and is not affiliated with any sampler, software or sample brand. The free tool runs on your own device and your audio is never uploaded.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  }
 }

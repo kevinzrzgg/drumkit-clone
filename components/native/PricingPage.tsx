@@ -54,7 +54,7 @@ export default function PricingPage() {
               <table>
                 {compare.table.caption ? <caption>{compare.table.caption}</caption> : null}
                 <thead><tr><th scope="col">{ui.feature}</th>{compare.table.columns.map((col) => <th key={col} scope="col">{col}</th>)}</tr></thead>
-                <tbody>{compare.table.rows.map((r, n) => <tr key={n}><th scope="row">{r.cells[0]}</th>{r.cells.slice(1).map((v, j) => <td key={j}>{v}</td>)}</tr>)}</tbody>
+                <tbody>{compare.table.rows.map((r, n) => <tr key={n}><td className="dkc-rowhead">{r.cells[0]}</td>{r.cells.slice(1).map((v, j) => <td key={j}>{v}</td>)}</tr>)}</tbody>
               </table>
             </div>
           ) : null}
