@@ -35,30 +35,32 @@ function fft(re: Float32Array, im: Float32Array): void {
   }
 }
 
-function frameFeatures(samples: Float32Array, at: number, rate: number, re: Float32Array, im: Float32Array, window: Float32Array) {
+function frameFeatures(samples: Float32Array, at: number, rate: number, re: Float32Array, im: Float32Array, window: Float32Array, prevMag: Float32Array, first: boolean) {
   let sum = 0;
   for (let i = 0; i < WIN; i++) {
     const v = at + i < samples.length ? samples[at + i] : 0;
     re[i] = v * window[i]; im[i] = 0; sum += v * v;
   }
   fft(re, im);
-  let low = 0, mid = 0, high = 0, total = 0;
+  let low = 0, mid = 0, high = 0, total = 0, flux = 0;
   const bins = WIN / 2;
   for (let b = 1; b < bins; b++) {
     const m = re[b] * re[b] + im[b] * im[b];
+    if (!first && m > prevMag[b]) flux += m - prevMag[b];
+    prevMag[b] = m;
     const hz = (b * rate) / WIN;
     total += m;
     if (hz < 150) low += m;
     else if (hz < 1500) mid += m;
     else if (hz > 4500) high += m;
   }
-  return { rms: Math.sqrt(sum / WIN), low: total ? low / total : 0, mid: total ? mid / total : 0, high: total ? high / total : 0 };
+  return { rms: Math.sqrt(sum / WIN), low: total ? low / total : 0, mid: total ? mid / total : 0, high: total ? high / total : 0, flux };
 }
 
 /**
  * Finds the hits in a loop. sensitivity 1..10: higher finds quieter hits.
  */
-type Feats = { rms: number; low: number; mid: number; high: number };
+type Feats = { rms: number; low: number; mid: number; high: number; flux: number };
 
 function collectFeatures(samples: Float32Array, rate: number): { feats: Feats[]; mean: number } {
   const frames = Math.max(1, Math.floor((samples.length - WIN) / HOP) + 1);
@@ -67,8 +69,9 @@ function collectFeatures(samples: Float32Array, rate: number): { feats: Feats[];
   for (let i = 0; i < WIN; i++) window[i] = 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / WIN);
   const feats: Feats[] = new Array(frames);
   let mean = 0;
+  const prevMag = new Float32Array(WIN / 2);
   for (let f = 0; f < frames; f++) {
-    feats[f] = frameFeatures(samples, f * HOP, rate, re, im, window);
+    feats[f] = frameFeatures(samples, f * HOP, rate, re, im, window, prevMag, f === 0);
     mean += feats[f].rms;
   }
   return { feats, mean: mean / frames };
@@ -91,9 +94,10 @@ export async function findHitsProgress(samples: Float32Array, rate: number, sens
   for (let i = 0; i < WIN; i++) window[i] = 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / WIN);
   const feats: Feats[] = new Array(frames);
   let mean = 0;
+  const prevMag = new Float32Array(WIN / 2);
   const CHUNK = 256;
   for (let f = 0; f < frames; f++) {
-    feats[f] = frameFeatures(samples, f * HOP, rate, re, im, window);
+    feats[f] = frameFeatures(samples, f * HOP, rate, re, im, window, prevMag, f === 0);
     mean += feats[f].rms;
     if (f % CHUNK === CHUNK - 1) {
       onProgress?.((f + 1) / frames * 0.9);
@@ -110,17 +114,20 @@ export async function findHitsProgress(samples: Float32Array, rate: number, sens
 function pickHits(samples: Float32Array, rate: number, sensitivity: number, feats: Feats[], mean: number): Hit[] {
   const sens = Math.min(10, Math.max(1, sensitivity));
   const frames = feats.length;
-  const threshold = Math.max(0.0035, mean * 0.55) * (0.4 + ((11 - sens) / 5) * 0.7);
+  const noise = Math.max(0.004, mean * 0.14);
+  const fluxMean = feats.reduce((a, x) => a + x.flux, 0) / Math.max(1, frames);
+  const threshold = Math.max(1e-6, fluxMean) * (3.2 - sens * 0.26);
   const gapFrames = Math.max(1, Math.floor((HIT_GAP_SECONDS * rate) / HOP));
   const peaks: number[] = [];
   let last = -gapFrames;
   for (let f = 0; f < frames - 1; f++) {
-    const e = feats[f].rms;
-    const prev = f ? feats[f - 1].rms : 0;
-    if (e < threshold || e < prev || e <= feats[f + 1].rms) continue;
-    const before = Math.min(prev, f > 1 ? feats[f - 2].rms : 0);
+    if (feats[f].rms < noise) continue;
+    const e = feats[f].flux;
+    const prev = f ? feats[f - 1].flux : 0;
+    if (e < threshold || e < prev || e <= feats[f + 1].flux) continue;
+    const before = Math.min(prev, f > 1 ? feats[f - 2].flux : 0);
     if (e < before * 1.25) continue;
-    if (f - last < gapFrames) { if (peaks.length && e > feats[peaks[peaks.length - 1]].rms) peaks[peaks.length - 1] = f; continue; }
+    if (f - last < gapFrames) { if (peaks.length && e > feats[peaks[peaks.length - 1]].flux) peaks[peaks.length - 1] = f; continue; }
     peaks.push(f); last = f;
   }
   const hits = peaks.map((f) => {
@@ -132,7 +139,7 @@ function pickHits(samples: Float32Array, rate: number, sensitivity: number, feat
   for (let i = 0; i < hits.length; i++) {
     const s = Math.round(hits[i].start * rate);
     const next = i + 1 < hits.length ? hits[i + 1].start * rate : samples.length;
-    hits[i].start = refineStart(samples, s, threshold) / rate;
+    hits[i].start = refineStart(samples, s, noise) / rate;
     hits[i].end = Math.min(next, s + maxLength) / rate;
   }
   return hits;

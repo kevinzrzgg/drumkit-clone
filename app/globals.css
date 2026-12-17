@@ -166,10 +166,10 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px
 .dkc-contact { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px 48px; margin-top: 28px; align-items: start; }
 .dkc-form { background: var(--dkc-paper); border-radius: var(--radius); padding: 24px; display: grid; gap: 16px; }
 .dkc-form label { display: grid; gap: 6px; font-weight: 700; }
-.dkc-form input, .dkc-form textarea { width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 14px; border: 2px solid var(--dkc-ink); border-radius: var(--radius-sm); background: #fff; color: var(--dkc-ink); font: inherit; }
+.dkc-form input, .dkc-form textarea, .dkc-form select { width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 14px; border: 2px solid var(--dkc-ink); border-radius: var(--radius-sm); background: #fff; color: var(--dkc-ink); font: inherit; }
 .dkc-form textarea { min-height: 150px; resize: vertical; }
-.dkc-form input:hover, .dkc-form textarea:hover { background: var(--dkc-yellow); }
-.dkc-form input:focus-visible, .dkc-form textarea:focus-visible { outline: 3px solid var(--dkc-ink); outline-offset: 2px; }
+.dkc-form input:hover, .dkc-form textarea:hover, .dkc-form select:hover { background: var(--dkc-yellow); }
+.dkc-form input:focus-visible, .dkc-form textarea:focus-visible, .dkc-form select:focus-visible { outline: 3px solid var(--dkc-ink); outline-offset: 2px; }
 .dkc-form input:user-invalid, .dkc-form textarea:user-invalid { border-color: var(--dkc-red); }
 .dkc-contact-side { display: grid; gap: 14px; }
 .dkc-contact-side section { margin-top: 0; }
@@ -271,3 +271,8 @@ main > .ss-section .ss-container, main > .ss-section .ss-lines, .dkc-body > * { 
 
 /* Inner pages: the kit's feature column sits centred 36px inside the section; the home sets its body on the section's left edge, so kit sections join it. */
 main > .ss-section > .ss-container, main > .ss-section > .ss-feature, .dkc-body > section > .ss-container, .dkc-body > section > .ss-feature { grid-column: 1 / -1; }
+.dkc-form select { appearance: none; -webkit-appearance: none; padding-right: 40px; background-image: linear-gradient(45deg, transparent 50%, var(--dkc-ink) 50%), linear-gradient(135deg, var(--dkc-ink) 50%, transparent 50%); background-position: calc(100% - 20px) 55%, calc(100% - 14px) 55%; background-size: 6px 6px; background-repeat: no-repeat; }
+.dkc-form select:hover { background-image: linear-gradient(45deg, transparent 50%, var(--dkc-ink) 50%), linear-gradient(135deg, var(--dkc-ink) 50%, transparent 50%); }
+.dkc-contact { display: grid; gap: 16px; }
+.dkc-contact form { max-width: 640px; }
+.dkc-contact[data-state="success"] .dkc-form-status { color: var(--dkc-ink); font-weight: 700; }
