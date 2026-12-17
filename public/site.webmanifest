@@ -1,0 +1,16 @@
+{
+  "name": "Drumkit Clone",
+  "short_name": "Drumkit Clone",
+  "description": "Turn a drum loop into a playable kit in your browser. Automatic chopping, kick/snare/hi-hat sorting, pad preview and WAV export. Free, no sign-up.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f3cd2e",
+  "theme_color": "#f3cd2e",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "title": "Terms of Service | Drumkit Clone",
+  "description": "The terms for using Drumkit Clone: acceptable use, what is and is not promised, liability, ending your account and paid plans, and that the site is independent.",
+  "h1": "Terms of Service",
+  "heroText": "These terms cover your use of Drumkit Clone, an independent site run by its owner. By using the tool you accept them.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "use",
+      "title": "Acceptable use",
+      "body": "Load only audio you are allowed to use.",
+      "items": [
+        {
+          "title": "Your audio",
+          "body": "You are responsible for having the rights to the loops you load and for what you make from them."
+        },
+        {
+          "title": "Fair use of the service",
+          "body": "Do not attempt to break the tool, overload it or resell access to it."
+        }
+      ]
+    },
+    {
+      "id": "warranty",
+      "title": "What is not promised",
+      "body": "The tool is provided as is. Hit sorting can be wrong on busy loops and no particular result is guaranteed."
+    },
+    {
+      "id": "liability",
+      "title": "Liability and ending",
+      "body": "The site is not liable for loss arising from use of the tool. A paid plan [renews as described on the pricing page](/pricing/) until you cancel, and an account that breaks these terms may be closed."
+    },
+    {
+      "id": "independence",
+      "title": "Independent site",
+      "body": "Drumkit Clone is independent and not affiliated with, endorsed or sponsored by any hardware, software or sample brand named on the site."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Service",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Drumkit Clone"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "Drumkit Clone"
+    }
+  }
+}

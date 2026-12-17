@@ -1,0 +1,178 @@
+{
+  "title": "Drumkit Clone Pricing: Free Tool, Pro and Credit Pack",
+  "description": "Drumkit Clone is free on your own device. Pro adds 20 cloud songs a month for $8, or $80 a year. A credit pack gives 5 cloud songs once.",
+  "h1": "Drumkit Clone pricing",
+  "heroText": "These plans are for beatmakers who clone loops every week and want the result from the cloud instead of waiting on their own device. A cloud song is one audio file that a stronger cloud model processes on the site's server. The free tool on the [home page](/) stays free either way.",
+  "ctas": [
+    {
+      "label": "Get Pro monthly",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Pro yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-annual",
+      "provider": "stripe"
+    },
+    {
+      "label": "Buy the credit pack",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pack",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "The plans",
+      "body": "Four ways to use Drumkit Clone. Only the paid ones include cloud songs.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. The whole tool on your own device, no sign-in. No cloud songs."
+        },
+        {
+          "title": "Pro – recommended",
+          "body": "$8 a month. 20 cloud songs a month. No waiting on your device: results come from the cloud."
+        },
+        {
+          "title": "Pro, billed yearly",
+          "body": "$6.67 a month, save 17%, billed $80 a year. 20 cloud songs a month."
+        },
+        {
+          "title": "Credit pack",
+          "body": "$3.99 once. 5 cloud songs. Pay once for a quick cloud result, with nothing to renew."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "What differs",
+      "body": "The cards carry the prices. This table shows the rest.",
+      "table": {
+        "caption": "Plans compared",
+        "columns": [
+          "Free",
+          "Pro monthly",
+          "Pro yearly",
+          "Credit pack"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Sign-in",
+              "Not needed",
+              "Comes with buying",
+              "Comes with buying"
+            ]
+          },
+          {
+            "cells": [
+              "Renews",
+              "Never",
+              "Every month",
+              "Every year"
+            ]
+          },
+          {
+            "cells": [
+              "Unused cloud songs",
+              "None to keep",
+              "Reset each month",
+              "Reset each month"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-17"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Answers on cancelling, paying and refunds."
+    },
+    {
+      "id": "assurance",
+      "title": "Checkout",
+      "body": "Secure checkout. Cancel anytime."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I cancel, and what happens after?",
+      "answer": "Cancel from your account at any time. You keep your remaining cloud songs until the end of the period you paid for, then nothing is charged again. The free tool on the [home page](/) keeps working without a plan."
+    },
+    {
+      "question": "How do I pay?",
+      "answer": "By card through a hosted checkout. Your card details stay with the payment provider and never reach this site; the [privacy policy](/privacy/) lists what is kept."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Refunds follow the [refund policy](/refund/), which explains who qualifies, how to ask and how long it takes."
+    },
+    {
+      "question": "Does a plan change the free tool?",
+      "answer": "No. The tool on your device works the same with or without a plan, and it stays free when a plan's cloud songs are used up."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/pricing/",
+        "name": "Drumkit Clone pricing",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Drumkit Clone"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://site.example/pricing/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I cancel, and what happens after?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel from your account at any time. You keep your remaining cloud songs until the end of the period you paid for, then nothing is charged again. The free tool on the home page keeps working without a plan."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I pay?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "By card through a hosted checkout. Your card details stay with the payment provider and never reach this site; the privacy policy lists what is kept."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Refunds follow the refund policy, which explains who qualifies, how to ask and how long it takes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a plan change the free tool?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The tool on your device works the same with or without a plan, and it stays free when a plan's cloud songs are used up."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

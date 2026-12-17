@@ -1,0 +1,10 @@
+{
+  "available": [
+    "/images/pads-in-hand.png",
+    "/images/vision-manifest.json",
+    "/images/entities/sign-in.svg",
+    "/images/entities/renews.svg",
+    "/images/entities/unused-cloud-songs.svg"
+  ],
+  "missing": []
+}

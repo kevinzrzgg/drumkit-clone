@@ -1,0 +1,149 @@
+{
+  "title": "Drumkit Clone – Make a Drum Kit From Any Loop, Free",
+  "description": "Drumkit Clone slices an uploaded drum loop into one-shot kick, snare and hi-hat samples you can play as pads. Free, runs in your browser, no sign-in.",
+  "h1": "Drumkit Clone: Make a Drum Kit From Any Loop",
+  "heroText": "Drumkit Clone turns a drum loop into a playable kit. Upload the loop and every hit is detected, sliced into one-shots and sorted onto kick, snare and hi-hat pads you can play straight away. It is free and runs in your browser with no sign-in.",
+  "ctas": [
+    {
+      "label": "Make my drum kit",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the cloud plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "There is nothing to install and no account to open. Four steps take you from a loop to a kit.",
+      "steps": [
+        {
+          "title": "Add your loop",
+          "body": "Choose an audio file of a drum loop. It is read on your own device and never uploaded, using the [browser's audio tools](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API)."
+        },
+        {
+          "title": "Detect the hits",
+          "body": "Every hit in the loop is found and marked, even the quiet ones between the loud beats."
+        },
+        {
+          "title": "Sort onto pads",
+          "body": "Each hit is cut out as a one-shot and placed on the kick, snare or hi-hat pad it sounds like."
+        },
+        {
+          "title": "Play the pads",
+          "body": "Tap the pads to hear your kit, one hit at a time. Playing a sound inside a page relies on the browser's own [audio decoding](https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData), which is why this needs a recent browser such as Chrome or Edge."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What it cannot do yet",
+      "body": "The first version is deliberately small. These are its edges.",
+      "items": [
+        {
+          "title": "No export yet",
+          "body": "The kit plays on the page. It does not yet save as WAV files or a ZIP for your sampler."
+        },
+        {
+          "title": "No retuning",
+          "body": "Each one-shot keeps the pitch and length it had in the loop. Pads cannot be tuned or swapped yet."
+        },
+        {
+          "title": "Not a plugin",
+          "body": "There is no VST and nothing to download. It works only on this page."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions",
+      "body": "Short answers to what people ask before their first kit."
+    },
+    {
+      "id": "start",
+      "title": "Make your kit",
+      "body": "Drop in a loop and play your first kit now."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is sample chopping?",
+      "answer": "Sample chopping means cutting a recorded drum break into single hits so you can replay them in a new pattern. Drumkit Clone does the cutting and the sorting for you, where hand-editing would take minutes per loop."
+    },
+    {
+      "question": "What is a cloud song?",
+      "answer": "On a slow device the free job can take a while. A cloud song sends your audio to the site's server, where a stronger cloud model does the job. Cloud songs are never free: they come with the [paid plans](/pricing/)."
+    },
+    {
+      "question": "Is Drumkit Clone a plugin or a download?",
+      "answer": "Neither. It is a web page, so there is no installer and no VST to add to your DAW. The [terms](/terms/) cover what you may do with the kits you make."
+    },
+    {
+      "question": "Why are some hits on the wrong pad?",
+      "answer": "Sorting goes by how each hit sounds, so a snare with heavy reverb can land with the kicks. If a result looks wrong, [tell us](/contact/) which loop you used and what you expected."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://site.example/#tool",
+        "name": "Drumkit Clone",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "description": "Slices an uploaded drum loop into one-shot kick, snare and hi-hat samples on playable pads.",
+        "offers": {
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Drumkit Clone"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://site.example/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is sample chopping?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sample chopping means cutting a recorded drum break into single hits so you can replay them in a new pattern. Drumkit Clone does the cutting and the sorting for you, where hand-editing would take minutes per loop."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a cloud song?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On a slow device the free job can take a while. A cloud song sends your audio to the site's server, where a stronger cloud model does the job. Cloud songs are never free: they come with the paid plans."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Drumkit Clone a plugin or a download?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Neither. It is a web page, so there is no installer and no VST to add to your DAW. The terms cover what you may do with the kits you make."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why are some hits on the wrong pad?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sorting goes by how each hit sounds, so a snare with heavy reverb can land with the kicks. If a result looks wrong, tell us which loop you used and what you expected."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

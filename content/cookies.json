@@ -1,0 +1,38 @@
+{
+  "title": "Cookie Policy | Drumkit Clone",
+  "description": "Drumkit Clone uses only the cookies that sign-in and checkout need. No advertising or tracking cookies, so no consent banner. How to remove them.",
+  "h1": "Cookie Policy",
+  "heroText": "Drumkit Clone uses no advertising or tracking cookies. The only ones set are the ones sign-in and checkout need, so there is no consent banner.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "categories",
+      "title": "Cookie categories",
+      "body": "One category only.",
+      "items": [
+        {
+          "title": "Sign-in and checkout",
+          "body": "These keep you logged in and hold your checkout session. They are set when you sign in or pay, never before."
+        }
+      ]
+    },
+    {
+      "id": "consent",
+      "title": "Consent and withdrawal",
+      "body": "Because only necessary cookies are used, none is switched on by consent. To remove them, clear this site's cookies in your browser. What the site otherwise keeps is in the [privacy policy](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Cookie Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Drumkit Clone"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "Drumkit Clone"
+    }
+  }
+}
