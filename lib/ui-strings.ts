@@ -14,7 +14,7 @@ const en = {
   footerContact: "Contact",
   skipToContent: "Skip to content",
   // loop-to-kit
-  dropTitle: "Drop a drum loop here",
+  dropTitle: "Add a drum loop here",
   dropHint: "MP3, WAV or OGG · 2–10 s works best · never uploaded",
   chooseFile: "Choose file",
   chosen: "Loaded",
