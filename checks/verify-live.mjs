@@ -138,8 +138,7 @@ async function main() {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true });
   const page = await ctx.newPage();
   const consoleErrors = [], failed = [];
-  // WebKit logs a cancelled same-origin RSC prefetch (navigation away) as "access control checks": a cancel, not a failure.
-  const notice = /Report Only|report-only|access control checks/;
+  const notice = /Report Only|report-only/;
   page.on('console', (m) => { if (m.type() === 'error' && !notice.test(m.text())) consoleErrors.push(m.text().slice(0, 160)); });
   page.on('pageerror', (e) => consoleErrors.push(String(e).slice(0, 160)));
   page.on('requestfailed', (r) => { const u = new URL(r.url()); if (u.origin === new URL(SITE).origin) { const e = r.failure()?.errorText || ''; if (!/ABORTED|cancelled/i.test(e)) failed.push(`${r.method()} ${u.pathname} ${e}`); } });

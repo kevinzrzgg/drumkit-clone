@@ -208,7 +208,21 @@ export default {
     if (pathname === "/api" || pathname.startsWith("/api/")) {
       return handleSiteApi(request, env, ctx, pathname);
     }
-    const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
+    // Next's router-flight paths (/contact/__next.$c$path.__PAGE__.txt) carry
+    // a literal "$". The assets layer answers that with a redirect to the
+    // percent-encoded form, and WebKit fails the redirected fetch ("due to
+    // access control checks"), so a link click falls back to a full load in
+    // Safari. Ask the assets layer for the encoded path directly instead.
+    let assetRequest = request;
+    if (pathname.includes("$")) {
+      const encoded = new URL(request.url);
+      // The static export names the root page's flight file without "$c$";
+      // WebKit's router asks for it with, and the 404 (an HTML page) is a
+      // failed fetch for it. Serve the file the export did write.
+      encoded.pathname = pathname === "/__next.$c$__PAGE__.txt" ? "/__next.__PAGE__.txt" : pathname.replaceAll("$", "%24");
+      assetRequest = new Request(encoded, request);
+    }
+    const response = await retainedStyle(request, await env.ASSETS.fetch(assetRequest), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
