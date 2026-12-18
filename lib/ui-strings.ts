@@ -36,7 +36,7 @@ const en = {
   snare: "snare",
   hiHat: "hi-hat",
   noHits: "No hits found. Raise the sensitivity and re-slice.",
-  couldNotRead: "That file couldn't be read as audio. Try an MP3, WAV or OGG.",
+  couldNotRead: "The tool couldn't read that file as audio. Try an MP3, WAV or OGG.",
   tooShort: "That file is under half a second. Give the loop at least one bar.",
   pad: "{kind} {n}",
   loopTitle: "Your loop",
