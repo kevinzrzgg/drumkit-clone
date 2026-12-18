@@ -168,7 +168,7 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px
 .dkc-send:active { transform: translateY(1px); }
 .dkc-send:disabled, .dkc-send[aria-busy="true"] { opacity: .6; cursor: wait; }
 .dkc-send:focus-visible { outline: 3px solid var(--dkc-yellow); outline-offset: 2px; }
-.dkc-lede-after { margin: 28px 0 0; }
+.dkc-lede-after { margin: var(--ss-section) 0 0; }
 .dkc-pagehead h1 { font-size: clamp(32px, 4.5vw, 52px); margin: 0 0 14px; }
 .dkc-pagehead p { font-size: 19px; max-width: 62ch; margin: 0; }
 .dkc-legal-grid { display: grid; grid-template-columns: minmax(0, 62ch) 260px; gap: 32px 48px; align-items: start; margin-bottom: 24px; }
@@ -183,7 +183,7 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px
 .ss-faq { gap: 8px; }
 .ss-faq-item { background: color-mix(in srgb, var(--dkc-ink) 5%, transparent); border-radius: 12px; padding-inline: 18px; margin-bottom: 8px; }
 .dkc-legal-grid + section { margin-top: 40px; }
-.dkc-contact { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 28px; align-items: start; }
+.dkc-contact { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: var(--ss-section); align-items: start; }
 /* The form sits directly on the page's content edge (its text starts where the h1 and lede start);
    the fields carry the paper/ink look themselves, so no card surface insets them 24px off the edge. */
 .dkc-form { display: grid; gap: 16px; }
