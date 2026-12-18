@@ -208,6 +208,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-17"
+    },
+    {
+      "path": "/how-to-extract-drum-samples-from-a-song/",
+      "contentKey": "how-to-extract-drum-samples-from-a-song",
+      "role": "guide",
+      "title": "How to Extract Drum Samples from a Song (Free)",
+      "description": "Extract drum samples from any song: slice one-shot kicks, snares and hi-hats in your browser or a free DAW, then export WAV files for your sampler.",
+      "index": true,
+      "navLabel": "Extract Drum Samples",
+      "lastModified": "2026-12-18",
+      "canonical": "/how-to-extract-drum-samples-from-a-song/"
     }
   ],
   "nav": [
@@ -218,6 +229,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Extract Drum Samples",
+      "href": "/how-to-extract-drum-samples-from-a-song/"
     }
   ],
   "navGroups": [],

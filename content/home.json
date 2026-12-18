@@ -88,7 +88,7 @@
     },
     {
       "question": "Which loop length works best?",
-      "answer": "2 to 10 seconds, one or two bars of a clean drum break. Anything under half a second is refused. A loop with other instruments mixed in gives one-shots that carry those sounds too."
+      "answer": "2 to 10 seconds, one or two bars of a clean drum break. Anything under half a second is refused. A loop with other instruments mixed in gives one-shots that carry those sounds too. Starting from a full song? [Extract drum samples from a song](/how-to-extract-drum-samples-from-a-song/) shows how to pull a break out of it first."
     }
   ],
   "schema": {
@@ -151,7 +151,7 @@
             "name": "Which loop length works best?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "2 to 10 seconds, one or two bars of a clean drum break. Anything under half a second is refused. A loop with other instruments mixed in gives one-shots that carry those sounds too."
+              "text": "2 to 10 seconds, one or two bars of a clean drum break. Anything under half a second is refused. A loop with other instruments mixed in gives one-shots that carry those sounds too. Starting from a full song? [Extract drum samples from a song](/how-to-extract-drum-samples-from-a-song/) shows how to pull a break out of it first."
             }
           }
         ]
