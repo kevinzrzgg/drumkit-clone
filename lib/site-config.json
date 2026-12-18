@@ -736,7 +736,7 @@
           "actions": [
             {
               "do": "upload",
-              "target": "dkcFile",
+              "target": "dkcfile",
               "fixture": "music-wav"
             },
             {
@@ -824,7 +824,7 @@
           "actions": [
             {
               "do": "upload",
-              "target": "dkcFile",
+              "target": "dkcfile",
               "fixture": "text-csv"
             },
             {

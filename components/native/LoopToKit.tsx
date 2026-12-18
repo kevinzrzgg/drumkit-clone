@@ -183,7 +183,7 @@ export function LoopToKit({ ui, id }: { ui: UiStrings; id: string }) {
             onDragLeave={(e: DragEvent) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setOver(false); }}
             onDrop={(e: DragEvent) => { e.preventDefault(); setOver(false); onFile(e.dataTransfer.files?.[0]); }}>
           <Dropzone className="dkc-drop" over={over}
-            file={<input id="dkcFile" data-tool-input="dkcfile" type="file" accept="audio/*,.mp3,.wav,.ogg" onChange={(e: ChangeEvent<HTMLInputElement>) => onFile(e.target.files?.[0])} />}
+            file={<input id="dkcfile" data-tool-input="dkcfile" type="file" accept="audio/*,.mp3,.wav,.ogg" onChange={(e: ChangeEvent<HTMLInputElement>) => onFile(e.target.files?.[0])} />}
             choose={ui.chooseFile}>
             <svg className="dkc-upload" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 16V4m0 0L7 9m5-5 5 5" /><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" /></svg>
             <strong>{ui.dropTitle}</strong>
@@ -195,7 +195,7 @@ export function LoopToKit({ ui, id }: { ui: UiStrings; id: string }) {
           <div className="dkc-row">
             <PrimaryAction className="dkc-primary" aria-disabled={notReady || stage === "working"} aria-busy={stage === "working"}
               hint={stage === "working" ? undefined : ui.addLoopHint}
-              data-tool-run="" data-tool-primary="" data-tool-action="primary" data-jtbd-action="primary" onClick={() => { if (stage === "working") { cancel(); return; } if (load) { void slice(); } else { const el = document.getElementById("dkcFile") as HTMLInputElement | null; el?.focus(); setOver(true); window.setTimeout(() => setOver(false), 600); } }}>
+              data-tool-run="" data-tool-primary="" data-tool-action="primary" data-jtbd-action="primary" onClick={() => { if (stage === "working") { cancel(); return; } if (load) { void slice(); } else { const el = document.getElementById("dkcfile") as HTMLInputElement | null; el?.focus(); setOver(true); window.setTimeout(() => setOver(false), 600); } }}>
               {stage === "working" ? `${ui.slicing}…` : notReady ? ui.addLoop : ui.sliceLoop}
             </PrimaryAction>
             <button type="button" className="dkc-link" data-demo-sample="" onClick={() => onFile(demoLoopFile())}>{ui.tryDemo}</button>
