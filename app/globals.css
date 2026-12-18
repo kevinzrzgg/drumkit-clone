@@ -129,7 +129,6 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px
 
 /* Below the tool */
 .dkc-body { box-sizing: border-box; width: 100%; max-width: 1272px; margin-inline: auto; grid-column: 1 / -1; max-width: 1272px; margin-inline: auto; box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: 0; }
-.dkc-body section { margin-top: 56px; }
 .dkc-lede { font-size: 19px; max-width: 62ch; margin: 0 0 18px; }
 .dkc-points { display: grid; gap: 14px; margin: 18px 0 0; padding: 0; list-style: none; }
 .dkc-points li { background: var(--dkc-paper); border-radius: var(--radius); padding: 18px 20px; }
@@ -171,18 +170,18 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px
 .dkc-lede-after { margin: var(--ss-section) 0 0; }
 .dkc-pagehead h1 { font-size: clamp(32px, 4.5vw, 52px); margin: 0 0 14px; }
 .dkc-pagehead p { font-size: 19px; max-width: 62ch; margin: 0; }
-.dkc-legal-grid { display: grid; grid-template-columns: minmax(0, 62ch) 260px; gap: 32px 48px; align-items: start; margin-bottom: 24px; }
-.dkc-onpage { background: var(--dkc-paper); border-radius: var(--radius); padding: 16px 20px; text-align: left; }
+.dkc-legal-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+.dkc-onpage { background: var(--dkc-paper); border-radius: var(--radius); padding: 12px 16px; text-align: left; }
+.dkc-onpage p { font-weight: 700; font-size: 15px; margin: 0 0 8px; }
 .dkc-onpage li { text-align: left; }
 .dkc-onpage h2 { font-size: 15px; margin: 0 0 8px; text-transform: none; }
-.dkc-onpage ol { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 4px; }
-.dkc-onpage a { display: inline-block; padding: 2px 0; }
-.dkc-legal section { margin-top: 40px; }
+.dkc-onpage ol { margin: 0; padding-left: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.dkc-onpage a { display: inline-block; padding: 4px 12px; background: var(--dkc-paper-deep); border-radius: 999px; font-weight: 700; font-size: 15px; text-decoration: none; }
+.dkc-onpage a:hover { background: var(--dkc-ink); color: var(--dkc-yellow); }
 .dkc-legal p { max-width: 80ch; }
 .ss-faq, .ss-faq-item { border: 0 !important; }
 .ss-faq { gap: 8px; }
 .ss-faq-item { background: color-mix(in srgb, var(--dkc-ink) 5%, transparent); border-radius: 12px; padding-inline: 18px; margin-bottom: 8px; }
-.dkc-legal-grid + section { margin-top: 40px; }
 .dkc-contact { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: var(--ss-section); align-items: start; }
 /* The form sits directly on the page's content edge (its text starts where the h1 and lede start);
    the fields carry the paper/ink look themselves, so no card surface insets them 24px off the edge. */
@@ -211,7 +210,7 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px
 .dkc-backtool:focus-visible { outline: 3px solid var(--dkc-ink); outline-offset: 2px; }
 
 /* Footer */
-.dkc-footer { margin-top: 72px; background: var(--dkc-ink); color: var(--dkc-yellow); }
+.dkc-footer { background: var(--dkc-ink); color: var(--dkc-yellow); }
 .dkc-footer-in { max-width: 1200px; margin: 0 auto; padding: 44px 20px 24px; display: grid; grid-template-columns: 1.2fr repeat(var(--dkc-cols, 3), 1fr); gap: 32px; }
 .dkc-footer a { color: var(--dkc-yellow); text-decoration: none; display: inline-block; padding: 3px 0; }
 .dkc-footer a:hover { text-decoration: underline; }
@@ -304,7 +303,6 @@ main > .ss-section > .ss-container, main > .ss-section > .ss-feature, .dkc-body 
 .dkc-defs dt { margin-top: 14px; }
 .dkc-defs dt:first-child { margin-top: 0; }
 .dkc-defs dd { margin: 4px 0 0; }
-.dkc-legal > .ss-section { padding-block: 32px; }
 
 /* The reading column's FAQ: its questions sit on the section's content edge, not one item-padding in. */
 main > .ss-section[data-reading] > .ss-container { padding-inline: 0; }
