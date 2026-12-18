@@ -1,8 +1,8 @@
 {
   "title": "How to Extract Drum Samples from a Song (Free)",
-  "description": "Extract drum samples from any song: slice one-shot kicks, snares and hi-hats in your browser or a free DAW, then export WAV files for your sampler.",
+  "description": "Extract drum samples from any song: the browser tool detects kicks, snares and hi-hats, previews them on drum pads and exports one WAV of the hits back to back for your sampler.",
   "h1": "How to Extract Drum Samples from a Song",
-  "heroText": "You can extract drum samples from a song in about three steps: drop the audio into the [Drumkit Clone tool](/) in your browser, let it detect and classify each drum hit, preview the results on drum pads, then export the kit as a ZIP of WAV one-shots. For a short loop, all of that runs on your own device — the audio never leaves your browser.",
+  "heroText": "You can extract drum samples from a song in about three steps: drop the audio into the [Drumkit Clone tool](/) in your browser, let it detect and classify each drum hit, preview the results on drum pads, then export the kit as a single WAV with the hits back to back. For a short loop, all of that runs on your own device — the audio never leaves your browser.",
   "ctas": [
     {
       "label": "Extract your drum samples",
@@ -23,11 +23,11 @@
     {
       "id": "browser-method",
       "title": "Method 1: Extract in your browser (free)",
-      "body": "This is the fast method, and the one this site was built for. You open the [tool on the home page](/), drag an audio file onto it, and the tool does the two halves of the job on your own device: it finds each drum hit and sorts the hits into kicks, snares and hi-hats, laid out on drum pads you can play. A progress indicator keeps you company while it works — the free tier makes no promises about speed, it promises that the job gets done. When the pads sound right, one export hands you a ZIP of WAV one-shots, ready to drop into your sampler. Nothing to install, no account to create, and it works on a phone as well as a laptop. Two things are worth knowing before you start. First, your audio never leaves your browser: detection, classification, preview and export all run locally, on the free tier, for free. Second, if your file is a full song where the drums are mixed in with everything else, that is a different job — pulling a clean drum track out of a full mix runs on the site's server and is part of the paid plans on the [pricing page](/pricing/). For a loop or a short break, the free tool is all you need.",
+      "body": "This is the fast method, and the one this site was built for. You open the [tool on the home page](/), drag an audio file onto it, and the tool does the two halves of the job on your own device: it finds each drum hit and sorts the hits into kicks, snares and hi-hats, laid out on drum pads you can play. A progress indicator keeps you company while it works — the free tier makes no promises about speed, it promises that the job gets done. When the pads sound right, one export hands you a single WAV file with each hit laid back to back, ready to load into your sampler and slice. Nothing to install, no account to create, and it works on a phone as well as a laptop. Two things are worth knowing before you start. First, your audio never leaves your browser: detection, classification, preview and export all run locally, on the free tier, for free. Second, if your file is a full song where the drums are mixed in with everything else, that is a different job — pulling a clean drum track out of a full mix runs on the site's server and is part of the paid plans on the [pricing page](/pricing/). For a loop or a short break, the free tool is all you need.",
       "items": [
         {
           "title": "What the free tier does",
-          "body": "Detects each hit, classifies it by drum type, previews it on the pads and exports the kit, all on your device. No upload, no sign-up."
+          "body": "Detects each hit, classifies it by drum type, previews it on the pads and exports one WAV with the hits back to back, all on your device. No upload, no sign-up."
         },
         {
           "title": "What the paid tiers add",
@@ -61,8 +61,8 @@
           "body": "Play the pads and listen to every sample. Rename anything that landed in the wrong pile, and drop hits you do not want — you are shaping a kit, not accepting whatever comes out. This minute of listening is what separates a kit you will use from a folder you will never open."
         },
         {
-          "title": "Step 5: Export the ZIP",
-          "body": "One action exports the kit as a ZIP of WAV one-shots. Unzip it into your sampler's folder, load the hits onto your pads or keys, and the kit is playable. The exported package also carries a note of the recording it came from, so the source stays traceable."
+          "title": "Step 5: Export the WAV",
+          "body": "One action exports a single WAV file: every hit cut clean at its own start and end, laid back to back in the order it played, with a short silence between hits so your sampler's slice tool can find each one, and a note of the source recording carried inside the file. Load that WAV into your sampler, slice it once per hit — the gaps mark the cut points — and map the slices to your pads or keys. The kit is playable."
         }
       ]
     },
@@ -83,7 +83,7 @@
     },
     {
       "id": "faq",
-      "title": "Questions",
+      "title": "Common questions about extracting drum samples",
       "body": "The things readers ask after trying both methods."
     }
   ],

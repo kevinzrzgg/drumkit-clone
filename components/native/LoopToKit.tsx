@@ -35,29 +35,43 @@ export function LoopToKit({ ui, id }: { ui: UiStrings; id: string }) {
   const [progress, setProgress] = useState(0);
   const [exported, setExported] = useState(false);
 
-  // A 16-bit WAV with three channels (kick, snare, hi-hat), each hit where it sat in the loop.
+  // One 16-bit mono WAV: each detected hit, cut at its own start and end, laid back to back
+  // in the order it played, with a short gap of silence for the sampler's slice tool.
   const exportWav = () => {
     if (!load) return;
     const buf = load.buffer;
     const rate = buf.sampleRate;
-    const len = buf.length;
     const src = buf.getChannelData(0);
-    const chans = [Float32Array.from(src), new Float32Array(len), new Float32Array(len)];
-    for (const hit of hits) {
-      const a = Math.round(hit.start * rate);
-      const b = Math.min(len, Math.round(hit.end * rate));
-      const out = chans[hit.kind === "K" ? 0 : hit.kind === "S" ? 1 : 2];
-      for (let i = a; i < b; i++) out[i] = src[i];
+    const gapLen = Math.round(0.06 * rate);
+    const ranges: { a: number; n: number }[] = [];
+    let samples = 0;
+    for (const hit of [...hits].sort((x, y) => x.start - y.start)) {
+      const a = Math.max(0, Math.min(buf.length, Math.round(hit.start * rate)));
+      const b = Math.max(a, Math.min(buf.length, Math.round(hit.end * rate)));
+      ranges.push({ a, n: b - a });
+      samples += b - a + gapLen;
     }
-    const bytes = 44 + len * 3 * 2;
+    if (samples >= gapLen) samples -= gapLen;
+    const note = `Drumkit Clone kit — hits sliced from ${load.name}`;
+    const pad = note.length % 2;
+    const listSize = 12 + note.length + pad;
+    const bytes = 12 + 24 + (8 + listSize) + (8 + samples * 2);
     const dw = new DataView(new ArrayBuffer(bytes));
-    const str = (o, s) => { for (let i = 0; i < s.length; i++) dw.setUint8(o + i, s.charCodeAt(i)); };
-    str(0, "RIFF"); dw.setUint32(4, bytes - 8, true); str(8, "WAVE"); str(12, "fmt ");
-    dw.setUint32(16, 16, true); dw.setUint16(20, 1, true); dw.setUint16(22, 3, true); dw.setUint32(24, rate, true);
-    dw.setUint32(28, rate * 6, true); dw.setUint16(32, 6, true); dw.setUint16(34, 16, true);
-    str(36, "data"); dw.setUint32(40, len * 6, true);
-    let o = 44;
-    for (let i = 0; i < len; i++) for (const c of chans) { const v = Math.max(-1, Math.min(1, c[i])); dw.setInt16(o, v < 0 ? v * 0x8000 : v * 0x7fff, true); o += 2; }
+    let o = 0;
+    const str = (s: string) => { for (let i = 0; i < s.length; i++) dw.setUint8(o++, s.charCodeAt(i)); };
+    const u32 = (v: number) => { dw.setUint32(o, v, true); o += 4; };
+    const u16 = (v: number) => { dw.setUint16(o, v, true); o += 2; };
+    str("RIFF"); u32(bytes - 8); str("WAVE");
+    str("fmt "); u32(16); u16(1); u16(1); u32(rate); u32(rate * 2); u16(2); u16(16);
+    str("LIST"); u32(listSize); str("INFO"); str("ICMT"); u32(note.length); str(note); o += pad;
+    str("data"); u32(samples * 2);
+    for (const r of ranges) {
+      for (let i = 0; i < r.n; i++) {
+        const v = Math.max(-1, Math.min(1, src[r.a + i] ?? 0));
+        dw.setInt16(o, v < 0 ? v * 0x8000 : v * 0x7fff, true); o += 2;
+      }
+      o += gapLen * 2;
+    }
     const name = (load.name.replace(/\.[^.]+$/, "") || "loop") + "-kit.wav";
     const url = URL.createObjectURL(new Blob([dw], { type: "audio/wav" }));
     const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
