@@ -184,7 +184,9 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px
 .ss-faq-item { background: color-mix(in srgb, var(--dkc-ink) 5%, transparent); border-radius: 12px; padding-inline: 18px; margin-bottom: 8px; }
 .dkc-legal-grid + section { margin-top: 40px; }
 .dkc-contact { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 28px; align-items: start; }
-.dkc-form { background: var(--dkc-paper); border-radius: var(--radius); padding: 24px; display: grid; gap: 16px; }
+/* The form sits directly on the page's content edge (its text starts where the h1 and lede start);
+   the fields carry the paper/ink look themselves, so no card surface insets them 24px off the edge. */
+.dkc-form { display: grid; gap: 16px; }
 .dkc-form label { display: grid; gap: 6px; font-weight: 700; }
 .dkc-form input, .dkc-form textarea, .dkc-form select { width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 14px; border: 2px solid var(--dkc-ink); border-radius: var(--radius-sm); background: #fff; color: var(--dkc-ink); font: inherit; }
 .dkc-form textarea { min-height: 150px; resize: vertical; }
