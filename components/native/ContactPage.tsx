@@ -1,7 +1,7 @@
 import { Section } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { site } from "@/components/site/site";
-import { BackToTool, FaqBlock, onPage, PageHead, Sections, type ContentSection } from "@/components/site/Parts";
+import { BackToTool, FaqBlock, md, onPage, PageHead, Sections, type ContentSection } from "@/components/site/Parts";
 import { ContactForm } from "@/components/site/ContactForm";
 import content from "@/content/contact.json";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -17,10 +17,12 @@ export default function ContactPage() {
       <SiteHeader config={site} />
       <main id="main">
         <article className="dkc-read">
-          <PageHead title={c.title} text={c.heroText} />
+          <PageHead title={c.title} />
           <div className="dkc-contact">
             <ContactForm />
           </div>
+          {/* The explanation follows the form, so the first screen is the form. */}
+          {c.heroText ? <p className="dkc-lede dkc-lede-after">{md(c.heroText)}</p> : null}
           <Sections sections={c.sections} />
         </article>
       </main>

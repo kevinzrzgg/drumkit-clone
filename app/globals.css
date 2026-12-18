@@ -168,6 +168,7 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px
 .dkc-send:active { transform: translateY(1px); }
 .dkc-send:disabled, .dkc-send[aria-busy="true"] { opacity: .6; cursor: wait; }
 .dkc-send:focus-visible { outline: 3px solid var(--dkc-yellow); outline-offset: 2px; }
+.dkc-lede-after { margin: 28px 0 0; }
 .dkc-pagehead h1 { font-size: clamp(32px, 4.5vw, 52px); margin: 0 0 14px; }
 .dkc-pagehead p { font-size: 19px; max-width: 62ch; margin: 0; }
 .dkc-legal-grid { display: grid; grid-template-columns: minmax(0, 62ch) 260px; gap: 32px 48px; align-items: start; margin-bottom: 24px; }
