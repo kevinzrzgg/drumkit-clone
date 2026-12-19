@@ -57,7 +57,7 @@ function SectionContent({ s, extra }: { s: ContentSection; extra?: (id: string) 
           <table>
             {s.table.caption ? <caption>{s.table.caption}</caption> : null}
             <thead><tr>{s.table.columns.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
-            <tbody>{s.table.rows.map((r, n) => <tr key={n}>{r.cells.map((c, j) => j === 0 ? <th key={j} scope="row">{c}</th> : <td key={j}>{c}</td>)}</tr>)}</tbody>
+            <tbody>{s.table.rows.map((r, n) => <tr key={n}>{r.cells.map((c, j) => j === 0 ? <th key={j} scope="row">{c}</th> : <td key={j}><span className="ss-cell">{c}</span></td>)}</tr>)}</tbody>
           </table>
         </div>
       ) : null}
