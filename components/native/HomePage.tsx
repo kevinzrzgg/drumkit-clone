@@ -7,7 +7,7 @@ import { Sections, FaqBlock, type ContentSection } from "@/components/site/Parts
 import { uiStringsFor } from "@/lib/ui-strings";
 
 const ui = uiStringsFor("en");
-const c = home as unknown as { h1: string; heroText?: string; lede?: string; sections: ContentSection[]; faq: { question: string; answer: string }[] };
+const c = home as unknown as { h1: string; dateModified?: string; heroText?: string; lede?: string; sections: ContentSection[]; faq: { question: string; answer: string }[] };
 const hero = (config as { hero?: { lede?: string; ctas?: { label: string; href: string }[] } }).hero;
 
 export default function HomePage() {
@@ -28,6 +28,9 @@ export default function HomePage() {
               <p><a className="dkc-backtool" href="#loop-to-kit">{ui.sliceALoop}</a></p>
             ) : null}
           />
+          {c.dateModified ? (
+            <p className="dkc-updated">Last updated: <time dateTime={c.dateModified}>{c.dateModified}</time></p>
+          ) : null}
         </div>
       </main>
       <SiteFooter config={site} />

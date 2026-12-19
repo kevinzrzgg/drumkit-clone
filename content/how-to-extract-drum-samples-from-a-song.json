@@ -1,6 +1,6 @@
 {
   "title": "How to Extract Drum Samples from a Song (Free)",
-  "description": "Extract drum samples from any song: the browser tool detects kicks, snares and hi-hats, previews them on drum pads and exports one WAV of the hits back to back for your sampler.",
+  "description": "Extract drum samples from any song: the tool detects kicks, snares and hi-hats, previews them on pads and exports one WAV of the hits for your sampler.",
   "h1": "How to Extract Drum Samples from a Song",
   "heroText": "You can extract drum samples from a song in about three steps: drop the audio into the [Drumkit Clone tool](/) in your browser, let it detect and classify each drum hit, preview the results on drum pads, then export the kit as a single WAV with the hits back to back. For a short loop, all of that runs on your own device — the audio never leaves your browser.",
   "ctas": [

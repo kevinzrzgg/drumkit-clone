@@ -4,6 +4,7 @@ import { useCallback, useEffect, useId, useRef, useState, type ChangeEvent, type
 import { Dropzone, Field, PrimaryAction, ToolFrame } from "@/components/Layout";
 import { findHitsProgress as findHits, demoLoopFile, makeDemoLoop, waveform, type Hit, type HitKind } from "@/lib/dkc-slicer";
 import type { UiStrings } from "@/lib/ui-strings";
+import { track } from "@/lib/shipsite-events";
 
 const KIND_LABEL: Record<HitKind, "kick" | "snare" | "hiHat"> = { K: "kick", S: "snare", H: "hiHat" };
 
@@ -74,7 +75,9 @@ export function LoopToKit({ ui, id }: { ui: UiStrings; id: string }) {
     }
     const name = (load.name.replace(/\.[^.]+$/, "") || "loop") + "-kit.wav";
     const url = URL.createObjectURL(new Blob([dw], { type: "audio/wav" }));
-    const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    const a = document.createElement("a"); a.href = url; a.download = name; a.setAttribute("data-shipsite-export", "wav"); document.body.appendChild(a); a.click(); a.remove();
+    // The download is the tool's payoff moment: report it to the site's own record now, not on a timer the visitor's next action can outlive.
+    track("export", { format: "wav" });
     window.setTimeout(() => URL.revokeObjectURL(url), 4000);
     setExported(true);
   };

@@ -1087,6 +1087,7 @@
     }
   ],
   "footerNote": "Drumkit Clone is an independent site run by its owner and is not affiliated with any sampler, software or sample brand. The free tool runs on your own device and your audio is never uploaded.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1094,7 +1095,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-LD1QFX32PM"
   },

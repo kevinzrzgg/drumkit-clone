@@ -123,13 +123,14 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px
 .dkc-pad:active, .dkc-pad[data-on] { background: var(--dkc-yellow); color: var(--dkc-ink); transform: scale(.94); }
 .dkc-pad[data-found="false"] { background: var(--dkc-paper-deep); color: var(--dkc-ink-soft); cursor: default; }
 .dkc-pad[data-found="false"]:hover { background: var(--dkc-paper-deep); }
-.dkc-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 16px; }
+.dkc-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 16px; box-sizing: border-box; border: 1px solid var(--dkc-yellow); }
 .dkc-error { color: var(--dkc-red); font-weight: 700; margin: 8px 0 0; }
 .dkc-status-ok { color: var(--dkc-green); font-weight: 700; margin: 8px 0 0; }
 
 /* Below the tool */
 .dkc-body { box-sizing: border-box; width: 100%; max-width: 1272px; margin-inline: auto; grid-column: 1 / -1; max-width: 1272px; margin-inline: auto; box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: 0; }
 .dkc-lede { font-size: 19px; max-width: 62ch; margin: 0 0 18px; }
+.dkc-updated { font-size: 14px; color: var(--dkc-ink-soft); margin: 28px 0 0; }
 .dkc-points { display: grid; gap: 14px; margin: 18px 0 0; padding: 0; list-style: none; }
 .dkc-points li { background: var(--dkc-paper); border-radius: var(--radius); padding: 18px 20px; }
 .dkc-points h3 { margin: 0 0 6px; font-size: 19px; }
