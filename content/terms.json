@@ -18,7 +18,27 @@
     {
       "id": "liability",
       "title": "Liability",
-      "body": "To the extent the law allows, the operator is not liable for any indirect, incidental or consequential loss arising from using or being unable to use the site, including loss of data or files. Keep a copy of your original files."
+      "body": "To the extent the law allows, the operator is not liable for any indirect, incidental or consequential loss arising from using or being unable to use the site, including loss of data or files. Keep a copy of your original files.",
+      "table": {
+        "caption": "What is excluded, and what stays with you",
+        "columns": ["Loss type", "The operator's position", "What you can do"],
+        "rows": [
+          {
+            "cells": [
+              "Indirect, incidental or consequential loss from using or being unable to use the site",
+              "Not liable, to the extent the law allows",
+              "Treat results as a starting point and check them before relying on them"
+            ]
+          },
+          {
+            "cells": [
+              "Loss of data or files",
+              "Not liable, to the extent the law allows",
+              "Keep a copy of your original files"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "termination",
@@ -33,12 +53,66 @@
     {
       "id": "terms",
       "title": "Terms",
-      "body": "By using Drumkit Clone you agree to these terms. If you do not agree, please stop using the site. The basic tool is free to use; use beyond the free allowance needs an account, and the price, renewal, cancellation and refund of a paid plan are as stated on the pricing page and in the refund policy."
+      "body": "By using Drumkit Clone you agree to these terms. If you do not agree, please stop using the site. The basic tool is free to use; use beyond the free allowance needs an account, and the price, renewal, cancellation and refund of a paid plan are as stated on the pricing page and in the refund policy.",
+      "table": {
+        "caption": "Free use and paid plans, at a glance",
+        "columns": ["What", "What applies"],
+        "rows": [
+          {
+            "cells": [
+              "The basic tool",
+              "Free to use — no agreement beyond these terms needed to try it"
+            ]
+          },
+          {
+            "cells": [
+              "Use beyond the free allowance",
+              "Needs an account"
+            ]
+          },
+          {
+            "cells": [
+              "Price, renewal, cancellation and refund of a paid plan",
+              "As stated on the pricing page and in the refund policy"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "your-content",
       "title": "Your Content",
-      "body": "Files, text and settings you provide stay yours. The site uses them only to do the processing you asked for, and processing that runs in your browser does not send your content to the operator. You are responsible for the content you provide and for how you use the results."
+      "body": "Files, text and settings you provide stay yours. The site uses them only to do the processing you asked for, and processing that runs in your browser does not send your content to the operator. You are responsible for the content you provide and for how you use the results.",
+      "table": {
+        "caption": "Your content, at a glance",
+        "columns": ["Question", "Where you stand"],
+        "rows": [
+          {
+            "cells": [
+              "Who owns the files, text and settings you provide",
+              "You do — they stay yours"
+            ]
+          },
+          {
+            "cells": [
+              "What the site uses them for",
+              "Only the processing you asked for"
+            ]
+          },
+          {
+            "cells": [
+              "Does processing in your browser send your content to the operator",
+              "No — it does not leave your device"
+            ]
+          },
+          {
+            "cells": [
+              "Who is responsible for the content you provide and how you use the results",
+              "You are"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "intellectual-property",

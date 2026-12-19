@@ -23,7 +23,29 @@
     {
       "id": "browser-method",
       "title": "Method 1: Extract in your browser (free)",
-      "body": "This is the fast method, and the one this site was built for. You open the [tool on the home page](/), drag an audio file onto it, and the tool does the two halves of the job on your own device: it finds each drum hit and sorts the hits into kicks, snares and hi-hats, laid out on drum pads you can play. When the pads sound right, one export hands you a single WAV file with each hit laid back to back, ready to load into your sampler and slice. Nothing to install, no account to create, and it works on a phone as well as a laptop. If your file is a full song where the drums are mixed in with everything else, that is a different job — pulling a clean drum track out of a full mix runs on the site's server and is part of the paid plans on the [pricing page](/pricing/). For a loop or a short break, the free tool is all you need. For audio you already own, this is the shortest way to extract drum samples from song files: the [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) decodes and analyses the track in your browser, and the whole job costs nothing.",
+      "body": "This is the fast method, and the one this site was built for.",
+      "steps": [
+        {
+          "title": "Open and drop",
+          "body": "You open the [tool on the home page](/), drag an audio file onto it, and the tool does the two halves of the job on your own device: it finds each drum hit and sorts the hits into kicks, snares and hi-hats, laid out on drum pads you can play."
+        },
+        {
+          "title": "Play and export",
+          "body": "When the pads sound right, one export hands you a single WAV file with each hit laid back to back, ready to load into your sampler and slice."
+        },
+        {
+          "title": "Nothing to set up",
+          "body": "Nothing to install, no account to create, and it works on a phone as well as a laptop."
+        },
+        {
+          "title": "Full songs are a different job",
+          "body": "If your file is a full song where the drums are mixed in with everything else, that is a different job — pulling a clean drum track out of a full mix runs on the site's server and is part of the paid plans on the [pricing page](/pricing/)."
+        },
+        {
+          "title": "What this method is for",
+          "body": "For a loop or a short break, the free tool is all you need. For audio you already own, this is the shortest way to extract drum samples from song files: the [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) decodes and analyses the track in your browser, and the whole job costs nothing."
+        }
+      ],
       "table": {
         "caption": "Free tier, paid tiers, while it works — in short",
         "columns": [
