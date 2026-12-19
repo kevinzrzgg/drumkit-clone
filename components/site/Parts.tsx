@@ -5,6 +5,8 @@ import { uiStringsFor, type FaqItem } from "@/lib/ui-strings";
 
 export type ContentSection = {
   id: string; title: string; body?: string;
+  /** True: the section opens collapsed (a bare <details>, the kit's expandable row) so a page keeps its depth out of the first read. */
+  collapsed?: boolean;
   items?: { title: string; body: string }[];
   steps?: { title: string; body: string }[];
   table?: { caption?: string; columns: string[]; rows: { cells: string[] }[] };
@@ -29,39 +31,54 @@ export function Paragraphs({ body }: { body?: string }) {
   return <>{(body || "").split(/\n{2,}/).filter(Boolean).map((p, i) => <p key={i}>{md(p)}</p>)}</>;
 }
 
+/** One section's inner content, shared by the open and the collapsed rendering. */
+function SectionContent({ s, extra }: { s: ContentSection; extra?: (id: string) => ReactNode }) {
+  return (
+    <>
+      {s.body ? <Paragraphs body={s.body} /> : null}
+      {s.image ? (
+        <figure className="dkc-figure">
+          <img src={s.image.src} alt={s.image.alt} width={s.image.width} height={s.image.height} loading="lazy" decoding="async" />
+          {s.image.caption ? <figcaption>{s.image.caption}</figcaption> : null}
+        </figure>
+      ) : null}
+      {s.items?.length ? (
+        <dl className="dkc-defs">
+          {s.items.map((it) => <div key={it.title}><dt>{it.title}</dt><dd>{md(it.body)}</dd></div>)}
+        </dl>
+      ) : null}
+      {s.steps?.length ? (
+        <ol className="dkc-steps">
+          {s.steps.map((st) => <li key={st.title}><h3>{st.title}</h3><p>{md(st.body)}</p></li>)}
+        </ol>
+      ) : null}
+      {s.table ? (
+        <div className="ss-scroll dkc-table">
+          <table>
+            {s.table.caption ? <caption>{s.table.caption}</caption> : null}
+            <thead><tr>{s.table.columns.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
+            <tbody>{s.table.rows.map((r, n) => <tr key={n}>{r.cells.map((c, j) => j === 0 ? <th key={j} scope="row">{c}</th> : <td key={j}>{c}</td>)}</tr>)}</tbody>
+          </table>
+        </div>
+      ) : null}
+      {extra?.(s.id)}
+    </>
+  );
+}
+
 /** The page's sections, in the order the content lists them. */
 export function Sections({ sections, lead, extra }: { sections: ContentSection[]; lead?: ReactNode; extra?: (id: string) => ReactNode }) {
   return (
     <>
-      {sections.map((s, i) => (
+      {sections.map((s, i) => s.collapsed ? (
+        /** Collapsed section: the kit's bare-details expandable row, title as summary, all copy kept. */
+        <details key={s.id || i} id={s.id}>
+          <summary>{s.title}</summary>
+          <SectionContent s={s} extra={extra} />
+        </details>
+      ) : (
         <Section key={s.id || i} id={s.id} title={s.title} lead={i === 0 ? lead : undefined}>
-          {s.body ? <Paragraphs body={s.body} /> : null}
-          {s.image ? (
-            <figure className="dkc-figure">
-              <img src={s.image.src} alt={s.image.alt} width={s.image.width} height={s.image.height} loading="lazy" decoding="async" />
-              {s.image.caption ? <figcaption>{s.image.caption}</figcaption> : null}
-            </figure>
-          ) : null}
-          {s.items?.length ? (
-            <dl className="dkc-defs">
-              {s.items.map((it) => <div key={it.title}><dt>{it.title}</dt><dd>{md(it.body)}</dd></div>)}
-            </dl>
-          ) : null}
-          {s.steps?.length ? (
-            <ol className="dkc-steps">
-              {s.steps.map((st) => <li key={st.title}><h3>{st.title}</h3><p>{md(st.body)}</p></li>)}
-            </ol>
-          ) : null}
-          {s.table ? (
-            <div className="ss-scroll dkc-table">
-              <table>
-                {s.table.caption ? <caption>{s.table.caption}</caption> : null}
-                <thead><tr>{s.table.columns.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
-                <tbody>{s.table.rows.map((r, n) => <tr key={n}>{r.cells.map((c, j) => j === 0 ? <th key={j} scope="row">{c}</th> : <td key={j}>{c}</td>)}</tr>)}</tbody>
-              </table>
-            </div>
-          ) : null}
-          {extra?.(s.id)}
+          <SectionContent s={s} extra={extra} />
         </Section>
       ))}
     </>

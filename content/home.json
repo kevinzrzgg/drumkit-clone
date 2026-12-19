@@ -46,20 +46,55 @@
       "body": "Here is a full drum loop to drum kit run with the real numbers from one pass of the tool. The loop used is the demo loop built into Drumkit Clone, so you can reproduce every number below on this page in under a minute — nothing to buy, nothing to install.",
       "table": {
         "caption": "The demo-loop run at a glance: one loop in, sorted pads and one WAV out",
-        "columns": ["Measure", "Before: one loop in", "After: sorted pads and one WAV"],
+        "columns": [
+          "Measure",
+          "Before: one loop in",
+          "After: sorted pads and one WAV"
+        ],
         "rows": [
-          { "cells": ["File", "demo-loop.wav, built into the page", "demo-loop-kit.wav, saved by Download kit (WAV)"] },
-          { "cells": ["Audio", "2.0 s, 2 bars, 44.1 kHz mono", "2.315 s, 16 one-shots back to back, 44.1 kHz mono"] },
-          { "cells": ["Hits", "one waveform, no divisions marked", "16 hits detected at Sensitivity 5"] },
-          { "cells": ["Pads", "none — one loop file", "4 kick, 4 snare and 8 hi-hat pads, numbered"] },
-          { "cells": ["Size", "one loop file", "about 200 KB"] }
+          {
+            "cells": [
+              "File",
+              "demo-loop.wav, built into the page",
+              "demo-loop-kit.wav, saved by Download kit (WAV)"
+            ]
+          },
+          {
+            "cells": [
+              "Audio",
+              "2.0 s, 2 bars, 44.1 kHz mono",
+              "2.315 s, 16 one-shots back to back, 44.1 kHz mono"
+            ]
+          },
+          {
+            "cells": [
+              "Hits",
+              "one waveform, no divisions marked",
+              "16 hits detected at Sensitivity 5"
+            ]
+          },
+          {
+            "cells": [
+              "Pads",
+              "none — one loop file",
+              "4 kick, 4 snare and 8 hi-hat pads, numbered"
+            ]
+          },
+          {
+            "cells": [
+              "Size",
+              "one loop file",
+              "about 200 KB"
+            ]
+          }
         ]
       }
     },
     {
       "id": "before",
       "title": "Before: one loop in",
-      "body": "The starting point is one ordinary drum loop file, nothing else. The built-in demo loop is two bars long: 2.0 seconds of drums at 44.1 kHz mono, saved as demo-loop.wav. In the tool it looks like any break you could lift from a record — a single waveform with no visible line between the kick, the snare and the hats. The file is decoded in your browser and never uploaded."
+      "body": "The starting point is one ordinary drum loop file, nothing else. The built-in demo loop is two bars long: 2.0 seconds of drums at 44.1 kHz mono, saved as demo-loop.wav. In the tool it looks like any break you could lift from a record — a single waveform with no visible line between the kick, the snare and the hats. The file is decoded in your browser and never uploaded.",
+      "collapsed": true
     },
     {
       "id": "after",
@@ -71,12 +106,14 @@
         "width": 867,
         "height": 1300,
         "caption": "The result plays like this: sorted pads, one hit per pad, each pad a one-shot from your own loop."
-      }
+      },
+      "collapsed": true
     },
     {
       "id": "check-it",
       "title": "Check it yourself, no account",
-      "body": "Every number above comes from the tool at the top of this page, and the drumkit clone free workflow checks out without an account, a download or a payment. Scroll to the tool, press Try a demo loop, then press Slice this loop with Sensitivity left at 5: you should see the same 16 hits sorted onto 4 kick, 4 snare and 8 hi-hat pads. Tap the pads to audition each one-shot, replay the loop with the play button, and press Download kit (WAV) — the file you save runs 2.315 seconds and holds sixteen one-shots. That is the whole job, and it never asks you to sign in."
+      "body": "Every number above comes from the tool at the top of this page, and the drumkit clone free workflow checks out without an account, a download or a payment. Scroll to the tool, press Try a demo loop, then press Slice this loop with Sensitivity left at 5: you should see the same 16 hits sorted onto 4 kick, 4 snare and 8 hi-hat pads. Tap the pads to audition each one-shot, replay the loop with the play button, and press Download kit (WAV) — the file you save runs 2.315 seconds and holds sixteen one-shots. That is the whole job, and it never asks you to sign in.",
+      "collapsed": true
     },
     {
       "id": "limits",
@@ -123,22 +160,26 @@
           "title": "Export one WAV",
           "body": "Press Download kit (WAV) and your kit is saved as a single file, named after your loop."
         }
-      ]
+      ],
+      "collapsed": true
     },
     {
       "id": "download-contents",
       "title": "What you download: one WAV of one-shots",
-      "body": "The download is one WAV file, named after your loop — demo-loop.wav becomes demo-loop-kit.wav. Inside it, the one-shots sit back to back in loop order, at the loop's own sample rate. There is deliberately no ZIP of separate samples and no SFZ, EXS or Ableton rack export: Drumkit Clone keeps the download to one plain file that plays anywhere a WAV plays. The waveform above the pads marks where each pad's hit starts in the file, so splitting it later by hand is easy if you ever want to."
+      "body": "The download is one WAV file, named after your loop — demo-loop.wav becomes demo-loop-kit.wav. Inside it, the one-shots sit back to back in loop order, at the loop's own sample rate. There is deliberately no ZIP of separate samples and no SFZ, EXS or Ableton rack export: Drumkit Clone keeps the download to one plain file that plays anywhere a WAV plays. The waveform above the pads marks where each pad's hit starts in the file, so splitting it later by hand is easy if you ever want to.",
+      "collapsed": true
     },
     {
       "id": "requirements",
       "title": "Requirements: a recent browser, nothing else",
-      "body": "A recent version of Chrome, Edge, Firefox or Safari is the entire requirements list for the drumkit clone download. No installer, no account, no plugin, no payment: the tool is free, and the slicing runs on your own device, so your audio never leaves your browser. Once the page has loaded, the kit you build stays between you and your machine."
+      "body": "A recent version of Chrome, Edge, Firefox or Safari is the entire requirements list for the drumkit clone download. No installer, no account, no plugin, no payment: the tool is free, and the slicing runs on your own device, so your audio never leaves your browser. Once the page has loaded, the kit you build stays between you and your machine.",
+      "collapsed": true
     },
     {
       "id": "download-faq",
       "title": "Questions about downloading",
-      "body": "The short answers people look for before their first drumkit clone free download."
+      "body": "The short answers people look for before their first drumkit clone free download.",
+      "collapsed": true
     },
     {
       "id": "faq",
