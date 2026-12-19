@@ -8,6 +8,7 @@ export type ContentSection = {
   items?: { title: string; body: string }[];
   steps?: { title: string; body: string }[];
   table?: { caption?: string; columns: string[]; rows: { cells: string[] }[] };
+  image?: { src: string; alt: string; width?: number; height?: number; caption?: string };
 };
 
 const ui = uiStringsFor("en");
@@ -35,6 +36,12 @@ export function Sections({ sections, lead, extra }: { sections: ContentSection[]
       {sections.map((s, i) => (
         <Section key={s.id || i} id={s.id} title={s.title} lead={i === 0 ? lead : undefined}>
           {s.body ? <Paragraphs body={s.body} /> : null}
+          {s.image ? (
+            <figure className="dkc-figure">
+              <img src={s.image.src} alt={s.image.alt} width={s.image.width} height={s.image.height} loading="lazy" decoding="async" />
+              {s.image.caption ? <figcaption>{s.image.caption}</figcaption> : null}
+            </figure>
+          ) : null}
           {s.items?.length ? (
             <dl className="dkc-defs">
               {s.items.map((it) => <div key={it.title}><dt>{it.title}</dt><dd>{md(it.body)}</dd></div>)}
@@ -46,7 +53,7 @@ export function Sections({ sections, lead, extra }: { sections: ContentSection[]
             </ol>
           ) : null}
           {s.table ? (
-            <div className="ss-scroll">
+            <div className="ss-scroll dkc-table">
               <table>
                 {s.table.caption ? <caption>{s.table.caption}</caption> : null}
                 <thead><tr>{s.table.columns.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
