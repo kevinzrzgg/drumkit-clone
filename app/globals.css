@@ -21,6 +21,9 @@
   --accent: var(--dkc-ink);
   --on-accent: var(--dkc-yellow);
   --danger: var(--dkc-red);
+  /* One reading measure and one heading measure site-wide (overrides the kit's 80ch). */
+  --ss-measure: 66ch;
+  --ss-lead: 880px;
 }
 
 html { background: var(--dkc-yellow); color: var(--dkc-ink); }
@@ -127,10 +130,10 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px
 
 /* Below the tool */
 .dkc-body { box-sizing: border-box; width: 100%; max-width: 1272px; margin-inline: auto; grid-column: 1 / -1; max-width: 1272px; margin-inline: auto; box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: 0; }
-.dkc-lede { font-size: 19px; max-width: 62ch; margin: 0 0 18px; }
+.dkc-lede { font-size: 19px; max-width: var(--ss-lead); margin: 0 0 18px; }
 /* One measure for reading text and one for headings across the whole page. */
-.dkc-body p { max-width: 70ch; }
-.dkc-body h2, .dkc-body h3 { max-width: 36ch; }
+.dkc-body p { max-width: var(--ss-measure); }
+.dkc-body h2, .dkc-body h3 { max-width: var(--ss-lead); }
 .dkc-updated { font-size: 14px; color: var(--dkc-ink-soft); margin: 28px 0 0; }
 .dkc-points { display: grid; gap: 14px; margin: 18px 0 0; padding: 0; list-style: none; }
 .dkc-points li { background: var(--dkc-paper); border-radius: var(--radius); padding: 18px 20px; }
@@ -152,7 +155,7 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px
 .dkc-table th:first-child, .dkc-table td:first-child { min-width: 9.5rem; }
 .dkc-table th:not(:first-child) { min-width: 7.5rem; }
 .dkc-table th { overflow-wrap: normal; }
-.dkc-faq { max-width: 860px; }
+.dkc-faq { max-width: var(--ss-measure); }
 .dkc-faq details { background: var(--dkc-paper); border-radius: var(--radius); padding: 0 20px; margin-top: 12px; }
 .dkc-faq summary { cursor: pointer; font-weight: 700; padding: 16px 0; min-height: 44px; box-sizing: border-box; }
 .dkc-faq summary:hover { color: var(--dkc-ink-soft); }
@@ -173,8 +176,8 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px
 .dkc-send:disabled, .dkc-send[aria-busy="true"] { opacity: .6; cursor: wait; }
 .dkc-send:focus-visible { outline: 3px solid var(--dkc-yellow); outline-offset: 2px; }
 .dkc-lede-after { margin: var(--ss-section) 0 0; }
-.dkc-pagehead h1 { font-size: clamp(32px, 4.5vw, 52px); margin: 0 0 14px; }
-.dkc-pagehead p { font-size: 19px; max-width: 62ch; margin: 0; }
+.dkc-pagehead h1 { font-size: clamp(32px, 4.5vw, 52px); max-width: var(--ss-lead); margin: 0 0 14px; }
+.dkc-pagehead p { font-size: 19px; max-width: var(--ss-lead); margin: 0; }
 .dkc-legal-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
 .dkc-onpage { background: var(--dkc-paper); border-radius: var(--radius); padding: 12px 16px; text-align: left; }
 .dkc-onpage p { font-weight: 700; font-size: 15px; margin: 0 0 8px; }
@@ -183,7 +186,7 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px
 .dkc-onpage ol { margin: 0; padding-left: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 8px; }
 .dkc-onpage a { display: inline-block; padding: 4px 12px; background: var(--dkc-paper-deep); border-radius: 999px; font-weight: 700; font-size: 15px; text-decoration: none; }
 .dkc-onpage a:hover { background: var(--dkc-ink); color: var(--dkc-yellow); }
-.dkc-legal p { max-width: 80ch; }
+.dkc-legal p { max-width: var(--ss-measure); }
 .ss-faq, .ss-faq-item { border: 0 !important; }
 .ss-faq { gap: 8px; }
 .ss-faq-item { background: color-mix(in srgb, var(--dkc-ink) 5%, transparent); border-radius: 12px; padding-inline: 18px; margin-bottom: 8px; }
@@ -289,7 +292,9 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px
 main > .ss-section { grid-column: 1 / -1; box-sizing: border-box; width: 100%; max-width: calc(1200px + 2 * 14px); margin-inline: auto; padding-inline: 14px; }
 main > .ss-section > .ss-container { box-sizing: border-box; width: 100%; max-width: none; margin-inline: 0; padding-inline: 0; }
 main > .ss-section *, .dkc-body * { box-sizing: border-box; }
-main > .ss-section .ss-head, main > .ss-section .ss-body { padding-inline: 0; max-width: none; }
+main > .ss-section .ss-head { padding-inline: 0; max-width: var(--ss-lead); }
+main > .ss-section .ss-body { padding-inline: 0; max-width: none; }
+main > .ss-section .ss-body p { max-width: var(--ss-measure); }
 main > .ss-section > .ss-feature, .dkc-body > section > .ss-container, .dkc-body > section > .ss-feature { grid-column: 1 / -1; }
 main > section.ss-section.ss-band .ss-container { padding-inline: 0; }
 .ss-scroll.dkc-table { background: transparent; box-sizing: border-box; margin-inline: auto; }

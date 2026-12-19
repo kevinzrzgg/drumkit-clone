@@ -18,68 +18,52 @@
     {
       "id": "what-extracting-means",
       "title": "What extracting drum samples means",
-      "body": "Extracting drum samples is the work of isolating individual drum hits — a kick, a snare, a hi-hat — from a recorded song, so each hit becomes a one-shot you can play on a pad or a sampler. Sometimes you want the whole bar as a loop-ready chop; more often you want the single hits, so you can rebuild the beat with your own pattern, your own swing and your own extra drums. It is a different job from grabbing a ready-made pack: the sounds carry the character of the record you lifted them from, which is usually the whole point. The work has two halves — finding where each hit starts and ends, and sorting the hits by type. You can do both by hand, or let a tool do both and spend your time on the music instead."
+      "body": "Extracting drum samples is the work of isolating individual drum hits — a kick, a snare, a hi-hat — from a recorded song, so each hit becomes a one-shot you can play on a pad or a sampler. Sometimes you want the whole bar as a loop-ready chop; more often you want the single hits, so you can rebuild the beat with your own pattern, your own swing and your own extra drums. It is a different job from grabbing a ready-made pack: the sounds carry the character of the record you lifted them from, which is usually the whole point. The work has two halves — finding where each hit starts and ends, and sorting the hits by type. You can do both by hand, or let a tool do both and spend your time on the music instead. Readers who set out to extract drum samples from song recordings are doing exactly this two-part work, whichever method they pick."
     },
     {
       "id": "browser-method",
       "title": "Method 1: Extract in your browser (free)",
-      "body": "This is the fast method, and the one this site was built for. You open the [tool on the home page](/), drag an audio file onto it, and the tool does the two halves of the job on your own device: it finds each drum hit and sorts the hits into kicks, snares and hi-hats, laid out on drum pads you can play. A progress indicator keeps you company while it works — the free tier makes no promises about speed, it promises that the job gets done. When the pads sound right, one export hands you a single WAV file with each hit laid back to back, ready to load into your sampler and slice. Nothing to install, no account to create, and it works on a phone as well as a laptop. Two things are worth knowing before you start. First, your audio never leaves your browser: detection, classification, preview and export all run locally, on the free tier, for free. Second, if your file is a full song where the drums are mixed in with everything else, that is a different job — pulling a clean drum track out of a full mix runs on the site's server and is part of the paid plans on the [pricing page](/pricing/). For a loop or a short break, the free tool is all you need.",
-      "items": [
-        {
-          "title": "What the free tier does",
-          "body": "Detects each hit, classifies it by drum type, previews it on the pads and exports one WAV with the hits back to back, all on your device. No upload, no sign-up."
-        },
-        {
-          "title": "What the paid tiers add",
-          "body": "Cloud separation for full songs: the drum track is pulled from the full mix on the site's server before cloning. Plans and allowances live on the pricing page."
-        },
-        {
-          "title": "While it works",
-          "body": "The free tool shows progress rather than promising speed, and the page stays usable while your kit is built."
-        }
-      ]
+      "body": "This is the fast method, and the one this site was built for. You open the [tool on the home page](/), drag an audio file onto it, and the tool does the two halves of the job on your own device: it finds each drum hit and sorts the hits into kicks, snares and hi-hats, laid out on drum pads you can play. When the pads sound right, one export hands you a single WAV file with each hit laid back to back, ready to load into your sampler and slice. Nothing to install, no account to create, and it works on a phone as well as a laptop. If your file is a full song where the drums are mixed in with everything else, that is a different job — pulling a clean drum track out of a full mix runs on the site's server and is part of the paid plans on the [pricing page](/pricing/). For a loop or a short break, the free tool is all you need. For audio you already own, this is the shortest way to extract drum samples from song files: the [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) decodes and analyses the track in your browser, and the whole job costs nothing.",
+      "table": {
+        "caption": "Free tier, paid tiers, while it works — in short",
+        "columns": ["In short", "What that means"],
+        "rows": [
+          { "cells": ["What the free tier does", "Detects each hit, classifies it by drum type, previews it on the pads and exports one WAV with the hits back to back, all on your device. No upload, no sign-up."] },
+          { "cells": ["What the paid tiers add", "Cloud separation for full songs: the drum track is pulled from the full mix on the site's server before cloning. Plans and allowances live on the pricing page."] },
+          { "cells": ["While it works", "The free tool shows progress rather than promising speed, and the page stays usable while your kit is built."] }
+        ]
+      }
     },
     {
       "id": "steps",
       "title": "Step by step: your first kit",
-      "body": "A worked run-through, from file to sampler-ready kit. Each step maps to one screen of the tool, so you can follow along with the page open.",
-      "items": [
-        {
-          "title": "Step 1: Pick your audio",
-          "body": "Grab the file you want to sample from — a break from a record, a loop from a video, a bounce from your own session. If you can, pick a stretch where the drums play alone; the section on choosing clean parts of the song below explains what to listen for."
-        },
-        {
-          "title": "Step 2: Drop it into the tool",
-          "body": "Open the [home page tool](/) and drag the file in. Nothing is uploaded: the file is read in your browser, on your device. You do not need to trim it first — a little silence at either end is harmless, because detection works on what it hears."
-        },
-        {
-          "title": "Step 3: Let it detect and classify",
-          "body": "The tool finds each drum hit and sorts the hits into kicks, snares and hi-hats. A progress indicator shows the work as it goes, and the page stays usable while it runs. On a phone this is the same flow, just with a tap instead of a drag."
-        },
-        {
-          "title": "Step 4: Preview on the pads",
-          "body": "Play the pads and listen to every sample. Rename anything that landed in the wrong pile, and drop hits you do not want — you are shaping a kit, not accepting whatever comes out. This minute of listening is what separates a kit you will use from a folder you will never open."
-        },
-        {
-          "title": "Step 5: Export the WAV",
-          "body": "One action exports a single WAV file: every hit cut clean at its own start and end, laid back to back in the order it played, with a short silence between hits so your sampler's slice tool can find each one, and a note of the source recording carried inside the file. Load that WAV into your sampler, slice it once per hit — the gaps mark the cut points — and map the slices to your pads or keys. The kit is playable."
-        }
-      ]
+      "body": "A worked run-through, from file to sampler-ready kit. Each step maps to one screen of the tool, so you can follow along with the page open. By the end you can extract drum samples from song files in about a minute, and every later kit is faster.",
+      "table": {
+        "caption": "Five steps, one kit",
+        "columns": ["Step", "What you do"],
+        "rows": [
+          { "cells": ["Step 1: Pick your audio", "Grab the file you want to sample from — a break from a record, a loop from a video, a bounce from your own session. If you can, pick a stretch where the drums play alone; the section on choosing clean parts of the song below explains what to listen for."] },
+          { "cells": ["Step 2: Drop it into the tool", "Open the home page tool and drag the file in. Nothing is uploaded: the file is read in your browser, on your device. You do not need to trim it first — a little silence at either end is harmless, because detection works on what it hears."] },
+          { "cells": ["Step 3: Let it detect and classify", "The tool finds each drum hit and sorts the hits into kicks, snares and hi-hats. A progress indicator shows the work as it goes, and the page stays usable while it runs. On a phone this is the same flow, just with a tap instead of a drag."] },
+          { "cells": ["Step 4: Preview on the pads", "Play the pads and listen to every sample. Rename anything that landed in the wrong pile, and drop hits you do not want — you are shaping a kit, not accepting whatever comes out. This minute of listening is what separates a kit you will use from a folder you will never open."] },
+          { "cells": ["Step 5: Export the WAV", "One action exports a single WAV file: every hit cut clean at its own start and end, laid back to back in the order it played, with a short silence between hits so your sampler's slice tool can find each one, and a note of the source recording carried inside the file. Load that WAV into your sampler, slice it once per hit — the gaps mark the cut points — and map the slices to your pads or keys. The kit is playable."] }
+        ]
+      }
     },
     {
       "id": "clean-sections",
       "title": "Choose clean sections of the song",
-      "body": "The quality of your samples is decided before the tool ever runs — by the part of the song you feed it. Pick bars where only the drums play: a break, an outro, an intro where the vocalist and the lead instruments have dropped out. Vocals, bass lines and leads bleed into the hits you capture, and no amount of editing afterwards fully removes them. If the track never gives you drums alone, take the cleanest stretch you can find, or use the paid cloud separation to pull a drum-only track from the full song first. Listen once for character, too: reverb tails and room sound riding on the hits are part of the recording. Sometimes that atmosphere is exactly what you want in a beat; sometimes a tighter, drier hit is more useful. Neither is wrong — knowing which you want before you extract saves you a second pass."
+      "body": "The quality of your samples is decided before the tool ever runs — by the part of the song you feed it. Pick bars where only the drums play: a break, an outro, an intro where the vocalist and the lead instruments have dropped out. Vocals, bass lines and leads bleed into the hits you capture, and no amount of editing afterwards fully removes them. If the track never gives you drums alone, take the cleanest stretch you can find, or use the paid cloud separation to pull a drum-only track from the full song first. Listen once for character, too: reverb tails and room sound riding on the hits are part of the recording. Sometimes that atmosphere is exactly what you want in a beat; sometimes a tighter, drier hit is more useful. Neither is wrong — knowing which you want before you extract saves you a second pass. For a record that never drops to drums alone, this is also where you decide whether to extract drum samples from song passages as they are, atmosphere and all, or send the full song to paid separation first."
     },
     {
       "id": "daw-method",
       "title": "Method 2: Cut the samples by hand in a DAW",
-      "body": "The slower alternative, for people who prefer their own editor. Open the track in any free audio editor, zoom in on the waveform until you can see each transient, and cut between the hits — just before each attack, so the start of the hit survives the cut. Export every slice as its own audio file, name it for what it is, and put the slices where your sampler looks for them. Done carefully, this gets you the same one-shots the tool produces. Done quickly, it gets you hits with clipped attacks or tails from the neighbouring hit, and a folder of inconsistently named files. It is worth knowing how to do, because it sharpens your ear for transients and it works on anything, on any machine. But it is detection, classification and export done by hand, hit by hit — the browser tool exists so you only do the listening part."
+      "body": "The slower alternative, for people who prefer their own editor. Open the track in any free audio editor, zoom in on the waveform until you can see each transient, and cut between the hits — just before each attack, so the start of the hit survives the cut. Export every slice as its own audio file, name it for what it is, and put the slices where your sampler looks for them. Done carefully, this gets you the same one-shots the tool produces. Done quickly, it gets you hits with clipped attacks or tails from the neighbouring hit, and a folder of inconsistently named files. It is worth knowing how to do, because it sharpens your ear for transients and it works on anything, on any machine. But it is detection, classification and export done by hand, hit by hit — the browser tool exists so you only do the listening part. It is also the one method that keeps you inside the session you are already in: when a beat is half-built, you cut the hits where you stand instead of leaving to extract drum samples from song audio on another page."
     },
     {
       "id": "legal-note",
       "title": "A note on rights",
-      "body": "Extracted samples come from a copyrighted recording. Using them to practice, to sketch beats at home, or in remixes you give away is a normal part of sampling culture. A commercial release is different: before you sell a track built on extracted samples, clear the rights with whoever owns the recording — the label, the publisher, or whoever the rights sit with. Every exported kit carries a note of its source recording, so the origin stays traceable if a release ever gets that far. None of this is advice for your specific track; it is the shape of the question you will face."
+      "body": "Extracted samples come from a copyrighted recording. Using them to practice, to sketch beats at home, or in remixes you give away is a normal part of sampling culture. A commercial release is different: before you sell a track built on extracted samples, clear the rights with whoever owns the recording — the label, the publisher, or whoever the rights sit with (the [U.S. Copyright Office's FAQ](https://www.copyright.gov/help/faq/faq-general.html) is a plain-language starting point for how ownership and permission work). Every exported kit carries a note of its source recording, so the origin stays traceable if a release ever gets that far. None of this is advice for your specific track; it is the shape of the question you will face."
     },
     {
       "id": "faq",
@@ -90,7 +74,7 @@
   "faq": [
     {
       "question": "What are the best free tools for extracting drum samples?",
-      "answer": "For this job, the free tool on the [home page](/) is the shortest path: it detects, sorts and exports without an install. The manual alternative is any free audio editor, which also costs nothing but takes longer — the DAW method above is that workflow in full."
+      "answer": "For this job, the free tool on the [home page](/) is the shortest path to extract drum samples from song audio: it detects, sorts and exports without an install. The manual alternative is any free audio editor, which also costs nothing but takes longer — the DAW method above is that workflow in full."
     },
     {
       "question": "Should I keep my samples as WAV or MP3?",
