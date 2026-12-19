@@ -7,7 +7,7 @@ import { Sections, FaqBlock, type ContentSection } from "@/components/site/Parts
 import { uiStringsFor } from "@/lib/ui-strings";
 
 const ui = uiStringsFor("en");
-const c = home as unknown as { h1: string; dateModified?: string; heroText?: string; lede?: string; sections: ContentSection[]; faq: { question: string; answer: string }[] };
+const c = home as unknown as { h1: string; dateModified?: string; heroText?: string; lede?: string; sections: ContentSection[]; faq: { question: string; answer: string }[]; faqDownload?: { question: string; answer: string }[] };
 const hero = (config as { hero?: { lede?: string; ctas?: { label: string; href: string }[] } }).hero;
 
 export default function HomePage() {
@@ -24,7 +24,7 @@ export default function HomePage() {
         <div className="dkc-body">
           <Sections
             sections={c.sections}
-            extra={(id) => id === "faq" ? <FaqBlock items={c.faq} /> : id === "start" ? (
+            extra={(id) => id === "faq" ? <FaqBlock items={c.faq} /> : id === "download-faq" ? <FaqBlock items={c.faqDownload} /> : id === "start" ? (
               <p><a className="dkc-backtool" href="#loop-to-kit">{ui.sliceALoop}</a></p>
             ) : null}
           />
