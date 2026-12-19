@@ -77,12 +77,12 @@
       "answer": "For this job, the free tool on the [home page](/) is the shortest path to extract drum samples from song audio: it detects, sorts and exports without an install. The manual alternative is any free audio editor, which also costs nothing but takes longer — the DAW method above is that workflow in full."
     },
     {
-      "question": "Should I keep my samples as WAV or MP3?",
+      "question": "Should I keep my extracted samples as WAV or MP3?",
       "answer": "WAV. Lossy formats like MP3 discard parts of the signal to shrink the file, and that loss is baked into every hit you slice from it. WAV is also what most samplers expect to load, which is why the tool exports in it — there is no reason to convert down unless storage is genuinely tight."
     },
     {
-      "question": "Can I chop a drum loop into individual one-shots myself?",
-      "answer": "Yes — that is the DAW method above: zoom into the transients, cut between the hits, export each slice. It works, but you do the finding and sorting by ear and by hand, and every hit needs its own edit. The browser tool automates exactly that cutting and sorting; the manual route is worth knowing, not necessarily worth doing twice."
+      "question": "Can I extract drum samples from a song where the drums are mixed with vocals and other instruments?",
+      "answer": "Two ways, depending on the record. First, look for the cleanest drum-only stretch you can find — a break, an outro, a verse where the instruments drop out — and cut your samples from there; the [section on choosing clean sections](/how-to-extract-drum-samples-from-a-song/#clean-sections) explains what to listen for and what bleeds into the hits. If the song never drops to drums alone, the paid cloud separation on the [pricing page](/pricing/) pulls a drum-only track from the full mix on the site's server first; then bring that break to the [tool on the home page](/) and extract as usual."
     }
   ]
 }
