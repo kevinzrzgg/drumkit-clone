@@ -97,42 +97,10 @@
       "collapsed": true
     },
     {
-      "id": "after",
-      "title": "After: sorted pads and one WAV",
-      "body": "One pass of Slice this loop at the default Sensitivity of 5 finds 16 hits in those 2.0 seconds and sorts them onto three pad rows: 4 kick pads, 4 snare pads and 8 hi-hat pads, numbered 1 to 4 and 1 to 8 to match the K, S and H marks on the waveform. Press Download kit (WAV) and Drumkit Clone exports the whole kit as one WAV: all 16 one-shots laid back to back in loop order, 2.315 seconds long, about 200 KB, still 44.1 kHz mono. For the demo loop the file is demo-loop-kit.wav; for your own loop it takes your file's name, so mybreak.wav becomes mybreak-kit.wav.",
-      "image": {
-        "src": "/images/pads-in-hand.png",
-        "alt": "Hands with drumsticks playing an electronic drum pad kit — the kind of sorted, playable pads Drumkit Clone builds from a loop.",
-        "width": 867,
-        "height": 1300,
-        "caption": "The result plays like this: sorted pads, one hit per pad, each pad a one-shot from your own loop."
-      },
-      "collapsed": true
-    },
-    {
       "id": "check-it",
       "title": "Check it yourself, no account",
       "body": "Every number above comes from the tool at the top of this page, and the drumkit clone free workflow checks out without an account, a download or a payment. Scroll to the tool, press Try a demo loop, then press Slice this loop with Sensitivity left at 5: you should see the same 16 hits sorted onto 4 kick, 4 snare and 8 hi-hat pads. Tap the pads to audition each one-shot, replay the loop with the play button, and press Download kit (WAV) — the file you save runs 2.315 seconds and holds sixteen one-shots. That is the whole job, and it never asks you to sign in.",
       "collapsed": true
-    },
-    {
-      "id": "limits",
-      "title": "What it cannot do yet",
-      "body": "The tool is deliberately small. These are its edges.",
-      "items": [
-        {
-          "title": "One WAV, no sampler format",
-          "body": "The download is a single WAV file with the one-shots laid back to back. There is no ZIP of separate samples and no SFZ, EXS or Ableton rack export yet."
-        },
-        {
-          "title": "No retuning",
-          "body": "Each one-shot keeps the pitch and length it had in the loop. Pads cannot be tuned, trimmed or swapped."
-        },
-        {
-          "title": "Not a plugin",
-          "body": "There is no VST and nothing to install. It works on this page, in a recent browser such as Chrome, Edge, Firefox or Safari."
-        }
-      ]
     },
     {
       "id": "download-answer",
@@ -176,10 +144,36 @@
       "collapsed": true
     },
     {
-      "id": "download-faq",
-      "title": "Questions about downloading",
-      "body": "The short answers people look for before their first drumkit clone free download.",
+      "id": "after",
+      "title": "After: sorted pads and one WAV",
+      "body": "One pass of Slice this loop at the default Sensitivity of 5 finds 16 hits in those 2.0 seconds and sorts them onto three pad rows: 4 kick pads, 4 snare pads and 8 hi-hat pads, numbered 1 to 4 and 1 to 8 to match the K, S and H marks on the waveform. Press Download kit (WAV) and Drumkit Clone exports the whole kit as one WAV: all 16 one-shots laid back to back in loop order, 2.315 seconds long, about 200 KB, still 44.1 kHz mono. For the demo loop the file is demo-loop-kit.wav; for your own loop it takes your file's name, so mybreak.wav becomes mybreak-kit.wav.",
+      "image": {
+        "src": "/images/pads-in-hand.png",
+        "alt": "Hands with drumsticks playing an electronic drum pad kit — the kind of sorted, playable pads Drumkit Clone builds from a loop.",
+        "width": 867,
+        "height": 1300,
+        "caption": "The result plays like this: sorted pads, one hit per pad, each pad a one-shot from your own loop."
+      },
       "collapsed": true
+    },
+    {
+      "id": "limits",
+      "title": "What it cannot do yet",
+      "body": "The tool is deliberately small. These are its edges. Want the depth — before/after runs, what lands in your download folder, browser requirements? The step-by-step [extraction guide](/how-to-extract-drum-samples-from-a-song/) has all of it.",
+      "items": [
+        {
+          "title": "One WAV, no sampler format",
+          "body": "The download is a single WAV file with the one-shots laid back to back. There is no ZIP of separate samples and no SFZ, EXS or Ableton rack export yet."
+        },
+        {
+          "title": "No retuning",
+          "body": "Each one-shot keeps the pitch and length it had in the loop. Pads cannot be tuned, trimmed or swapped."
+        },
+        {
+          "title": "Not a plugin",
+          "body": "There is no VST and nothing to install. It works on this page, in a recent browser such as Chrome, Edge, Firefox or Safari."
+        }
+      ]
     },
     {
       "id": "faq",
@@ -189,7 +183,7 @@
     {
       "id": "start",
       "title": "Start your first kit",
-      "body": "Drop in a loop or press Try a demo loop and play your first kit now — the whole drum loop to drum kit job, free, on this page."
+      "body": "Drop in a loop or press Try a demo loop and play your first kit now — the whole drum loop to drum kit job, free, on this page. To check the numbers above on your own machine, press Try a demo loop, then Slice this loop with Sensitivity left at 5: the same 16 hits sort onto 4 kick, 4 snare and 8 hi-hat pads."
     }
   ],
   "faq": [
@@ -212,9 +206,7 @@
     {
       "question": "Which loop length works best?",
       "answer": "2 to 10 seconds, one or two bars of a clean drum break. Anything under half a second is refused. A loop with other instruments mixed in gives one-shots that carry those sounds too. Starting from a full song? [Extract drum samples from a song](/how-to-extract-drum-samples-from-a-song/) shows how to pull a break out of it first."
-    }
-  ],
-  "faqDownload": [
+    },
     {
       "question": "Is the drumkit clone download free?",
       "answer": "Yes. Drumkit Clone is free to use and the WAV it exports is free too: no account, no sign-up, nothing watermarked or limited. You can make as many kits as you have loops for."
