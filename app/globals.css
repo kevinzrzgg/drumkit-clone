@@ -22,7 +22,7 @@
   --on-accent: var(--dkc-yellow);
   --danger: var(--dkc-red);
   /* One reading measure and one heading measure site-wide (overrides the kit's 80ch). */
-  --ss-measure: 66ch;
+  --ss-measure: 726px;
   --ss-lead: 880px;
 }
 
@@ -131,10 +131,13 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px
 /* Below the tool */
 .dkc-body { box-sizing: border-box; width: 100%; max-width: 1272px; margin-inline: auto; grid-column: 1 / -1; max-width: 1272px; margin-inline: auto; box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: 0; }
 .dkc-lede { font-size: 19px; max-width: var(--ss-lead); margin: 0 0 18px; }
+/* Finding 4: titles break between phrases, running text breaks evenly. */
+h1, h2, h3, .dkc-lede { text-wrap: balance; }
+p, li { text-wrap: pretty; }
 /* One measure for reading text and one for headings across the whole page. */
 .dkc-body p { max-width: var(--ss-measure); }
 .dkc-body h2, .dkc-body h3 { max-width: var(--ss-lead); }
-.dkc-updated { font-size: 14px; color: var(--dkc-ink-soft); margin: 28px 0 0; }
+.dkc-updated { font-size: 14px; color: var(--dkc-ink-soft); margin: 28px 0 0; max-width: var(--ss-measure); }
 .dkc-points { display: grid; gap: 14px; margin: 18px 0 0; padding: 0; list-style: none; }
 .dkc-points li { background: var(--dkc-paper); border-radius: var(--radius); padding: 18px 20px; }
 .dkc-points h3 { margin: 0 0 6px; font-size: 19px; }
@@ -189,6 +192,8 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px
 .dkc-onpage a { display: inline-block; padding: 4px 12px; background: var(--dkc-paper-deep); border-radius: 999px; font-weight: 700; font-size: 15px; text-decoration: none; }
 .dkc-onpage a:hover { background: var(--dkc-ink); color: var(--dkc-yellow); }
 .dkc-legal p { max-width: var(--ss-measure); }
+/* The page's lede keeps the lead measure on legal pages too (finding 4). */
+.dkc-pagehead .dkc-lede { max-width: var(--ss-lead); }
 .ss-faq, .ss-faq-item { border: 0 !important; }
 .ss-faq { gap: 8px; }
 .ss-faq-item { background: color-mix(in srgb, var(--dkc-ink) 5%, transparent); border-radius: 12px; padding-inline: 18px; margin-bottom: 8px; }
@@ -318,6 +323,9 @@ main > .ss-section > .ss-container, main > .ss-section > .ss-feature, .dkc-body 
 
 /* The reading column's FAQ: its questions sit on the section's content edge, not one item-padding in. */
 main > .ss-section[data-reading] > .ss-container { padding-inline: 0; }
+/* Finding 3: one vertical rhythm — a section keeps the kit's own top padding
+   instead of the kit's collapsed alternation between siblings. */
+main .ss-section:not(.ss-band) + .ss-section:not(.ss-band) { padding-block-start: var(--ss-section); }
 main .ss-faq { border-inline-start: 0; padding-inline-start: 0; margin-inline-start: 0; }
 /* An FAQ placed straight in main (the pricing page) takes the sections' content edge. */
 main > .ss-faq { grid-column: 1 / -1; box-sizing: border-box; width: 100%; max-width: calc(1200px + 2 * 14px); margin: 0 auto; padding-inline: 14px; }

@@ -160,20 +160,30 @@
       "id": "limits",
       "title": "What it cannot do yet",
       "body": "The tool is deliberately small. These are its edges. Want the depth — before/after runs, what lands in your download folder, browser requirements? The step-by-step [extraction guide](/how-to-extract-drum-samples-from-a-song/) has all of it.",
-      "items": [
-        {
-          "title": "One WAV, no sampler format",
-          "body": "The download is a single WAV file with the one-shots laid back to back. There is no ZIP of separate samples and no SFZ, EXS or Ableton rack export yet."
-        },
-        {
-          "title": "No retuning",
-          "body": "Each one-shot keeps the pitch and length it had in the loop. Pads cannot be tuned, trimmed or swapped."
-        },
-        {
-          "title": "Not a plugin",
-          "body": "There is no VST and nothing to install. It works on this page, in a recent browser such as Chrome, Edge, Firefox or Safari."
-        }
-      ]
+      "table": {
+        "caption": "The edges, at a glance",
+        "columns": ["Edge today", "What that means for your kit"],
+        "rows": [
+          {
+            "cells": [
+              "One WAV, no sampler format",
+              "The download is a single WAV file with the one-shots laid back to back. There is no ZIP of separate samples and no SFZ, EXS or Ableton rack export yet."
+            ]
+          },
+          {
+            "cells": [
+              "No retuning",
+              "Each one-shot keeps the pitch and length it had in the loop. Pads cannot be tuned, trimmed or swapped."
+            ]
+          },
+          {
+            "cells": [
+              "Not a plugin",
+              "There is no VST and nothing to install. It works on this page, in a recent browser such as Chrome, Edge, Firefox or Safari."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "faq",
