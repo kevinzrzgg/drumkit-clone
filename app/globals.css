@@ -147,6 +147,8 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px
 @media (min-width: 900px) {
   .dkc-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
 }
+.dkc-figure { margin: 18px 0 0; }
+.dkc-figure img { max-width: 100%; max-height: 560px; width: auto; height: auto; }
 .dkc-table-wrap { overflow-x: auto; margin-top: 18px; border-radius: var(--radius); }
 .dkc-table { width: 100%; border-collapse: collapse; background: var(--dkc-paper); font-size: 16px; }
 .dkc-table th, .dkc-table td { padding: 12px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--dkc-paper-deep); }
