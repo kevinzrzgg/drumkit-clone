@@ -22,8 +22,8 @@
   --on-accent: var(--dkc-yellow);
   --danger: var(--dkc-red);
   /* One reading measure and one heading measure site-wide (overrides the kit's 80ch). */
-  --ss-measure: 726px;
-  --ss-lead: 880px;
+  --ss-measure: 580px;
+  --ss-lead: 720px;
 }
 
 html { background: var(--dkc-yellow); color: var(--dkc-ink); }
@@ -302,6 +302,8 @@ main > .ss-section *, .dkc-body * { box-sizing: border-box; }
 main > .ss-section .ss-head { padding-inline: 0; max-width: var(--ss-lead); }
 main > .ss-section .ss-body { padding-inline: 0; max-width: none; }
 main > .ss-section .ss-body p { max-width: var(--ss-measure); }
+.dkc-body dd, .dkc-legal dd, .ss-body dd, .dkc-figure figcaption, .dkc-footer-small p { max-width: var(--ss-measure); }
+.dkc-table td .ss-cell { display: block; max-width: var(--ss-measure); }
 main > .ss-section > .ss-feature, .dkc-body > section > .ss-container, .dkc-body > section > .ss-feature { grid-column: 1 / -1; }
 main > section.ss-section.ss-band .ss-container { padding-inline: 0; }
 .ss-scroll.dkc-table { background: transparent; box-sizing: border-box; margin-inline: auto; }
