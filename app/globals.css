@@ -168,7 +168,7 @@ p, li { text-wrap: pretty; }
 .dkc-faq p { margin: 0 0 16px; }
 
 /* Inner pages */
-.dkc-read { max-width: 1100px; margin: 0 auto; padding: 36px 14px 0; box-sizing: border-box; }
+.dkc-read { max-width: var(--ss-feature); margin: 0 auto; padding: 36px 0 0; box-sizing: border-box; }
 /* Reading pages (contact, legal): the frame centres a run of reading sections; this site sets them on the left content edge. */
 .dkc-read .ss-section > .ss-container, .dkc-read :is(main, div, article) > .ss-section[data-reading] > .ss-container { margin-inline: 0; }
 .dkc-read .ss-section > .ss-container > *, .dkc-read :is(main, div, article) > .ss-section[data-reading] > .ss-container > * { justify-self: start; text-align: left; }
