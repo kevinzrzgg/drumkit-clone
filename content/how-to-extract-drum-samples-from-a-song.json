@@ -18,12 +18,12 @@
     {
       "id": "what-extracting-means",
       "title": "What extracting drum samples means",
-      "body": "Extracting drum samples is the work of isolating individual drum hits — a kick, a snare, a hi-hat — from a recorded song, so each hit becomes a one-shot you can play on a pad or a sampler. Sometimes you want the whole bar; more often you want the single hits, so you can rebuild the beat with your own pattern and swing. Unlike a ready-made pack, the sounds carry the character of the record you lifted them from — usually the whole point. The work has two halves: finding where each hit starts and ends, and sorting the hits by type. You can do both halves by hand, or let a drum sample extractor do them for you and spend your time on the music instead.\n\nPeople extract drums from a song for three plain reasons. To sample a break the way the classic producers did, cut into one-shots and rearranged on a sampler. To study a groove: hearing the kick and the snare alone tells you more about a drummer's timing than the full mix ever will. And to build a kit with a sound no pack sells, because it comes from one specific record. Whichever reason is yours, the method below is the same."
+      "body": "Extracting drum samples is the work of isolating individual drum hits — a kick, a snare, a hi-hat — from a recorded song, so each hit becomes a one-shot you can play on a pad or a sampler. Sometimes you want the whole bar; more often you want the single hits, so you can rebuild the beat with your own pattern and swing. Unlike a ready-made pack, the sounds carry the character of the record you lifted them from — usually the whole point. The work has two halves: finding where each hit starts and ends, and sorting the hits by type. You can do both halves by hand, or let a drum sample extractor do them for you and spend your time on the music instead. To extract drum samples from song audio, in the common case, is to end up with those one-shots — kicks, snares and hats you can trigger one at a time — rather than a loop of the original bar.\n\nPeople extract drums from a song for three plain reasons. To sample a break the way the classic producers did, cut into one-shots and rearranged on a sampler. To study a groove: hearing the kick and the snare alone tells you more about a drummer's timing than the full mix ever will. And to build a kit with a sound no pack sells, because it comes from one specific record. Whichever reason is yours, the method below is the same."
     },
     {
       "id": "browser-method",
       "title": "Method 1: Extract in your browser (free)",
-      "body": "This is the fast method, and the one this site was built for: a drum sample extractor that runs entirely in your browser. Nothing to install, no account to create, and it works on a phone as well as a laptop.\n\nYou drop in an audio file and the page draws its waveform, marks where every drum hit starts, sorts the hits onto three pad rows — kick, snare, hi-hat — and hands you one export at the end. Because the whole job runs on your own device, a short loop is done in seconds and the audio is never uploaded anywhere.",
+      "body": "This is the fast method, and the one this site was built for: a drum sample extractor that runs entirely in your browser. Nothing to install, no account to create, and it works on a phone as well as a laptop.\n\nYou drop in an audio file and the page draws its waveform, marks where every drum hit starts, sorts the hits onto three pad rows — kick, snare, hi-hat — and hands you one export at the end. Because the whole job runs on your own device, a short loop is done in seconds and the audio is never uploaded anywhere. It works the same on a phone: to extract drum samples from song files saved on the device, you tap to pick the file instead of dragging it, and the rest of the flow is unchanged.",
       "steps": [
         {
           "title": "Open and drop",
@@ -64,7 +64,7 @@
     {
       "id": "steps",
       "title": "Step by step: your first kit",
-      "body": "A worked run-through, from file to sampler-ready kit. Each step maps to one screen of the tool, so you can follow along with the page open. After the first kit, every later one is faster.",
+      "body": "A worked run-through, from file to sampler-ready kit. Each step maps to one screen of the tool, so you can follow along with the page open. After the first kit, every later one is faster. And a ten-second break is already enough to extract drum samples from song recordings into a first usable kit — you do not need the whole track.",
       "table": {
         "caption": "From file to playable kit",
         "columns": ["Step", "What you do"],
@@ -105,7 +105,7 @@
     {
       "id": "clean-sections",
       "title": "Choose clean sections of the song",
-      "body": "The quality of your samples is decided before the tool ever runs — by the part of the song you feed it.",
+      "body": "The quality of your samples is decided before the tool ever runs — by the part of the song you feed it. Where that part comes from matters too: a vinyl rip, a stream capture and a clean studio bounce each make it a different job to extract drum samples from song audio cleanly.",
       "items": [
         {
           "title": "Pick bars where only the drums play",
@@ -124,7 +124,7 @@
     {
       "id": "daw-method",
       "title": "Method 2: Cut the samples by hand in a DAW",
-      "body": "The slower alternative, for people who prefer their own editor. It is worth knowing how to do: it sharpens your ear for transients, it works on anything on any machine, and when a beat is half-built it keeps you inside the session you are already in.",
+      "body": "The slower alternative, for people who prefer their own editor. It is worth knowing how to do: it sharpens your ear for transients, it works on anything on any machine, and when a beat is half-built it keeps you inside the session you are already in. The hand method also teaches you to extract drum samples from song audio by ear: after a few sessions of cutting transients yourself, you can hear where the tool's markers should fall.",
       "items": [
         {
           "title": "Cut between the hits",
@@ -143,12 +143,12 @@
     {
       "id": "legal-note",
       "title": "A note on rights",
-      "body": "Extracted samples come from a copyrighted recording. Using them to practice, to sketch beats at home, or in remixes you give away is a normal part of sampling culture. A commercial release is different: before you sell a track built on extracted samples, clear the rights with whoever owns the recording — the label, the publisher, or whoever the rights sit with (the [U.S. Copyright Office's FAQ](https://www.copyright.gov/help/faq/faq-general.html) is a plain-language starting point for how ownership and permission work). Every exported kit carries a note of its source recording, so the origin stays traceable if a release ever gets that far. It is the shape of the question, not advice for your specific track."
+      "body": "Extracted samples come from a copyrighted recording. Using them to practice, to sketch beats at home, or in remixes you give away is a normal part of sampling culture. A commercial release is different: before you sell a track built on extracted samples, clear the rights with whoever owns the recording — the label, the publisher, or whoever the rights sit with (the [U.S. Copyright Office's FAQ](https://www.copyright.gov/help/faq/faq-general.html) is a plain-language starting point for how ownership and permission work). Every exported kit carries a note of its source recording, so the origin stays traceable if a release ever gets that far. How you extract drum samples from song audio changes nothing about the law — it is what you release, and whether you cleared it, that decides. It is the shape of the question, not advice for your specific track."
     },
     {
       "id": "faq",
       "title": "Common questions about extracting drum samples",
-      "body": "The things readers ask after trying both methods."
+      "body": "The things readers ask after trying both methods. Most of them land on four things: which tool to extract drum samples from song audio with, how long each sample should be, which format to keep, and what to do when the drums never play alone."
     }
   ],
   "faq": [
