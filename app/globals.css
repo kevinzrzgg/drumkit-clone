@@ -75,6 +75,11 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px
 .dkc-btn-ghost:hover { background: var(--dkc-ink); color: var(--dkc-yellow); }
 .dkc-btn-ghost:active { background: var(--dkc-yellow-deep); color: var(--dkc-ink); }
 .dkc-link { color: var(--dkc-ink); font-weight: 700; text-decoration: underline; cursor: pointer; font-family: inherit; font-size: inherit; background: none; border: 0; padding: 0; }
+/* The tool's primary action shares the kit's button geometry (the frame gives it its own 10px radius). */
+.dkc-primary { border-radius: var(--radius-sm); }
+/* Post-launch (taste-hairline): a collapsed content row is body copy, not accordion chrome — the frame's
+   full-width hairlines come off and consecutive rows separate with space instead. Lines stay for tables and forms. */
+main details:not([class], .ss-tool details) { border: 0; margin-block-start: var(--space-s-m, 20px); }
 
 /* Inputs and upload */
 .dkc-file { display: flex; flex-direction: column; gap: 10px; }
@@ -175,8 +180,8 @@ p, li { text-wrap: pretty; }
 .dkc-read .ss-body dt { margin-top: 14px; font-weight: 600; }
 .dkc-read .ss-body dt:first-child { margin-top: 0; }
 .dkc-read .ss-body dd { margin: 4px 0 0; }
-.dkc-send { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; margin-top: 16px; border: 0; border-radius: 8px; background: var(--dkc-ink); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
-.dkc-send:hover { background: var(--dkc-yellow-deep); color: var(--dkc-ink); }
+/* The contact submit is the primary look plus this form's own rhythm (margin-top) and busy/disabled states. */
+.dkc-send { margin-top: 16px; }
 .dkc-send:active { transform: translateY(1px); }
 .dkc-send:disabled, .dkc-send[aria-busy="true"] { opacity: .6; cursor: wait; }
 .dkc-send:focus-visible { outline: 3px solid var(--dkc-yellow); outline-offset: 2px; }

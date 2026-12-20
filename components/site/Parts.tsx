@@ -57,7 +57,7 @@ function SectionContent({ s, extra }: { s: ContentSection; extra?: (id: string) 
           <table>
             {s.table.caption ? <caption>{s.table.caption}</caption> : null}
             <thead><tr>{s.table.columns.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
-            <tbody>{s.table.rows.map((r, n) => <tr key={n}>{r.cells.map((c, j) => j === 0 ? <th key={j} scope="row">{c}</th> : <td key={j}><span className="ss-cell">{c}</span></td>)}</tr>)}</tbody>
+            <tbody>{s.table.rows.map((r, n) => <tr key={n}>{r.cells.map((c, j) => j === 0 ? <th key={j} scope="row">{md(c)}</th> : <td key={j}><span className="ss-cell">{md(c)}</span></td>)}</tr>)}</tbody>
           </table>
         </div>
       ) : null}
@@ -114,7 +114,7 @@ export function BackToTool({ title, line }: { title: string; line: string }) {
   return (
     <Section id="back-to-the-tool" title={title} band className="ss-closing">
       <p>{md(line)}</p>
-      <p><Link className="dkc-backtool" href="/#loop-to-kit">{ui.sliceALoop}</Link></p>
+      <p><Link className="dkc-btn" href="/#loop-to-kit">{ui.sliceALoop}</Link></p>
     </Section>
   );
 }
