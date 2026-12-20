@@ -28,7 +28,7 @@ export default function GuidePage() {
           <p className="dkc-actions">
             {c.ctas.map((cta) =>
               cta.primary
-                ? <Link key={cta.href} className="dkc-backtool" href={cta.href}>{cta.label}</Link>
+                ? <Link key={cta.href} className="dkc-btn" href={cta.href}>{cta.label}</Link>
                 : <Link key={cta.href} href={cta.href}>{cta.label}</Link>
             )}
           </p>

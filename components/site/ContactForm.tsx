@@ -39,7 +39,7 @@ export function ContactForm() {
         <label htmlFor="cf-message">{ui.contactMessage}</label>
         <textarea id="cf-message" name="message" rows={7} required minLength={10} maxLength={5000} />
       </div>
-      <button className="dkc-send" type="submit" aria-busy={busy}>{busy ? ui.contactSending : ui.contactSend}</button>
+      <button className="dkc-btn dkc-send" type="submit" aria-busy={busy}>{busy ? ui.contactSending : ui.contactSend}</button>
       <p className="dkc-form-status" data-shipsite-status data-tool-output="" role="status" aria-live="polite">{status}</p>
     </form>
   );

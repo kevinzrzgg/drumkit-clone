@@ -25,7 +25,7 @@ export default function HomePage() {
           <Sections
             sections={c.sections}
             extra={(id) => id === "faq" ? <FaqBlock items={c.faq} /> : id === "start" ? (
-              <p><a className="dkc-backtool" href="#loop-to-kit">{ui.sliceALoop}</a></p>
+              <p><a className="dkc-btn" href="#loop-to-kit">{ui.sliceALoop}</a></p>
             ) : null}
           />
           {c.dateModified ? (
