@@ -8,6 +8,16 @@ import { track } from "@/lib/shipsite-events";
 
 const KIND_LABEL: Record<HitKind, "kick" | "snare" | "hiHat"> = { K: "kick", S: "snare", H: "hiHat" };
 
+// Snapshot the chunk-reload script in PageRenderer.tsx hands back after a
+// Retry reload: the dropped file's bytes and the tool's saved field values.
+type ToolRestoreSnapshot = { fields?: Record<string, string>; files?: { name: string; type: string; buffer: ArrayBuffer }[] };
+
+declare global {
+  interface Window {
+    __shipsiteToolRestore?: () => Promise<ToolRestoreSnapshot | null>;
+  }
+}
+
 type Stage = "idle" | "decoding" | "ready" | "working" | "success" | "error";
 type Load = { buffer: AudioBuffer; file: File; name: string };
 
@@ -21,6 +31,8 @@ export function LoopToKit({ ui, id }: { ui: UiStrings; id: string }) {
   const [stage, setStage] = useState<Stage>("idle");
   const [error, setError] = useState<"unreadable" | "short" | null>(null);
   const [sens, setSens] = useState(5);
+  const sensRef = useRef(sens);
+  sensRef.current = sens;
   const [hits, setHits] = useState<Hit[]>([]);
   const [bars, setBars] = useState<number[]>([]);
   const [barCount, setBarCount] = useState(160);
@@ -110,7 +122,7 @@ export function LoopToKit({ ui, id }: { ui: UiStrings; id: string }) {
       dataRef.current = buffer.getChannelData(0);
       setBars(waveform(dataRef.current, barCount));
       setStage("ready");
-      if (autoRef.current) { autoRef.current = false; await slice(buffer, sens); }
+      if (autoRef.current) { autoRef.current = false; await slice(buffer, sensRef.current); }
     } catch {
       setLoad(null); setError("unreadable"); setStage("error");
     }
@@ -118,6 +130,32 @@ export function LoopToKit({ ui, id }: { ui: UiStrings; id: string }) {
 
   const autoRef = useRef(false);
   const onFile = (file: File | undefined | null) => { if (file) { autoRef.current = true; void decode(file); } };
+
+  // Chunk-reload recovery: after a Retry reload the script in
+  // components/PageRenderer.tsx offers back the file it saved during the
+  // visitor's interactions plus the tool's field values; pick it up once so
+  // the visitor's file, sensitivity edit and slices survive the reload.
+  const restoreRef = useRef<(file: File, sensAt?: number) => void>(() => {});
+  restoreRef.current = (file, sensAt) => {
+    if (typeof sensAt === "number" && Number.isFinite(sensAt)) { sensRef.current = sensAt; setSens(sensAt); }
+    onFile(file);
+  };
+  useEffect(() => {
+    const get = window.__shipsiteToolRestore;
+    if (!get) return;
+    let cancelled = false;
+    get()
+      .then((snap) => {
+        window.__shipsiteToolRestore = undefined;
+        if (cancelled || !snap || !snap.files || snap.files.length === 0) return;
+        const f = snap.files[0];
+        if (!f || !f.buffer) return;
+        const saved = snap.fields ? Number(snap.fields.dkcsens) : NaN;
+        restoreRef.current(new File([f.buffer], f.name || "loop", { type: f.type || "audio/mpeg" }), Number.isFinite(saved) ? saved : undefined);
+      })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, []);
 
   const slice = useCallback(async (buf?: AudioBuffer, sensAt?: number) => {
     const target = buf ?? load?.buffer;

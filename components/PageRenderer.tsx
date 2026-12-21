@@ -11,8 +11,100 @@ import { shareCard } from "../lib/share-card";
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
 
-// One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
-const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:"+location.pathname;function once(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}location.reload()}addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)once()},true);addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))once()})}catch(e){}})();`;
+// Chunk-failure recovery for the open tab (a deploy retires its hashed
+// chunks). The script installs before any handler runs, so it sees the
+// visitor's tool actions first: in the capture phase it records input,
+// change, paste, drop and clicks inside a tool region, snapshots the tool's
+// fields into sessionStorage and saves a chosen or dropped file (bytes in
+// IndexedDB, metadata in sessionStorage). While the visitor has not touched a
+// tool it still recovers the old way — one automatic reload, once per tab.
+// Once they have, it never auto-reloads: their file, edits and results stay
+// alive in the page, a visible banner explains the failure, and Retry
+// reloads in place; the tool then restores the saved file and edits and
+// recomputes the result, via window.__shipsiteToolRestore.
+const CHUNK_RELOAD_SCRIPT = `(function(){try{
+var K="shipsite-chunk-reload:"+location.pathname;
+var USED=K+":used";
+var SNAP=K+":snap";
+var interacted=false,bannerShown=false,pending=null;
+try{interacted=sessionStorage.getItem(USED)==="1"}catch(e){}
+try{var raw=sessionStorage.getItem(SNAP);if(raw){pending=JSON.parse(raw);sessionStorage.removeItem(SNAP)}}catch(e){}
+var snap=pending?{fields:(pending.fields||{}),file:(pending.file||null)}:{fields:{},file:null};
+function persist(){try{sessionStorage.setItem(SNAP,JSON.stringify(snap))}catch(e){}}
+function idb(action){return new Promise(function(res){var open;try{open=indexedDB.open("shipsite-tool-state",1)}catch(e){return res(null)}open.onupgradeneeded=function(){try{open.result.createObjectStore("kv")}catch(e){}};open.onerror=function(){res(null)};open.onsuccess=function(){var db=open.result,tx,rq;try{tx=db.transaction("kv","readwrite");rq=action(tx.objectStore("kv"))}catch(e){res(null);return}tx.oncomplete=function(){res(rq?rq.result:null)};tx.onerror=function(){res(null)}}})}
+function idbPut(v){return idb(function(st){return st.put(v,"file")})}
+function idbGet(){return idb(function(st){return st.get("file")})}
+function captureFile(file){
+  if(!file)return;
+  try{file.arrayBuffer().then(function(buf){
+    snap.file={name:file.name||"loop",type:file.type||"audio/mpeg"};
+    persist();
+    idbPut({name:snap.file.name,type:snap.file.type,buffer:buf});
+  }).catch(function(){})}catch(e){}
+}
+function toolEl(t){return t&&t.closest?t.closest("[data-tool],[data-tool-output]"):null}
+function markUsed(){if(!interacted){interacted=true;try{sessionStorage.setItem(USED,"1")}catch(e){}}}
+function snapFields(root){
+  if(!root)return;
+  var els=root.querySelectorAll("input:not([type=file]),textarea,select");
+  for(var i=0;i<els.length;i++){var el=els[i],key=el.getAttribute("data-tool-input")||el.name||el.id;if(key)snap.fields[key]=el.value}
+}
+function onCapture(e){
+  var t=e.target,root=toolEl(t);
+  if(!root)return;
+  markUsed();
+  if(e.type==="change"&&t&&t.type==="file"&&t.files&&t.files[0])captureFile(t.files[0]);
+  if(e.type==="drop"&&t&&t.dataTransfer&&t.dataTransfer.files&&t.dataTransfer.files[0])captureFile(t.dataTransfer.files[0]);
+  snapFields(root);
+  persist();
+}
+["input","change","paste","drop","click"].forEach(function(type){addEventListener(type,onCapture,true)});
+window.__shipsiteToolRestore=function(){
+  if(!pending)return Promise.resolve(null);
+  var p=pending;pending=null;
+  return idbGet().then(function(rec){
+    var files=[];
+    if(rec&&rec.buffer)files=[{name:rec.name||(p.file&&p.file.name)||"loop",type:rec.type||(p.file&&p.file.type)||"audio/mpeg",buffer:rec.buffer}];
+    return {fields:p.fields||{},files:files};
+  },function(){return {fields:p.fields||{},files:[]}});
+};
+function showError(kept){
+  if(bannerShown)return;
+  bannerShown=true;
+  var host=document.body||document.documentElement;
+  if(!host)return;
+  var b=document.createElement("div");
+  b.setAttribute("role","alert");
+  b.setAttribute("data-chunk-error","");
+  b.style.cssText="position:fixed;left:16px;right:16px;bottom:16px;z-index:2147483000;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#10141a;color:#fff;padding:14px 16px;border-radius:10px;font:14px/1.45 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35)";
+  var msg=document.createElement("span");
+  msg.textContent=kept?"This page hit a loading error. Your uploaded file, edits and results are kept — retry to continue where you were.":"This page hit a loading error. Retry to load the page again.";
+  var btn=document.createElement("button");
+  btn.type="button";
+  btn.textContent="Retry";
+  btn.style.cssText="background:#f3cd2e;color:#10141a;border:0;border-radius:8px;padding:8px 16px;font:600 14px system-ui,sans-serif;cursor:pointer";
+  btn.addEventListener("click",function(){location.reload()});
+  b.appendChild(msg);b.appendChild(btn);
+  host.appendChild(b);
+}
+function recover(){
+  if(bannerShown)return;
+  if(interacted){showError(true);return}
+  var used=false;
+  try{used=sessionStorage.getItem(K)==="1";if(!used)sessionStorage.setItem(K,"1")}catch(e){used=true}
+  if(used){showError(false);return}
+  location.reload();
+}
+addEventListener("error",function(e){
+  var t=e.target;
+  if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;
+  if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)recover();
+},true);
+addEventListener("unhandledrejection",function(e){
+  var r=e.reason;
+  if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))recover();
+});
+}catch(e){}})();`;
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");
