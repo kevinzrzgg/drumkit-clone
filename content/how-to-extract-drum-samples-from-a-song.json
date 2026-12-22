@@ -49,7 +49,11 @@
         },
         {
           "title": "Hear each hit before you keep it",
-          "body": "Tap each numbered pad under Kick, Snare and Hi-hat and listen to the one-shot it holds. If a snare landed in with the kicks, lower the Sensitivity slider a notch and press Re-slice: the pass keeps only the clearest hits, and the ones you would not use drop off the pads."
+          "body": "Tap each numbered pad under Kick, Snare and Hi-hat and listen to the one-shot it holds."
+        },
+        {
+          "title": "Dial in with Sensitivity",
+          "body": "If a snare landed in with the kicks, lower the Sensitivity slider a notch and press Re-slice: the pass keeps only the clearest hits, and the ones you would not use drop off the pads."
         }
       ],
       "table": {
@@ -188,7 +192,7 @@
     },
     {
       "question": "How long should each extracted sample be?",
-      "answer": "Short enough that it plays as one hit and long enough that its tail survives. A kick wants a few hundred milliseconds, a snare a little more, and an open hi-hat keeps ringing for a second or so. Cutting too early clips the attack and makes the hit sound weak; cutting too late drags in the start of the next hit, which muddies every pattern you build with it. The tool cuts at the detected start of each hit and lets the tail ring, which is exactly the judgement the hand method spends most of its time on."
+      "answer": "Short enough that it plays as one hit and long enough that its tail survives. A kick wants a few hundred milliseconds, a snare a little more, and an open hi-hat keeps ringing for a second or so. Cutting too early clips the attack and makes the hit sound weak; cutting too late drags in the start of the next hit, which muddies every pattern you build with it.\n\nThe tool cuts at the detected start of each hit and lets the tail ring, which is exactly the judgement the hand method spends most of its time on."
     },
     {
       "question": "Should I keep my extracted samples as WAV or MP3?",

@@ -69,7 +69,7 @@ function SectionContent({ s, extra }: { s: ContentSection; extra?: (id: string) 
 }
 
 /** A section's side column: short facts beside long prose, so the body never leaves an empty half. */
-function renderAside(a?: ContentSection["aside"]): ReactNode {
+export function renderAside(a?: ContentSection["aside"]): ReactNode {
   if (!a || !a.items?.length) return undefined;
   return (
     <>

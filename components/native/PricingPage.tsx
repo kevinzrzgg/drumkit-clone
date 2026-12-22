@@ -3,7 +3,7 @@ import { site } from "@/components/site/site";
 import { Section } from "@/components/Layout";
 import { Sections } from "@/components/site/Parts";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { BackToTool, FaqBlock, onPage, PageHead, Paragraphs, md, type ContentSection } from "@/components/site/Parts";
+import { BackToTool, FaqBlock, onPage, PageHead, Paragraphs, renderAside, md, type ContentSection } from "@/components/site/Parts";
 import { uiStringsFor } from "@/lib/ui-strings";
 import content from "@/content/pricing.json";
 
@@ -29,7 +29,7 @@ export default function PricingPage() {
       <SiteHeader config={site} />
       <main id="main">
         <PageHead title="Drumkit Clone pricing" text={c.heroText} />
-        <Section id="plans" title={plans?.title || "The plans"} aside={t ? undefined : undefined}>
+        <Section id="plans" title={plans?.title || "The plans"} aside={renderAside(plans?.aside)}>
           <Paragraphs body={plans?.body} />
           <ul className="dkc-plans">
             {(plans?.items || []).map((it) => {

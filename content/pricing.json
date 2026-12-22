@@ -42,7 +42,24 @@
           "title": "Credit pack",
           "body": "$3.99 once. 5 cloud songs. Pay once for a quick cloud result, with nothing to renew."
         }
-      ]
+      ],
+      "aside": {
+        "title": "At a glance",
+        "items": [
+          {
+            "title": "Free tool",
+            "body": "$0. The whole tool on your own device, no sign-in."
+          },
+          {
+            "title": "Pro",
+            "body": "20 cloud songs a month, $8 monthly or $80 a year."
+          },
+          {
+            "title": "Credit pack",
+            "body": "5 cloud songs once, $3.99, nothing to renew."
+          }
+        ]
+      }
     },
     {
       "id": "compare",
