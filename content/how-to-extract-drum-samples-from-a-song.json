@@ -36,10 +36,6 @@
         {
           "title": "Hear each hit before you keep it",
           "body": "Tap each numbered pad under Kick, Snare and Hi-hat and listen to the one-shot it holds. If a snare landed in with the kicks, lower the Sensitivity slider a notch and press Re-slice: the pass keeps only the clearest hits, and the ones you would not use drop off the pads."
-        },
-        {
-          "title": "Save the hits as one WAV",
-          "body": "Press Download kit (WAV) and the whole kit comes down as one file, named after your loop — the break you dropped in as mybreak.wav comes back as mybreak-kit.wav. The hits sit back to back in the order they played, each trimmed to its own start and end, which is the layout a sampler's slice tool expects: load it, slice, and every hit lands on its own key."
         }
       ],
       "table": {
@@ -96,7 +92,7 @@
           {
             "cells": [
               "5. Export and load",
-              "One action exports a single WAV: every hit cut clean at its own start and end, laid back to back so your sampler can slice one hit per slice. Load it, slice and map the slices to your pads."
+              "Press Download kit (WAV) and the whole kit comes down as one file named after your loop — a break dropped in as mybreak.wav comes back as mybreak-kit.wav — with every hit cut clean at its own start and end and the hits sitting back to back in the order they played. That is the layout a sampler's slice tool expects: load the file, slice, and every hit lands on its own key."
             ]
           }
         ]
