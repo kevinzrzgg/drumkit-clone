@@ -18,12 +18,26 @@
     {
       "id": "what-extracting-means",
       "title": "What extracting drum samples means",
-      "body": "Extracting drum samples is the work of isolating individual drum hits (a kick, a snare, a hi-hat) from a recorded song, so each hit becomes a one-shot you can play on a pad or a sampler. Sometimes you want the whole bar; more often you want the single hits, so you can rebuild the beat with your own pattern and swing. Unlike a ready-made pack, the sounds carry the character of the record you lifted them from, usually the whole point. The work has two halves: finding where each hit starts and ends, and sorting the hits by type. You can do both halves by hand, or let a drum sample extractor do them for you and spend your time on the music instead. To extract drum samples from song audio, in the common case, is to end up with those one-shots: kicks, snares and hats you can trigger one at a time, rather than a loop of the original bar.\n\nPeople extract drums from a song for three plain reasons. To sample a break the way the classic producers did, cut into one-shots and rearranged on a sampler. To study a groove: hearing the kick and the snare alone tells you more about a drummer's timing than the full mix ever will. And to build a kit with a sound no pack sells, because it comes from one specific record. Whichever reason is yours, the method below is the same."
+      "body": "Extracting drum samples is the work of isolating individual drum hits (a kick, a snare, a hi-hat) from a recorded song, so each hit becomes a one-shot you can play on a pad or a sampler. Sometimes you want the whole bar; more often you want the single hits, so you can rebuild the beat with your own pattern and swing.\n\nUnlike a ready-made pack, the sounds carry the character of the record you lifted them from, usually the whole point.\n\nThe work has two halves: finding where each hit starts and ends, and sorting the hits by type. You can do both halves by hand, or let a drum sample extractor do them for you and spend your time on the music instead.\n\nTo extract drum samples from song audio, in the common case, is to end up with those one-shots: kicks, snares and hats you can trigger one at a time, rather than a loop of the original bar.\n\nPeople extract drums from a song for three plain reasons. Whichever reason is yours, the method below is the same.",
+      "items": [
+        {
+          "title": "Sample a break",
+          "body": "The classic move: cut a break into one-shots and rearrange them on a sampler, the way the classic producers did."
+        },
+        {
+          "title": "Study a groove",
+          "body": "Hearing the kick and the snare alone tells you more about a drummer's timing than the full mix ever will."
+        },
+        {
+          "title": "Build a kit with a sound no pack sells",
+          "body": "The kit comes from one specific record, so the sound is yours."
+        }
+      ]
     },
     {
       "id": "browser-method",
       "title": "Method 1: Extract in your browser (free)",
-      "body": "This is the fast method, and the one this site was built for: a drum sample extractor that runs entirely in your browser. Nothing to install, no account to create, and it works on a phone as well as a laptop.\n\nYou drop in an audio file and the page draws its waveform, marks where every drum hit starts, sorts the hits onto three pad rows: kick, snare and hi-hat, and hands you one export at the end. Because the whole job runs on your own device, a short loop is done in seconds and the audio is never uploaded anywhere. It works the same on a phone: to extract drum samples from song files saved on the device, you tap to pick the file instead of dragging it, and the rest of the flow is unchanged.",
+      "body": "This is the fast method, and the one this site was built for: a drum sample extractor that runs entirely in your browser. Nothing to install, no account to create, and it works on a phone as well as a laptop.\n\nYou drop in an audio file and the page draws its waveform, marks where every drum hit starts, sorts the hits onto three pad rows: kick, snare and hi-hat, and hands you one export at the end. Because the whole job runs on your own device, a short loop is done in seconds and the audio is never uploaded anywhere.\n\nIt works the same on a phone: to extract drum samples from song files saved on the device, you tap to pick the file instead of dragging it, and the rest of the flow is unchanged.",
       "steps": [
         {
           "title": "Open and drop",
@@ -40,7 +54,10 @@
       ],
       "table": {
         "caption": "Free and paid, and where each runs",
-        "columns": ["Where it runs", "What it does"],
+        "columns": [
+          "Where it runs",
+          "What it does"
+        ],
         "rows": [
           {
             "cells": [
@@ -63,7 +80,10 @@
       "body": "A worked run-through, from file to sampler-ready kit. Each step maps to one screen of the tool, so you can follow along with the page open. After the first kit, every later one is faster. And a ten-second break is already enough to extract drum samples from song recordings into a first usable kit: you do not need the whole track.",
       "table": {
         "caption": "From file to playable kit",
-        "columns": ["Step", "What you do"],
+        "columns": [
+          "Step",
+          "What you do"
+        ],
         "rows": [
           {
             "cells": [
