@@ -78,7 +78,7 @@ function showError(kept){
   b.setAttribute("data-chunk-error","");
   b.style.cssText="position:fixed;left:16px;right:16px;bottom:16px;z-index:2147483000;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#10141a;color:#fff;padding:14px 16px;border-radius:10px;font:14px/1.45 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35)";
   var msg=document.createElement("span");
-  msg.textContent=kept?"This page hit a loading error. Your uploaded file, edits and results are kept — retry to continue where you were.":"This page hit a loading error. Retry to load the page again.";
+  msg.textContent=kept?"This page hit a loading error. Your uploaded file, edits and results are kept; retry to continue where you were.":"This page hit a loading error. Retry to load the page again.";
   var btn=document.createElement("button");
   btn.type="button";
   btn.textContent="Retry";

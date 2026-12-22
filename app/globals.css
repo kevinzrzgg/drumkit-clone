@@ -188,7 +188,7 @@ p, li { text-wrap: pretty; }
 .dkc-lede-after { margin: var(--ss-section) 0 0; }
 .dkc-pagehead h1 { font-size: clamp(32px, 4.5vw, 52px); max-width: var(--ss-lead); margin: 0 0 14px; }
 .dkc-pagehead p { font-size: 19px; max-width: var(--ss-lead); margin: 0; }
-.dkc-legal-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+.dkc-legal-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; padding-inline: var(--ss-gutter); }
 .dkc-onpage { background: var(--dkc-paper); border-radius: var(--radius); padding: 12px 16px; text-align: left; }
 .dkc-onpage p { font-weight: 700; font-size: 15px; margin: 0 0 8px; }
 .dkc-onpage li { text-align: left; }

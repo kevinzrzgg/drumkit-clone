@@ -2,6 +2,7 @@
   "title": "Contact Drumkit Clone",
   "description": "Write to Drumkit Clone about a result that looks wrong, a missing feature, a plan or billing question, or a privacy request. Say what to include.",
   "h1": "Contact Drumkit Clone",
+  "dateModified": "2026-12-17",
   "heroText": "Use the message form on this page to reach Drumkit Clone, an independent site run by its owner. Pick the kind of message below and include what it lists, so it can be acted on.",
   "ctas": [],
   "sections": [
@@ -48,6 +49,7 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "Contact Drumkit Clone",
+    "dateModified": "2026-12-17",
     "publisher": {
       "@type": "Organization",
       "name": "Drumkit Clone"
