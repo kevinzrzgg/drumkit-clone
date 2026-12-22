@@ -11,6 +11,8 @@ export type ContentSection = {
   steps?: { title: string; body: string }[];
   table?: { caption?: string; columns: string[]; rows: { cells: string[] }[] };
   image?: { src: string; alt: string; width?: number; height?: number; caption?: string };
+  /** Non-collapsed only: a side column beside the body (Layout composes it), so long prose never leaves an empty half. */
+  aside?: { title?: string; items?: { title: string; body: string }[] };
 };
 
 const ui = uiStringsFor("en");
@@ -66,6 +68,19 @@ function SectionContent({ s, extra }: { s: ContentSection; extra?: (id: string) 
   );
 }
 
+/** A section's side column: short facts beside long prose, so the body never leaves an empty half. */
+function renderAside(a?: ContentSection["aside"]): ReactNode {
+  if (!a || !a.items?.length) return undefined;
+  return (
+    <>
+      {a.title ? <h3>{a.title}</h3> : null}
+      <dl className="dkc-defs">
+        {a.items.map((it) => <div key={it.title}><dt>{it.title}</dt><dd>{md(it.body)}</dd></div>)}
+      </dl>
+    </>
+  );
+}
+
 /** The page's sections, in the order the content lists them. */
 export function Sections({ sections, lead, extra }: { sections: ContentSection[]; lead?: ReactNode; extra?: (id: string) => ReactNode }) {
   return (
@@ -77,7 +92,7 @@ export function Sections({ sections, lead, extra }: { sections: ContentSection[]
           <SectionContent s={s} extra={extra} />
         </details>
       ) : (
-        <Section key={s.id || i} id={s.id} title={s.title} lead={i === 0 ? lead : undefined}>
+        <Section key={s.id || i} id={s.id} title={s.title} lead={i === 0 ? lead : undefined} aside={renderAside(s.aside)}>
           <SectionContent s={s} extra={extra} />
         </Section>
       ))}

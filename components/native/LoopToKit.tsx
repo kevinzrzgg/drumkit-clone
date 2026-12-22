@@ -65,7 +65,7 @@ export function LoopToKit({ ui, id }: { ui: UiStrings; id: string }) {
       samples += b - a + gapLen;
     }
     if (samples >= gapLen) samples -= gapLen;
-    const note = `Drumkit Clone kit — hits sliced from ${load.name}`;
+    const note = `Drumkit Clone kit: hits sliced from ${load.name}`;
     const pad = note.length % 2;
     const listSize = 12 + note.length + pad;
     const bytes = 12 + 24 + (8 + listSize) + (8 + samples * 2);
