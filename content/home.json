@@ -116,7 +116,7 @@
     {
       "id": "check-it",
       "title": "Check it yourself, no account",
-      "body": "Every number above comes from the tool at the top of this page, and the drumkit clone free workflow checks out without an account, a download or a payment. Scroll to the tool, press Try a demo loop, then press Slice this loop with Sensitivity left at 5: the same 16 hits sort onto the pad rows laid out in [After: sorted pads and one WAV](#after). Tap the pads to audition each one-shot, replay the loop with the play button, and press Download kit (WAV): the file you save runs 2.315 seconds and holds sixteen one-shots. That is the whole job, and it never asks you to sign in.",
+      "body": "Every number above comes from the tool at the top of this page, and the drumkit clone free workflow checks out without an account, a download or a payment. Scroll to the tool, press Try a demo loop, then press Slice this loop with Sensitivity left at 5: every hit sorts onto the pad rows laid out in [After: sorted pads and one WAV](#after). Tap the pads to audition each one-shot, replay the loop with the play button, and press Download kit (WAV): the file you save runs 2.315 seconds and holds every one-shot from the demo loop. That is the whole job, and it never asks you to sign in.",
       "collapsed": true
     },
     {
@@ -179,7 +179,10 @@
       "body": "The tool is deliberately small. These are its edges. Want the depth: before/after runs, what lands in your download folder, browser requirements? The step-by-step [extraction guide](/how-to-extract-drum-samples-from-a-song/) has all of it.",
       "table": {
         "caption": "The edges, at a glance",
-        "columns": ["Edge today", "What that means for your kit"],
+        "columns": [
+          "Edge today",
+          "What that means for your kit"
+        ],
         "rows": [
           {
             "cells": [
