@@ -144,8 +144,16 @@
     {
       "id": "daw-method",
       "title": "Method 2: Cut the samples by hand in a DAW",
-      "body": "The slower alternative, for people who prefer their own editor. It is worth knowing how to do: it sharpens your ear for transients, it works on anything on any machine, and when a beat is half-built it keeps you inside the session you are already in. The hand method also teaches you to extract drum samples from song audio by ear: after a few sessions of cutting transients yourself, you can hear where the tool's markers should fall.",
+      "body": "The slower alternative, for people who prefer their own editor. It is worth knowing how to do.",
       "items": [
+        {
+          "title": "Why it is worth knowing",
+          "body": "It sharpens your ear for transients, it works on anything on any machine, and when a beat is half-built it keeps you inside the session you are already in."
+        },
+        {
+          "title": "What it teaches",
+          "body": "The hand method also teaches you to extract drum samples from song audio by ear: after a few sessions of cutting transients yourself, you can hear where the tool's markers should fall."
+        },
         {
           "title": "Cut between the hits",
           "body": "Open the track in any free audio editor, zoom in on the waveform until you can see each transient, and cut just before each attack, so the start of the hit survives the cut."

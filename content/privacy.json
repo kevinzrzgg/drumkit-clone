@@ -2,6 +2,7 @@
   "title": "Privacy Policy | Drumkit Clone",
   "description": "What Drumkit Clone keeps: the audio you load, your account email and hosted checkout records. What is not kept, and how to ask for a copy or deletion.",
   "h1": "Privacy Policy",
+  "dateModified": "2026-12-17",
   "heroText": "Drumkit Clone, an independent site run by its owner, keeps very little. This page lists what is kept, who processes it, for how long, and how to ask for a copy or deletion.",
   "ctas": [],
   "sections": [
@@ -43,6 +44,7 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "Privacy Policy",
+    "dateModified": "2026-12-17",
     "publisher": {
       "@type": "Organization",
       "name": "Drumkit Clone"
