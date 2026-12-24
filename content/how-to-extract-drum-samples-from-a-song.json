@@ -81,7 +81,7 @@
     {
       "id": "steps",
       "title": "Step by step: your first kit",
-      "body": "A worked run-through, from file to sampler-ready kit. Each step maps to one screen of the tool, so you can follow along with the page open. After the first kit, every later one is faster. And a ten-second break is already enough to extract drum samples from song recordings into a first usable kit: you do not need the whole track.",
+      "body": "A worked run-through, from file to sampler-ready kit. Each step maps to one screen of the [drumkit clone](/) tool, so you can follow along with the page open. After the first kit, every later one is faster. And a ten-second break is already enough to extract drum samples from song recordings into a first usable kit: you do not need the whole track.",
       "table": {
         "caption": "From file to playable kit",
         "columns": [
