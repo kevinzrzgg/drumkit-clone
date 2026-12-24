@@ -188,7 +188,7 @@
   "faq": [
     {
       "question": "What are the best free tools for extracting drum samples?",
-      "answer": "For this job, the free tool on the [home page](/) is the shortest path to extract drums from a song's audio: it detects, sorts and exports without an install. The manual alternative is any free audio editor, which also costs nothing but takes longer: the DAW method above is that workflow in full."
+      "answer": "For this job, the free [drumkit clone](/) tool is the shortest path to extract drums from a song's audio: it detects, sorts and exports without an install. The manual alternative is any free audio editor, which also costs nothing but takes longer: the DAW method above is that workflow in full."
     },
     {
       "question": "How long should each extracted sample be?",
