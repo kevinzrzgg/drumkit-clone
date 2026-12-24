@@ -36,9 +36,9 @@ export default function GuidePage() {
         <div className="dkc-read">
           {onPage(c.sections)}
           <Sections sections={c.sections} />
+          <BackToTool title={ui.backTitle} line={ui.backLine} />
         </div>
         <FaqBlock items={c.faq} />
-        <BackToTool title={ui.backTitle} line={ui.backLine} />
       </main>
       <SiteFooter config={site} />
     </>

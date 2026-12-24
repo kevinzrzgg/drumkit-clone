@@ -29,8 +29,9 @@ export default function PricingPage() {
       <SiteHeader config={site} />
       <main id="main">
         <PageHead title="Drumkit Clone pricing" text={c.heroText} />
-        <Section id="plans" title={plans?.title || "The plans"} aside={renderAside(plans?.aside)}>
+        <Section id="plans" title={plans?.title || "The plans"}>
           <Paragraphs body={plans?.body} />
+          <div className="dkc-glance">{renderAside(plans?.aside)}</div>
           <ul className="dkc-plans">
             {(plans?.items || []).map((it) => {
               const rec = RECOMMENDED.test(it.title);

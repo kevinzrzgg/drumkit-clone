@@ -219,6 +219,11 @@ p, li { text-wrap: pretty; }
 .dkc-plan { background: var(--dkc-paper); border-radius: var(--radius); padding: 22px; display: grid; gap: 8px; align-content: start; }
 .dkc-plan h3 { margin: 0; font-size: 22px; }
 .dkc-plan p { margin: 0; }
+.dkc-glance { margin: 24px 0 0; }
+.dkc-glance h3 { margin: 0; font-size: 18px; }
+.dkc-glance dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px 24px; margin: 12px 0 0; }
+.dkc-glance dt { font-weight: 600; }
+.dkc-glance dd { margin: 4px 0 0; }
 .dkc-back { display: block; max-width: 1100px; margin: 56px auto 0; padding: 28px 24px; background: var(--dkc-ink); color: var(--dkc-yellow); border-radius: var(--radius); text-align: center; }
 .dkc-back h2 { margin: 0 0 8px; color: inherit; }
 .dkc-back p { margin: 0 0 16px; }
